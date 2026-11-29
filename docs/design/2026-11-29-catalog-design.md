@@ -1,6 +1,6 @@
 # Catalog design: Awesome Safeguard Architectures
 
-Status: approved design, 2026-11-29. Implementation follows a separate plan.
+Status: approved design, 2026-11-29. Implemented: 106 cards, all 641 arXiv ledger rows screened, release audit done.
 
 ## Purpose
 
@@ -62,7 +62,7 @@ Sizes, versions and modality variants of one family are variants on a single car
 | `generative-label` | Generative label guards | A decoder generates the verdict as text, e.g. `safe` / `unsafe` followed by category codes | Llama Guard, WildGuard, Aegis / NemoGuard, Qwen3Guard-Gen, ShieldLM, BingoGuard, PolyGuard, LlavaGuard, MD-Judge |
 | `logit-score` | Logit-score guards | The verdict is a probability read from the logits of answer tokens such as `Yes` / `No` | ShieldGemma, Granite Guardian |
 | `classifier-head` | Classifier-head guards | A trained classification head replaces or bypasses the LM head, including token-level and streaming heads | Qwen3Guard-Stream |
-| `compact` | Compact and on-device guards | Releases centered on small models or on-device/CPU inference | filled during discovery |
+| `compact` | Compact and on-device guards | Releases centered on small models or on-device/CPU inference | HoloAegis, LionGuard 2, Nemotron 3.5 Content Safety Moderator, Opir |
 | `api` | Commercial moderation interfaces | Commercial interfaces with undisclosed internals; cards describe the interface only | OpenAI Moderation, Azure AI Content Safety, Perspective API, Mistral Moderation, Amazon Bedrock Guardrails |
 
 Groups are navigation aids, not mutually exclusive technical claims. A hybrid is placed by its primary feature. `compact` and `api` are deployment groups. A reasoning guard whose final verdict is read from logits goes under `policy-reasoning` when its sources center on runtime policies, and under `logit-score` otherwise.
@@ -119,7 +119,7 @@ Unchanged from the decision catalog:
 
 ## arXiv collection
 
-- Threshold: first submission on or after the dated announcement of gpt-oss-safeguard (October 2025). The exact date is verified from OpenAI's announcement before `MIN_DATE` is set in `daily.py`.
+- Threshold: first submission on or after the dated announcement of gpt-oss-safeguard, verified as 2025-10-29 from OpenAI's announcement and set as `MIN_DATE` in `daily.py`.
 - Query terms in `fetch_arxiv.py` (pinned snapshot, adjustable during implementation if the hit count is unreasonable): `abs:"guard model"`, `abs:"guardrail model"`, `abs:"safety classifier"`, `abs:"policy-following"`, `ti:"Guard"`, widened on 2026-11-29 with `abs:"safeguard model"`, `abs:"moderation model"`, `abs:"safety guard"`, `ti:"guardrail"`, `ti:"safeguard"` (641 papers). The bare terms `abs:"safeguard"` and `abs:"content moderation"` stay out: they add mostly unrelated papers.
 - Rows start as `pending`. A screening agent replaces each one with a decision (`included` / `excluded`), a reason and a `review_level`. Snapshot fields never change.
 - Reasons: `distinct-safeguard-system`, `data-or-evaluation`, `component-or-training-method`, `outside-scope`, `no-distinct-safeguard-system`, `before-threshold`. Benchmarks and red-teaming datasets are `data-or-evaluation` and may be cited on cards.
