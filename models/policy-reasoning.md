@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**1 model · Reviewed 2026-11-29**
+**10 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,11 +17,74 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [AdaGuard](#adaguard) | 2026-09-28 | T · conversation → binary, category, rationale | runtime |
+| [BLM-Guard](#blm-guard) | 2026-02-20 | T, V · prompt → binary, category, severity, rationale | runtime |
 | [gpt-oss-safeguard](#gpt-oss-safeguard) | 2025-10-29 | T · prompt, response, conversation → binary, category, rationale | runtime |
+| [MAS-Guard](#mas-guard) | 2026-10-20 | T · prompt, response, conversation → binary, category | runtime |
+| [MindGuard2](#mindguard2) | 2026-11-24 | T · conversation → binary, category, rationale | fixed |
+| [PL-Guard](#pl-guard) | 2026-08-16 | T · prompt, response → binary, rationale | runtime |
+| [RSafe](#rsafe) | 2025-06-09 | T · prompt, response → binary, rationale | hybrid |
+| [SCOPE](#scope) | 2026-10-22 | T · response, conversation → binary, category | fixed |
+| [SingGuard](#singguard) | 2026-06-22 | T, I · prompt, response → binary, category, rationale | runtime |
+| [YuFeng-XGuard](#yufeng-xguard) | 2026-01-22 | T · prompt, response → category, rationale | hybrid |
 
 </details>
 
 ## Architectures
+
+<a id="adaguard"></a>
+
+### AdaGuard
+
+A Qwen3Guard-Gen decoder, trained by supervised fine-tuning and then by the SafePO reinforcement-learning method, generates an explanation and the IDs of the user-defined rules violated by an agent trajectory.
+
+AdaGuard is a guard model for LLM agents that judges an agent trajectory against rules supplied with each request rather than a fixed risk taxonomy. The authors build the AdaptiveSafety dataset of 10,939 training and 1,000 test examples with policy and behavioral counterfactuals, fine-tune Qwen3Guard-Gen actors with supervised training, and refine them with SafePO, a structured-reward group-relative policy optimization method. The model outputs an explanation and the IDs of violated rules. The paper reports results for 0.6B, 4B and 8B variants on AdaptiveSafety and DynaBench.
+
+[Paper](https://arxiv.org/abs/2609.34241) · [GitHub](https://github.com/Yunhao-Feng/AdaGuard)
+
+![AdaGuard — Figure 2 (overview of AdaGuard)](../assets/architectures/adaguard.png)
+
+*Figure 2 (overview of AdaGuard) · [Source](https://arxiv.org/abs/2609.34241)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category, rationale · **Policy:** runtime
+
+Actors of 0.6B, 4B and 8B parameters are initialized from Qwen3Guard-Gen; the paper reports binary accuracy and rule-attribution exact match on its AdaptiveSafety and DynaBench test sets, with baselines Qwen3Guard-Gen, YuFeng-XGuard-Reason and DynaGuard. Policy: the developer supplies numbered rules as text at inference time, and the model returns an explanation and the violated rule IDs. Calibration: not described in the sources.
+
+**License:** code: MIT.
+
+**Variants:** 0.6B; 4B; 8B.
+
+</details>
+
+<a id="blm-guard"></a>
+
+### BLM-Guard
+
+A Qwen2.5-VL-7B decoder processes multimodal short-video ads against supplied platform policies and generates per-policy violation decisions with reasoning traces.
+
+BLM-Guard is a multimodal content moderator for commercial short-video ads. It checks videos against supplied platform policies, producing per-policy violation decisions and interpretable reasoning, and the paper evaluates it on the BLM-Guard benchmark and external datasets.
+
+[Paper](https://arxiv.org/abs/2602.18193) · GitHub: no author-linked repository found
+
+![BLM-Guard — Input/output diagram](../assets/architectures/blm-guard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2602.18193)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, V · prompt → binary, category, severity, rationale · **Policy:** runtime
+
+The paper describes rule-anchored supervised fine-tuning followed by self-adaptive GRPO and evaluates severity, violation detection, and reasoning consistency. Policy: platform guidelines are supplied as a policy set for each moderation task. Calibration: no score calibration method is described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Qwen2.5-VL-7B-based BLM-Guard.
+
+</details>
 
 <a id="gpt-oss-safeguard"></a>
 
@@ -47,5 +110,184 @@ Research preview fine-tuned from the corresponding gpt-oss-20b and gpt-oss-120b 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 20B; 120B.
+
+</details>
+
+<a id="mas-guard"></a>
+
+### MAS-Guard
+
+MAS-Guard combines prompted task-specific LLM experts that assess eligible agent events with developer-defined Agent Charters and a Control Plane that adds deterministic route, message-format, capability, and semantic policy checks before aggregating allow, reflect, confirm, or block decisions.
+
+MAS-Guard is a runtime safeguard system for single-agent and multi-agent LLM applications. It inspects user inputs, agent messages, tool calls, tool results, and responses using local event experts and system-level policy checks, and evaluates the resulting interventions across six single-agent and multi-agent benchmarks.
+
+[Paper](https://arxiv.org/abs/2610.28397) · GitHub: no author-linked repository found
+
+![MAS-Guard — Figure 1 (PDF p. 2)](../assets/architectures/mas-guard.png)
+
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2610.28397)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary, category · **Policy:** runtime
+
+The A-Guard implementation includes experts for direct user prompt injection, tool-result prompt injection, and sensitive unintended tool calls; the system layer also checks declared roles, capabilities, routes, content types, and topic policies. Policy: runtime Agent Charters and Control Plane settings specify application roles, permitted behavior, and enforcement actions. Calibration: not described in the sources.
+
+**Variants:** Single-agent deployment; Multi-agent deployment.
+
+</details>
+
+<a id="mindguard2"></a>
+
+### MindGuard2
+
+A Qwen3.6-35B-A3B mixture-of-experts decoder fine-tuned as a reasoning guard generates a safe/unsafe classification in structured JSON and, for unsafe user turns, 3W harm triplets with brief explanations.
+
+MindGuard2 is a reasoning-based mental-health safety guard that classifies a user turn in context as safe or unsafe and describes each detected harm with a structured what, who, and when triplet. Its paper evaluates the model on public benchmarks and real-world mental-health conversations.
+
+[Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found
+
+![MindGuard2 — Input/output diagram](../assets/architectures/mindguard2.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2611.33263)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category, rationale · **Policy:** fixed
+
+The model assesses each user turn together with its preceding conversation context; supervised fine-tuning on short correct reasoning traces is followed by reinforcement learning with a reasoning-length penalty. Policy: the model classifies against a fixed what–who–when mental-health harm taxonomy; separately configurable clinician-curated rules map the predicted triplets to intervention protocols. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** MindGuard2 (Qwen3.6-35B-A3B).
+
+</details>
+
+<a id="pl-guard"></a>
+
+### PL-Guard
+
+A local generative language model grounds prompt-response pairs into normalized True/False token probabilities, and ProbLog performs probabilistic rule inference over a symbolic policy to produce a safety recommendation.
+
+PL-Guard is a neurosymbolic guardrail that separates semantic grounding from policy reasoning. A local language model estimates probabilities for policy-relevant predicates from a prompt-response pair; a ProbLog solver combines those probabilities with symbolic rules and supports a resulting safety action. The paper evaluates PL-Guard on XSTest and reports the safety-helpfulness tradeoff across policy granularities.
+
+[Paper](https://arxiv.org/abs/2608.15673) · GitHub: no author-linked repository found
+
+![PL-Guard — Figure 1](../assets/architectures/pl-guard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2608.15673)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, rationale · **Policy:** runtime
+
+The architecture separates neural predicate grounding from symbolic policy reasoning and response repair. Policy: a natural-language policy is compiled into predicates and ProbLog rules in an offline setup step and supplied to the runtime inference process. Calibration: predicate grounding uses renormalized True/False token scores; the rule probabilities are compared with a tunable threshold; predicate scores are renormalized True/False token scores.
+
+</details>
+
+<a id="rsafe"></a>
+
+### RSafe
+
+A Qwen2.5-7B-Instruct decoder uses a guided-reasoning stage to generate a structured rationale, then a decision stage emits a safe/unsafe verdict.
+
+RSafe is a reasoning-based safeguard that first examines text under an active safety policy and generates a structured rationale, then maps that rationale to a binary safe/unsafe verdict. Its Qwen2.5-7B-Instruct backbone is trained with rule-based reinforcement learning, including correctness and format rewards. The paper evaluates prompt and response harmfulness detection and reports an adaptive variant for user-defined policies.
+
+[Paper](https://arxiv.org/abs/2506.07736) · [GitHub](https://github.com/SophieZheng998/RSafe)
+
+![RSafe — Figure 1](../assets/architectures/rsafe.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2506.07736)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, rationale · **Policy:** hybrid
+
+Foundational family (pre-ledger). The paper describes standard RSafe with an eighteen-category default taxonomy and an adaptive variant that accepts user-defined policies at inference without fine-tuning; it reports prompt-level and response-level moderation. Training uses rule-based reinforcement learning with Group-Relative Policy Optimisation, correctness rewards and a format reward. Calibration: not described in the sources. Policy: standard RSafe uses the default taxonomy, while RSafe-adaptive accepts a user-defined policy in the inference instruction prompt.
+
+**Variants:** RSafe; RSafe-adaptive.
+
+</details>
+
+<a id="scope"></a>
+
+### SCOPE
+
+SCOPE compiles a natural-language policy into an executable Python program of weak-model classification predicates, deterministic extractors, and composition logic that yields a task-specific verdict or label set.
+
+SCOPE is a neurosymbolic policy-enforcement system that decomposes compound rules into narrow model predicates and deterministic extractors composed as executable code. The paper evaluates it on four real-world agentic policy tasks involving messages, multi-turn dialogues, plans, and conversations, comparing accuracy with prompt-optimization, task-decomposition, and workflow-generation baselines.
+
+[Paper](https://arxiv.org/abs/2610.31062) · GitHub: no author-linked repository found
+
+![SCOPE — Figure 1](../assets/architectures/scope.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2610.31062)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response, conversation → binary, category · **Policy:** fixed
+
+A SCOPE program can apply predicates to an entire input, selected spans, or repeatedly chosen parts, and it records a trace of predicate calls and outputs for each verdict. Policy: each program is specialized to one natural-language policy during compilation, and that policy remains fixed when the program runs. Calibration: not described in the sources.
+
+**Variants:** Policy-specific executable program.
+
+</details>
+
+<a id="singguard"></a>
+
+### SingGuard
+
+A Qwen3-VL-architecture multimodal decoder (as stated in the repository README) emits a fast judgment or a reasoning trace followed by an answer tag that names the matched policy rule or Safe.
+
+SingGuard is a family of policy-adaptive multimodal guardrail models (2B, 4B and 8B) for prompts and responses that can include images. The active safety policy is supplied at inference as natural-language rules, and the model reports a safety label, the triggered rule and, in its slow mode, a policy-grounded reasoning trace. The paper describes fast, hybrid and slow inference regimes and introduces SingGuard-Bench.
+
+[Paper](https://arxiv.org/abs/2606.22873) · [GitHub](https://github.com/inclusionAI/SingGuard)
+
+![SingGuard — Figure 2 (PDF/HTML p. 2: Overview of SingGuard)](../assets/architectures/singguard.png)
+
+*Figure 2 (PDF/HTML p. 2: Overview of SingGuard) · [Source](https://arxiv.org/abs/2606.22873)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, rationale · **Policy:** runtime
+
+Family of 2B, 4B and 8B variants trained with supervised fine-tuning over a shared fast, reasoning and answer output grammar, then fast-slow decoupled reinforcement learning; hybrid mode emits a binary label first and continues to reasoning only when that label is not confident. Policy: the active policy is supplied at inference as a runtime input and the model judges content rule by rule; without a policy it uses a default taxonomy. Calibration: not described in the sources beyond token-level confidence that triggers hybrid early exit, which the paper names as an area for future calibration work.
+
+**License:** code: Apache-2.0.
+
+**Variants:** SingGuard-2B; SingGuard-4B; SingGuard-8B.
+
+</details>
+
+<a id="yufeng-xguard"></a>
+
+### YuFeng-XGuard
+
+An instruction-tuned language-model decoder emits a risk-category token first, then can generate a natural-language explanation under an optional runtime policy.
+
+YuFeng-XGuard is a guardrail model family for risk classification of LLM interactions. Its paper describes a first-token risk-category decision with optional generated reasoning and evaluates it on safety benchmarks, including dynamic-policy tests.
+
+[Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found
+
+![YuFeng-XGuard — Input/output diagram](../assets/architectures/yufeng-xguard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2601.15588)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → category, rationale · **Policy:** hybrid
+
+The full model uses a built-in S-Eval risk taxonomy and supports dynamic policy instructions; the lightweight model is distilled from the full model. Policy: the fixed S-Eval taxonomy is the default, with categories or criteria adjustable through inference-time instructions. Calibration: the first-token probability is used as a confidence score; no additional calibration procedure is described.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** YuFeng-XGuard-Reason 8B; lightweight 0.6B variant.
 
 </details>

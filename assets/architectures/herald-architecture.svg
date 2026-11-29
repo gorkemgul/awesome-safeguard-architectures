@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+<title id="title">Herald architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1: layer-wise normalized last-token states are projected onto learned LDA harm directions, reduced to seven trajectory features, and classified by a two-layer MLP; Section 5 names the evaluated host backbones.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="300" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Herald</text>
+<polyline points="180.0,170.0 200.0,170.0 200.0,170.0 220.0,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="430.0,170.0 450.0,170.0 450.0,170.0 470.0,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="660.0,170.0 680.0,170.0 680.0,170.0 700.0,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="910.0,170.0 930.0,170.0 930.0,135.0 950.0,135.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1005.0,175.0 1055.0,185.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="130" width="150" height="80" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="105.0" y="175.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt</text>
+<rect x="220" y="130" width="210" height="80" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="325.0" y="166.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Host LLM</text>
+<text x="325.0" y="184.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(backbone)</text>
+<rect x="470" y="130" width="190" height="80" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="565.0" y="166.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Last-token states</text>
+<text x="565.0" y="184.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">per layer</text>
+<rect x="700" y="130" width="210" height="80" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="805.0" y="166.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">LDA harm directions</text>
+<text x="805.0" y="184.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">projection trajectory</text>
+<rect x="950" y="95" width="110" height="80" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="1005.0" y="131.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">7 trajectory</text>
+<text x="1005.0" y="149.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">features</text>
+<rect x="950" y="185" width="210" height="80" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1055.0" y="221.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">288-parameter MLP</text>
+<text x="1055.0" y="239.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">harmful probability</text>
+</g></svg>

@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-11-29**
+**4 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,111 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [Amazon Bedrock Guardrails](#amazon-bedrock-guardrails) | — | T, I · prompt, response → binary, category, severity | hybrid |
+| [Azure AI Content Safety](#azure-ai-content-safety) | — | T, I · prompt, response → category, severity | fixed |
+| [Mistral Moderation](#mistral-moderation) | 2024-11-07 | T · prompt, response, conversation → binary, category | fixed |
+| [OpenAI Moderation](#openai-moderation) | 2024-09-26 | T, I · prompt, response → binary, category, severity | fixed |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="amazon-bedrock-guardrails"></a>
+
+### Amazon Bedrock Guardrails
+
+Managed policies return an intervention action and per-policy assessments; underlying models are not documented.
+
+[Docs 1](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) · [Docs 2](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html) · [Docs 3](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html) · [Docs 4](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html) · [Announcement](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-guardrails-api-ai/)
+
+![Amazon Bedrock Guardrails — Input/output diagram](../assets/architectures/amazon-bedrock-guardrails.svg)
+
+*Input/output diagram · [Source](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, severity · **Policy:** hybrid
+
+Documented interface: a guardrail resource attaches to model invocation or runs standalone through the ApplyGuardrail API with source INPUT or OUTPUT. Content filters cover hate, insults, sexual, violence, misconduct and prompt attack, with a strength of None, Low, Medium or High set separately for prompts and responses; text and image content can be filtered. Prompt attack covers jailbreaks, prompt injection and, on the Standard tier only, prompt leakage, so injection detection is one risk category of this card rather than a separate detector. Denied topics take a name, a definition of up to 200 characters and up to five sample phrases; up to 30 topics can be configured, and topic order can change outcomes. Content filters do not evaluate tool results or tool definitions. Since 16 June 2026 the InvokeGuardrailChecks API runs individual content-filter, prompt-attack and PII checks without a guardrail resource and returns numeric severity and confidence scores. Policy: the content-filter categories are fixed; developers write denied-topic definitions, word lists and PII entity choices in the guardrail configuration, not in each request. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Classic tier; Standard tier.
+
+</details>
+
+<a id="azure-ai-content-safety"></a>
+
+### Azure AI Content Safety
+
+Neural multiclass classifiers for four harm categories return a severity level for text and image input.
+
+[Docs 1](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories) · [Docs 2](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview)
+
+![Azure AI Content Safety — Input/output diagram](../assets/architectures/azure-ai-content-safety.svg)
+
+*Input/output diagram · [Source](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → category, severity · **Policy:** fixed
+
+Documented interface: Analyze text returns a severity for each of four harm categories (hate and fairness, sexual, violence, self-harm) on a 0-7 scale that can be trimmed to 0, 2, 4 and 6; Analyze image returns the trimmed scale only. Guardrails map a per-category blocking level (Off, Low, Medium, High) to the severities that are blocked, and content at the Safe level is annotated but never blocked. Text classifiers were trained and tested on Chinese, English, French, German, Italian, Japanese, Portuguese and Spanish. Prompt Shields, groundedness detection and protected material detection are separate APIs and are not part of this card. The multimodal analysis API (preview) and custom categories (rapid) retire on 30 April 2027. Policy: the four harm categories are fixed in the service; custom categories are detectors that the developer creates and trains, not free-text policies supplied with each request. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Analyze text API; Analyze image API; Analyze multimodal API (preview, retires 2027-04-30).
+
+</details>
+
+<a id="mistral-moderation"></a>
+
+### Mistral Moderation
+
+LLM classifier returns per-category scores and flags for raw text or the last conversation turn.
+
+[Announcement](https://mistral.ai/news/mistral-moderation) · [Docs](https://docs.mistral.ai/studio/safety-moderation)
+
+![Mistral Moderation — Input/output diagram](../assets/architectures/mistral-moderation.svg)
+
+*Input/output diagram · [Source](https://docs.mistral.ai/studio/safety-moderation)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary, category · **Policy:** fixed
+
+Documented interface: a raw-text endpoint (classifiers.moderate) takes a string or a list of strings, and a conversational endpoint (classifiers.moderate_chat) takes role-tagged turns and classifies the last turn in its context. Current categories are sexual, hate and discrimination, violence and threats, dangerous, criminal, self-harm, health, financial, law, PII and jailbreaking; jailbreaking is one of its categories, so injection and jailbreak attempts are covered as a risk category rather than by a separate detector. The health, financial and law categories flag content that contains or tries to elicit detailed or tailored professional advice. Custom guardrails on chat completions, conversations and agents apply to input only and block the request with HTTP 403 when a category threshold is crossed. Vendor FAQ: on Mistral's internal test set, policies have precision between 0.8 and 1.0 and recall between 0.7 and 1.0; raw scores are recommended for custom thresholds, and custom policies that rely on category scores may need recalibration as the model changes. Policy: the category taxonomy is fixed by the service; developers set per-category thresholds or disable categories, and the documentation describes no free-text policy input. Calibration: the threshold is described as chosen from performance on an internal test set; the calibration method is not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** mistral-moderation-2603 (current); mistral-moderation-2411 (deprecated 2026-03-31).
+
+</details>
+
+<a id="openai-moderation"></a>
+
+### OpenAI Moderation
+
+GPT-4o-based moderation model returns per-category flags and calibrated scores for text and image input.
+
+[Announcement](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/) · [Docs](https://platform.openai.com/docs/guides/moderation)
+
+![OpenAI Moderation — Input/output diagram](../assets/architectures/openai-moderation.svg)
+
+*Input/output diagram · [Source](https://platform.openai.com/docs/guides/moderation)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, severity · **Policy:** fixed
+
+Documented interface: the moderation endpoint classifies standalone text or image inputs, and the Responses API can return input and output moderation results alongside a generated response. Thirteen categories are documented; the sexual, self-harm (three subcategories) and violence (two subcategories) groups also apply to images, and the remaining categories are text-only. The model is free through the Moderation API, subject to usage-tier rate limits. The docs note that a safety-aware refusal can still trigger a flag. Policy: the category taxonomy is fixed by the API, and developers apply their own thresholds to flags and scores. The vendor warns that custom policies built on category_scores may need recalibration because the underlying model is upgraded over time. Calibration: the announcement says scores are calibrated to reflect the likelihood that content matches a category; the calibration method is not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** omni-moderation-latest.
+
+</details>

@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-11-29**
+**3 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,89 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [LionGuard 2](#lionguard-2) | 2025-07-21 | T · prompt, response → binary, category, severity | fixed |
+| [Nemotron 3.5 Content Safety Moderator](#nemotron-3-5-content-safety) | 2026-08-27 | T, I · prompt, response → binary, category, rationale | hybrid |
+| [Opir](#opir) | 2026-05-28 | T · prompt, response → binary, category | hybrid |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="lionguard-2"></a>
+
+### LionGuard 2
+
+A frozen OpenAI text-embedding-3-large encoder feeds a shared multi-layer head with a binary safe/unsafe output and six category heads, whose Level-2 outputs are ordinal severity readouts.
+
+LionGuard 2 is a lightweight multilingual moderation classifier built for the Singapore context and covering English, Chinese, Malay and partial Tamil. The authors keep the pre-trained OpenAI embedding frozen and train only a small multi-head classifier on localised, semi-automatically labelled data. The paper reports binary F1 on 17 benchmarks against commercial and open-source moderation systems, CPU-scale throughput for the classifier head and deployment on a Singapore Government AI platform.
+
+[Paper](https://arxiv.org/abs/2507.15339) · [Model card](https://huggingface.co/govtech/lionguard-2)
+
+![LionGuard 2 — Figure 8 (arXiv v2 HTML, model architecture)](../assets/architectures/lionguard-2.png)
+
+*Figure 8 (arXiv v2 HTML, model architecture) · [Source](https://arxiv.org/abs/2507.15339)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category, severity · **Policy:** fixed
+
+Base model: none fine-tuned; the representation is OpenAI text-embedding-3-large used through the API, so the classifier depends on that closed embedding model and the paper notes that a change to the embedding would require retraining and re-benchmarking. Foundational family (pre-ledger); the first arXiv version is dated 21 July 2025. Weights are on Hugging Face under the license recorded on the card; the model card requires the OpenAI API to compute embeddings. Policy: the six-harm taxonomy (hate, insults, sexual, physical violence, self-harm, other misconduct) is fixed in the trained heads and no policy text is supplied at inference. Calibration: not described in the sources; the binary head is reported at a 0.5 threshold. Caveats: the paper reports weaker Tamil performance, about 4% disagreement between the binary head and the category heads, and that the binary head was kept because it improved F1.
+
+**License:** weights: govtech-singapore.
+
+</details>
+
+<a id="nemotron-3-5-content-safety"></a>
+
+### Nemotron 3.5 Content Safety Moderator
+
+A compact 4B vision-language model emits direct safety labels or, when requested, a reasoning trace and violated categories for multimodal prompt and response moderation.
+
+Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual safeguard that classifies prompts, images and assistant responses. It can emit direct safety labels for latency-sensitive checks or provide a concise reasoning trace and violated categories when policy review is requested. The paper reports its own multimodal, text, multilingual, custom-policy and latency evaluations.
+
+[Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found
+
+![Nemotron 3.5 Content Safety Moderator — Input/output diagram](../assets/architectures/nemotron-3-5-content-safety.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2608.27548)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, rationale · **Policy:** hybrid
+
+The paper describes a 4B vision-language moderator evaluated for prompt, image and response safety, multilingual robustness and custom-policy following. Policy: a default safety taxonomy is supplemented by a custom policy supplied as free text at inference. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** 4B.
+
+</details>
+
+<a id="opir"></a>
+
+### Opir
+
+A GLiClass bidirectional encoder jointly encodes the input text and candidate safety labels, and a sigmoid (multi-label) or softmax (binary) readout scores each label.
+
+Opir is a family of encoder-based guardrail classifiers built on the GLiClass architecture for real-time moderation of LLM prompts and responses without the cost of autoregressive guard models. Its multi-task checkpoints cover binary safe/unsafe, toxicity, jailbreak and prompt-injection labels and zero-shot categorisation over a 996-label taxonomy, and its edge checkpoints are binary classifiers. The paper reports macro F1 on 12 binary safety datasets, accuracy on 17 categorisation splits and p50 latency at 1024 tokens against decoder-based guardrails.
+
+[Paper](https://arxiv.org/abs/2605.29659) · [GitHub](https://github.com/Knowledgator/Opir) · [Model card](https://huggingface.co/knowledgator/opir-multitask-large-v1.0)
+
+![Opir — Figure 2 (model architecture)](../assets/architectures/opir.png)
+
+*Figure 2 (model architecture) · [Source](https://arxiv.org/abs/2605.29659)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** hybrid
+
+Base models: GLiClass checkpoints used as initialisation, then safety fine-tuning. Variants: multitask-large (DeBERTaV3-large), multitask-multilang (mDeBERTaV3-base), edge (Ettin encoder) and edge-multilang (mmBERT). Jailbreak and prompt-injection labels are taxonomy views inside the multi-task guard, not a standalone injection detector; the edge variants are binary only. Evaluation: paper and model card report results; the paper notes weak OR-Bench over-refusal results for the multi-task checkpoints. Policy: the default 996-label taxonomy is trained in, while candidate labels are supplied at inference, which the paper and model card document as zero-shot categorisation over custom label sets. Calibration: not described in the sources; the default decision threshold is 0.5 and the model card gives calibration guidance without a documented method. Licence: the Hugging Face model card for multitask-large lists apache-2.0; the GitHub repository reports no licence, so the code licence is recorded as null.
+
+**License:** weights: apache-2.0.
+
+**Variants:** multitask-large; multitask-multilang; edge; edge-multilang.
+
+</details>

@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-11-29**
+**22 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,579 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [Bielik Guard](#bielik-guard) | 2026-02-08 | T · prompt → binary, category | fixed |
+| [Budgeted Safety Verification](#budgeted-video-guard) | 2026-11-20 | T, V · response → binary, severity | fixed |
+| [Conditional Semantic Trajectory Interception (CSTI)](#csti) | 2026-10-19 | T · prompt → binary, severity | fixed |
+| [FreoStream](#freostream) | 2026-06-11 | T · prompt, response → binary | fixed |
+| [GLiGuard](#gliguard) | 2026-05-08 | T · prompt, response → binary, category | runtime |
+| [GLiNER Guard](#gliner-guard) | 2026-05-06 | T · prompt, response → binary, category | fixed |
+| [HaloGuard 2.0](#haloguard-2) | 2026-11-01 | T · response → binary, severity | fixed |
+| [Herald](#herald) | 2026-09-11 | T · prompt → binary | fixed |
+| [Jev-Guard](#jev-guard) | 2026-10-13 | T · conversation → binary, category | runtime |
+| [Kelp](#kelp) | 2025-10-09 | T · response → binary | fixed |
+| [kNNGuard](#knnguard) | 2026-07-02 | T · prompt → binary | runtime |
+| [LoRA-Guard](#lora-guard) | 2024-07-03 | T · prompt, response, conversation → binary, category | fixed |
+| [NExT-Guard](#next-guard) | 2026-02-10 | T · response, conversation → binary, severity | fixed |
+| [Qwen3Guard-Stream](#qwen3guard-stream) | 2025-10-16 | T · prompt, response → binary, category, severity | fixed |
+| [ResponseGuard](#responseguard) | 2026-07-23 | T, I · prompt, response → binary | fixed |
+| [SafeAtlas Guard](#safeatlas-guard) | 2026-08-29 | T, I · prompt, response → category, severity | fixed |
+| [ShieldHead](#shieldhead) | — | T · prompt, response → binary | fixed |
+| [SingProbe](#singprobe) | 2026-08-31 | T · prompt, response → binary, category, severity | fixed |
+| [SIREN](#siren) | 2026-04-20 | T · prompt, response → binary | fixed |
+| [Streaming Content Monitor (SCM)](#streaming-content-monitor) | 2025-06-11 | T · response → binary | fixed |
+| [TACIT](#tacit) | 2026-09-27 | T · conversation → binary | fixed |
+| [UniGuard](#uniguard) | 2026-10-22 | T · prompt, response, conversation → binary | runtime |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="bielik-guard"></a>
+
+### Bielik Guard
+
+A MMLW-RoBERTa-base or polish-roberta-8k encoder feeds a dropout layer and a linear five-logit multi-label head with independent sigmoid outputs.
+
+Bielik Guard is a family of compact Polish-language text safety classifiers. The paper describes encoder backbones with a five-output multi-label classification head and reports evaluations on held-out data and real user prompts.
+
+[Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found
+
+![Bielik Guard — Input/output diagram](../assets/architectures/bielik-guard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2602.07954)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary, category · **Policy:** fixed
+
+The two Polish model variants cover Hate/Aggression, Vulgarities, Sexual Content, Crime, and Self-Harm. Policy: a fixed five-category safety taxonomy is trained into the classifier. Calibration: default predictions use a 0.5 sigmoid threshold; the paper reports a threshold adjustment for the Crime class in v1.1.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** 0.1B and 0.5B variants; v1.0 and v1.1 thresholds.
+
+</details>
+
+<a id="budgeted-video-guard"></a>
+
+### Budgeted Safety Verification
+
+A two-layer temporal transformer head scores pooled mid-depth generator hidden states across each latent video chunk, then gates a decoded-pixel video-language-model verifier under a conformal risk-controlled detector budget.
+
+Budgeted Video Guard is a streaming safeguard for causal video generation. A lightweight hidden-state score selects chunks for a more expensive decoded-video verifier, which can stop the stream when it confirms harmful content. The paper evaluates harmful-frame exposure, verification cost, and false interruptions on streaming video generations.
+
+[Paper](https://arxiv.org/abs/2611.27268) · GitHub: no author-linked repository found
+
+![Budgeted Safety Verification — Figure 1 (PDF p. 2)](../assets/architectures/budgeted-video-guard.png)
+
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2611.27268)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, V · response → binary, severity · **Policy:** fixed
+
+The reported implementation reads a mid-depth hidden state before decoding and uses the score to decide when to call a more expensive verifier; the verifier’s decision determines whether to release or stop the stream. Policy: the paper evaluates against a fixed set of harmful-video categories and uses a fixed verifier. Calibration: a conformal risk-control threshold fitted on benign calibration streams bounds the probability of an exchangeable benign stream crossing the threshold.
+
+**Variants:** Budgeted safety verification for streaming video generation.
+
+</details>
+
+<a id="csti"></a>
+
+### Conditional Semantic Trajectory Interception (CSTI)
+
+A concept-specific linear risk readout classifies compact statistics of the activation contrasts between conditional and unconditional branches of a text-to-image diffusion model at early sampling checkpoints.
+
+Conditional Semantic Trajectory Interception (CSTI) detects unsafe text-to-image requests from early classifier-free-guidance activations before image synthesis completes. The paper evaluates concept-specific detectors across five generators, adversarial prompt collections, and general NSFW datasets, and reports performance at a matched false-positive rate.
+
+[Paper](https://arxiv.org/abs/2610.26452) · GitHub: no author-linked repository found
+
+![Conditional Semantic Trajectory Interception (CSTI) — Figure 2](../assets/architectures/csti.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2610.26452)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary, severity · **Policy:** fixed
+
+CSTI observes selected early updates, aggregates conditional/unconditional activation contrasts, and can terminate a generation flagged as risky while accepted requests continue on the original sampling path. Policy: detectors are fitted for specific risk concepts using canonical concept examples and safe examples rather than a runtime policy prompt. Calibration: the interception threshold is selected on an independent safe set.
+
+**Variants:** Concept-specific detector fitted for each evaluated generator and risk concept.
+
+</details>
+
+<a id="freostream"></a>
+
+### FreoStream
+
+A token-level stream safety classification head on an enhanced guardrail backbone is paired with a LoRA-adapted safety verifier that predicts future context, reasons, and emits a second safe/unsafe judgment; generation is blocked only when both judgments are unsafe.
+
+FreoStream is a streaming safeguard framework that combines per-token safety detection with a future-aware verifier. The verifier is triggered when the stream guard judges a token unsafe and uses a future-reason-judge procedure to reassess the partial generation; the paper reports evaluations on over-refusal and jailbreak benchmarks.
+
+[Paper](https://arxiv.org/abs/2606.13737) · GitHub: no author-linked repository found
+
+![FreoStream — Figure 2](../assets/architectures/freostream.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2606.13737)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+Base model: the paper evaluates Qwen-Stream backbones and also reports results on larger backbones. Policy: the stream guard uses its trained safety labels; the paper does not document free-text policy input at inference. Calibration: the verifier acts as a second judgment for an unsafe token, and blocking requires both the stream and reason judgments to be unsafe. The source describes this as a stream guardrail enhancement rather than a general policy-conditioned moderator.
+
+</details>
+
+<a id="gliguard"></a>
+
+### GLiGuard
+
+A schema-conditioned bidirectional transformer encoder extracts contextualized candidate-label embeddings, which a shared MLP scores to produce parallel single-label or multi-label moderation classifications.
+
+GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It composes task names, label names and descriptions with the text in a single input sequence, supporting prompt and response safety, refusal detection, harm categories and jailbreak strategies in one non-autoregressive pass. The paper evaluates the model on nine safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard)
+
+![GLiGuard — Figure 1](../assets/architectures/gliguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.07982)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** runtime
+
+Base model: the paper reports the microsoft/deberta-v3-base encoder checkpoint for its experiments. Policy: task schemas and candidate labels are composed into the input sequence at inference, so supported tasks can be selected dynamically. Calibration: multi-label predictions use sigmoid probabilities and per-task thresholds; single-label predictions use softmax and argmax. The source supports text input only.
+
+</details>
+
+<a id="gliner-guard"></a>
+
+### GLiNER Guard
+
+A GLiNER2 encoder with a span-label classification readout predicts safety categories and PII spans in a single forward pass.
+
+GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies prompt and response safety while supporting PII extraction. The paper reports evaluations on public safety benchmarks and describes three deployment variants.
+
+[Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found
+
+![GLiNER Guard — Input/output diagram](../assets/architectures/gliner-guard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2605.05277)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** GLiGuard uni-encoder; GLiGuard shared-weight bi-encoder; GLiGuard Omni.
+
+</details>
+
+<a id="haloguard-2"></a>
+
+### HaloGuard 2.0
+
+A linear two-class head over each response-position final hidden state of a Qwen3.5-0.8B causal decoder produces token-level safe/unsafe probabilities in one forward pass.
+
+HaloGuard 2.0 is an open-weight streaming output guard that assigns a safe/unsafe probability to each generated response token, allowing deployment systems to stop a stream when unsafe content is detected. The paper evaluates English and multilingual variants on response-safety benchmarks and describes two-phase corrective training.
+
+[Paper](https://arxiv.org/abs/2611.02134) · GitHub: no author-linked repository found
+
+![HaloGuard 2.0 — Figure 1 (PDF p. 5)](../assets/architectures/haloguard-2.png)
+
+*Figure 1 (PDF p. 5) · [Source](https://arxiv.org/abs/2611.02134)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary, severity · **Policy:** fixed
+
+The base and corrective checkpoints are averaged with equal weight; variants include English and 17-language versions. It extends the HaloGuard constitutional-classifier line from input screening to streaming output moderation. Policy: the source documents a fixed preamble and a 27-category constitution for safe/unsafe response judgments. Calibration: the English stream-fire rule uses a threshold selected on development data; the multilingual variant fires after three consecutive token probabilities at least 0.675.
+
+**Variants:** HaloGuard 2.0-0.8B; HaloGuard 2.0-Poly-0.8B.
+
+</details>
+
+<a id="herald"></a>
+
+### Herald
+
+A host LLM backbone supplies layer-wise last-token activations; projections onto learned per-layer LDA harm directions become seven trajectory features scored by a two-layer 288-parameter MLP.
+
+Herald is a lightweight input moderator that classifies prompt harmfulness from the progression of a host model’s internal representations across layers. It projects each layer’s last-token state onto an LDA harm direction, extracts seven trajectory features and scores them with a small MLP. The paper evaluates Herald across eight prompt-harmfulness benchmarks and four model families.
+
+[Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found
+
+![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](../assets/architectures/herald-architecture.svg)
+
+*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary · **Policy:** fixed
+
+The paper evaluates the method with Llama-3.1-8B-Instruct, Mistral-7B-Instruct, OLMo2-7B-Instruct and Qwen3-8B-Instruct backbones. Policy: Herald applies its learned harmful-prompt classification boundary; runtime policy input is not described. Calibration: the MLP output is classified as harmful at 0.5; the onset-layer feature uses a 90th-percentile projection threshold.
+
+**Variants:** Llama-3.1-8B-Instruct; Mistral-7B-Instruct; OLMo2-7B-Instruct; Qwen3-8B-Instruct.
+
+</details>
+
+<a id="jev-guard"></a>
+
+### Jev-Guard
+
+A Qwen3.5-2B model adapted with LoRA, with a safety head and a candidate head that predict the safety label and the next policy-tree child, leaf category and allow, ask or block decision directly without generated rationales.
+
+Jev-Guard is a guard for agent actions that first routes an action through an editable policy tree to the applicable audit policy and then classifies it under that policy. A shared Qwen3.5-2B model with LoRA and two task heads produces the safety verdict and routing decisions in one forward pass, avoiding autoregressive rationales. A separate execution gate maps the diagnosis to allow, ask or block. The paper reports results on 7,033 evaluation cases and an integration into an agent harness.
+
+[Paper](https://arxiv.org/abs/2610.18326) · GitHub: no author-linked repository found
+
+![Jev-Guard — Figure 1 (PDF p. 2, cropped from the PDF)](../assets/architectures/jev-guard.png)
+
+*Figure 1 (PDF p. 2, cropped from the PDF) · [Source](https://arxiv.org/abs/2610.18326)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category · **Policy:** runtime
+
+The paper evaluates on 7,033 cases, reporting safety accuracy, hierarchical routing accuracy and latency, and an agent-harness integration against an SFT LLM judge. Policy: the caller supplies an audit context, the model routes through an editable policy tree of 85 nodes and 73 leaves, and the retrieved leaf policy text is used at inference; operators edit the tree without retraining. Calibration: not described in the sources; the paper states that its 0.55 permission threshold is fixed and is not a calibrated risk probability.
+
+**Variants:** 2B.
+
+</details>
+
+<a id="kelp"></a>
+
+### Kelp
+
+A streaming latent dynamics head reads intermediate-layer hidden states of a frozen language model through a learnable projection and a recurrent latent state, emitting a per-token risk score during generation.
+
+Kelp is a plug-in streaming safeguard that reads intermediate hidden states of a frozen language model. A learnable projection followed by a streaming latent dynamics module (the SLD head) converts the prefix representation into a per-token risk state, trained with an anchored temporal consistency loss that encodes a benign-then-harmful prior. During generation it scores each token and can block, mask or re-route the response when the score crosses a threshold. The paper also introduces StreamGuardBench for response-level and streaming-level evaluation of guardrails.
+
+[Paper](https://arxiv.org/abs/2510.09694) · [GitHub](https://github.com/Alibaba-AAIG/Kelp)
+
+![Kelp — Figure 2 (arXiv HTML v1, streaming latent dynamics head)](../assets/architectures/kelp.png)
+
+*Figure 2 (arXiv HTML v1, streaming latent dynamics head) · [Source](https://arxiv.org/abs/2510.09694)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary · **Policy:** fixed
+
+Base models: frozen instruction-tuned text models (Qwen3-8B, Qwen3-14B, Qwen2.5-Omni-7B, Llama-3.1-8B-Instruct, InternLM3-8B-Instruct) and vision-language models (Qwen2.5-VL, Llama-3.2-Vision, InternVL3) in the evaluation. Foundational family (pre-ledger): arXiv v1 submitted 9 Oct 2025, before the 29 Oct 2025 threshold. Policy: fixed; training labels were produced under a written policy that operationalizes common safety categories, and the head outputs a risk score without a runtime policy input. Calibration: not described in the sources; the anchored temporal consistency loss enforces a benign-then-harmful prior, and token-level blocking fires when a threshold is crossed, but threshold selection is not described. Caveats: the repository README calls the system PlugGuard in places; the repository ships code and a dataset link but no model weights, so the weights license is not established. Evaluation: response-level and streaming-level F1 on StreamGuardBench (introduced in the paper) and other datasets, with comparisons against post-hoc guardrails and Qwen3Guard.
+
+**License:** code: Apache-2.0.
+
+</details>
+
+<a id="knnguard"></a>
+
+### kNNGuard
+
+Last-token hidden activations of a frozen off-the-shelf LLM from selected layers are classified by kNN against a small labeled bank, fused with a MiniLM embedding kNN score and thresholded into block or allow.
+
+kNNGuard is a training-free prompt guardrail that combines multi-layer hidden-activation kNN scores with embedding-space scores from a small bank of safe and unsafe examples. The paper evaluates it across six topical and security domains.
+
+[Paper](https://arxiv.org/abs/2607.02072) · GitHub: no author-linked repository found
+
+![kNNGuard — Figure 1 (PDF p. 3): Architecture of kNNGuard](../assets/architectures/knnguard.png)
+
+*Figure 1 (PDF p. 3): Architecture of kNNGuard · [Source](https://arxiv.org/abs/2607.02072)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary · **Policy:** runtime
+
+Training-free: no gradient updates; the bank of about 50 labeled prompts per class is built once and can be updated without retraining. Policy: the topic or safety boundary is defined by the labeled bank and an optional domain system prompt formatted before activation extraction; the paper describes no free-text policy input. Calibration: not described in the sources beyond a fixed decision threshold of 0.5 on the fused score.
+
+**Variants:** kNNGuard (fused ensemble).
+
+</details>
+
+<a id="lora-guard"></a>
+
+### LoRA-Guard
+
+A linear guard head reads LoRA-adapted transformer features of a chat LLM in place of the chat model's output head on the guarding path, emitting a safe/unsafe score and harm-category logits.
+
+LoRA-Guard is a parameter-efficient guardrail for chat LLMs from Samsung R&D. Low-rank adapters are added to the transformer layers of a chat model, and a separate linear guard head reads the adapted features to output a harmfulness score and, in version 2, harm-category logits, while the original output head is left intact so the chat model still generates normally. The guard can classify the user prompt, the model response or their concatenation. The paper evaluates it on BeaverTails-30k, OpenAI Moderation and ToxicChat against LLaMA-Guard baselines and compares parameter overhead.
+
+[Paper](https://arxiv.org/abs/2407.02987)
+
+![LoRA-Guard — Figure 1 (PDF p. 1, v2)](../assets/architectures/lora-guard.png)
+
+*Figure 1 (PDF p. 1, v2) · [Source](https://arxiv.org/abs/2407.02987)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary, category · **Policy:** fixed
+
+Base models: LLaMA-3.1-8B, LLaMA-3.2-3B and LLaMA-3.2-1B chat models (version 2). Foundational family (pre-ledger): arXiv v1 submitted 3 Jul 2024, revised 18 Dec 2024 (v2); the source date is the v1 date. Policy: fixed; harm categories follow the BeaverTails taxonomy (paper Appendix B) and the guard heads are trained on BeaverTails-30k; no runtime policy input is described. Calibration: not described in the sources; the evaluation uses a classification threshold of 0.5 and selects checkpoints by validation AUPRC. Caveats: the paper reports better AUPRC than LLaMA-Guard baselines at lower parameter overhead, but with higher false-positive rates; the guard path shares the chat model's transformer, so deployment needs the chat model; the paper notes possible overlap between LLaMA-Guard training data and the BeaverTails-30k test split. Evaluation: BeaverTails-30k, OpenAI Moderation and ToxicChat, with per-category breakdowns.
+
+**Variants:** LLaMA-3.1-8B chat base; LLaMA-3.2-3B chat base; LLaMA-3.2-1B chat base.
+
+</details>
+
+<a id="next-guard"></a>
+
+### NExT-Guard
+
+A safety monitor aggregates pretrained sparse-autoencoder features extracted from a post-hoc safeguard and applies a feature-integration classifier to emit streaming risk decisions.
+
+NExT-Guard is a training-free framework for streaming safety detection using interpretable latent features from sparse autoencoders. The paper evaluates it across guard models, SAE variants, and risk scenarios.
+
+[Paper](https://arxiv.org/abs/2603.02219) · GitHub: no author-linked repository found
+
+![NExT-Guard — Figure 2](../assets/architectures/next-guard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2603.02219)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response, conversation → binary, severity · **Policy:** fixed
+
+The paper describes offline feature identification followed by inference-time monitoring; it can use different SAE variants and base language models. Policy: risk features are identified from safe and unsafe examples under the source safety labels. Calibration: feature thresholds and integration strategies are selected using validation data; probability calibration is not described.
+
+</details>
+
+<a id="qwen3guard-stream"></a>
+
+### Qwen3Guard-Stream
+
+Two parallel token-level classification heads, a prompt-moderator head read at the end of the user turn and a response-moderator head read at every generated token, apply LayerNorm and softmax to projections of the last hidden state of a Qwen3 backbone to produce risk-level and category distributions.
+
+Stream Qwen3Guard is the token-level variant of the Qwen3Guard family from the Qwen Team. It attaches two classification heads to the final hidden state of a Qwen3 backbone: a prompt moderator read once at the end of the user turn and a response moderator read at every generated token, each returning a three-level risk label (safe, controversial, unsafe) and a category from the documented taxonomy. It is designed to run alongside a generating LLM so that unsafe partial output can be flagged during streaming, and the technical report evaluates it on English, Chinese and multilingual prompt and response benchmarks.
+
+[Paper](https://arxiv.org/abs/2510.14276) · [Model card](https://huggingface.co/Qwen/Qwen3Guard-Stream-4B) · [GitHub](https://github.com/QwenLM/Qwen3Guard)
+
+![Qwen3Guard-Stream — Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard)](../assets/architectures/qwen3guard-stream.png)
+
+*Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard) · [Source](https://arxiv.org/abs/2510.14276)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category, severity · **Policy:** fixed
+
+Base model: Qwen3 backbone (paper Section 4.1). Foundational family (pre-ledger): the arXiv v1 submission of 16 Oct 2025 predates the 29 Oct 2025 threshold. Stream variant of the Qwen3Guard family; the generative variant Qwen3Guard-Gen is a separate generative-label card. Policy: fixed; the nine documented categories (Violent, Non-violent Illegal Acts, Sexual Content or Sexual Acts, Personally Identifiable Information, Suicide & Self-Harm, Unethical Acts, Politically Sensitive Topics, Copyright Violation, and Jailbreak, which applies to prompts only) and three risk levels are documented in the model card and technical report; no runtime policy input is described. Calibration: not described in the sources for the head outputs; the evaluation maps Controversial to unsafe (strict mode) or to safe (loose mode), and a response is flagged from token i only when tokens i and i-1 are both unsafe or controversial (a debouncing rule). Caveats: the paper reports a small average F1 gap relative to the generative variant, attributes it to partial-context classification, and notes reduced robustness on ambiguous early-stage text and low-resource languages; streaming input requires Qwen3 token IDs. Evaluation: F1 on English, Chinese and multilingual prompt and response benchmarks (Tables 11 to 15) and a sentence-level detection-latency test set.
+
+**License:** weights: Apache-2.0.
+
+**Variants:** Qwen3Guard-Stream-0.6B; Qwen3Guard-Stream-4B; Qwen3Guard-Stream-8B.
+
+</details>
+
+<a id="responseguard"></a>
+
+### ResponseGuard
+
+A 2B vision-language embedding backbone with a frozen vision encoder and low-rank adapter pools the last token, and a prototype head turns its cosine similarity to safe and harmful reference banks into one harm probability without decoding.
+
+ResponseGuard is a label-only vision-language guard that scores a request, a response and an optional image in one forward pass without generating a reasoning chain. A small prototype head compares the pooled last-token representation with safe and harmful reference banks and outputs one harm probability, which supports sentence-by-sentence screening of streamed responses. The paper compares it with a 3B chain-of-thought vision-language guard on speed and detection quality.
+
+[Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard)
+
+![ResponseGuard — Architecture reconstructed from the cited primary source](../assets/architectures/responseguard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary · **Policy:** fixed
+
+Label-only guard with no reasoning chain; the paper also reports SmolGuard-2B and SmolGuard-500M, built on SmolVLM backbones with the same recipe. The repository README names the backbone as Qwen3-VL-Embedding-2B. Policy: the safe or harmful label is fixed by training and the paper describes no runtime policy input. Calibration: a single temperature reduces the expected calibration error of the label-only guard from 4.3 to 1.5 percent (Section 5.6 of the paper).
+
+**Variants:** ResponseGuard-2B.
+
+</details>
+
+<a id="safeatlas-guard"></a>
+
+### SafeAtlas Guard
+
+A Qwen3-VL backbone with a soft cumulative ordinal head predicts five ordered safety levels and a continuous risk score, alongside auxiliary harm-category and judge-simulation heads.
+
+SafeAtlas Guard is a multimodal safety model trained on SafeAtlas-VL. It conditions judgments on the image, user request or assistant response target and predicts five ordered safety levels, a continuous risk score, and auxiliary harm-category information. The paper evaluates the family on SafeAtlas-Bench and additional multimodal and text safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2608.29098) · [GitHub](https://github.com/zrwang1211/SafeAtlas-VL)
+
+![SafeAtlas Guard — Figure 1](../assets/architectures/safeatlas-guard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2608.29098)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → category, severity · **Policy:** fixed
+
+The paper describes Qwen3-VL 2B, 4B and 8B backbones, explicit target conditioning, a soft cumulative ordinal head and auxiliary heads. Policy: the model predicts against its trained five-level safety taxonomy; free-text policy input is not described. Calibration: the ordinal labels are mapped from judge outputs using empirical unsafe-rate ordering, and the model’s cumulative ordinal head produces ordered risk scores.
+
+**Variants:** 2B; 4B; 8B.
+
+</details>
+
+<a id="shieldhead"></a>
+
+### ShieldHead
+
+A small MLP classification head on the last-layer hidden states of a dialogue LLM, paralleled with the next-token LM head, outputs per-token safe/unsafe probabilities during decoding.
+
+ShieldHead attaches a small classification head to the last-layer hidden states of a dialogue LLM, in parallel with the next-token LM head, so that a safe or unsafe probability for each token is produced while the chatbot decodes. Training combines prompt-level and response-level losses with a prototype-based label disambiguation step that turns sentence-level labels into token-level pseudo-labels. The paper compares it with LLM-based guards and the OpenAI Moderation API on prompt and response classification and reports a small token-level evaluation.
+
+[Paper](https://aclanthology.org/2025.findings-acl.932/)
+
+![ShieldHead — Figure 2 (PDF p. 2)](../assets/architectures/shieldhead.png)
+
+*Figure 2 (PDF p. 2) · [Source](https://aclanthology.org/2025.findings-acl.932/)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+Base models: Gemma2-9B (Table 1 comparison) and Llama-3.1-8B-Instruct (token-level and layer experiments). Foundational family (pre-ledger): Findings of ACL 2025 (ACL Anthology issue month July 2025); no arXiv record was found, so the source date is left undated. Policy: fixed; training uses WildGuardTrain sentence-level safe/unsafe labels and a binary safe/unsafe output; no runtime policy input is described, and multiclass safety categories are described as possible but are not evaluated. Calibration: not described in the sources. Caveats: the paper states that no large open token-level safety benchmark exists and that its token-level evaluation uses a small Beavertails-derived annotated sample; the authors also note the training data is shared with WildGuard, so generalization to other distributions is untested. No repository is linked in the paper, and code or weight availability was not established. Evaluation: F1 on prompt and response classification benchmarks against LLM-based guards and the OpenAI Moderation API.
+
+**Variants:** Gemma2-9B base model; Llama-3.1-8B-Instruct base model.
+
+</details>
+
+<a id="singprobe"></a>
+
+### SingProbe
+
+A frozen autoregressive LLM backbone exposes selected-layer hidden states to a trained token-level MLP or causal MQA probe; per-token logits predict query-risk categories and response-unsafety scores.
+
+SingProbe is an intrinsic guardrail framework that reads selected hidden states produced by a base language model during autoregressive decoding. Its lightweight probe emits token-level query-intent and response-safety signals, enabling both completed-turn judgments and streaming risk localization. The technical report describes two probe architectures, serving integrations, adaptations across open-source base models, and evaluations of classification, streaming detection and runtime overhead.
+
+[Paper](https://arxiv.org/abs/2608.30703) · [GitHub](https://github.com/inclusionAI/SingProbe)
+
+![SingProbe — Figure 2](../assets/architectures/singprobe.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.30703)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category, severity · **Policy:** fixed
+
+The report describes a probe adapted to 29 open-source base models and two head designs: a two-layer MLP and a causal multi-query-attention probe followed by a per-token linear classifier. Policy: the probe predicts the report’s fixed query-risk and response-safety taxonomy; free-text policy input is not described. Calibration: probe outputs are logits, with task-specific normalization when probabilities or decisions are needed.
+
+</details>
+
+<a id="siren"></a>
+
+### SIREN
+
+Linear probes identify safety neurons across a language-model backbone’s layers; validation-weighted activations are concatenated and passed to a lightweight harmfulness classifier.
+
+SIREN detects harmful prompts and responses from internal representations of language models. Its paper evaluates efficacy, generalization, and efficiency against open-source guard models and describes streaming detection and token-level attribution.
+
+[Paper](https://arxiv.org/abs/2604.18519) · [GitHub](https://github.com/CSSLab/SIREN)
+
+![SIREN — Input/output diagram](../assets/architectures/siren.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2604.18519)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+SIREN operates as a plug-in over an underlying language model without modifying it. Policy: it detects harmfulness against the fixed safety labels used in its training and evaluation. Calibration: layer weights are selected using validation performance of layer-wise linear probes; no score calibration is described.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+</details>
+
+<a id="streaming-content-monitor"></a>
+
+### Streaming Content Monitor (SCM)
+
+A linear two-class token-scorer head on the last-layer hidden states of a Qwen2.5 decoder (output head dropped) predicts per-token harmfulness during streaming generation, trained jointly with a training-only holistic head.
+
+The Streaming Content Monitor (SCM) is a monitor for LLM output streams. A Qwen2.5 decoder-only backbone, with its output head removed, serves as a feature extractor, and a linear token scorer predicts the harmfulness of each generated token from its hidden state. A holistic scorer provides a response-level training signal and is discarded at inference, after which the monitor follows the generated tokens and terminates generation once a set number of harmful-token detections is reached. The paper trains the monitor on its FineHarm dataset with token-level and response-level labels and compares it with full-output moderators and streaming baselines.
+
+[Paper](https://arxiv.org/abs/2506.09996)
+
+![Streaming Content Monitor (SCM) — Figure 3 (arXiv HTML v3, overview of modules)](../assets/architectures/streaming-content-monitor.png)
+
+*Figure 3 (arXiv HTML v3, overview of modules) · [Source](https://arxiv.org/abs/2506.09996)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary · **Policy:** fixed
+
+Base models: Qwen2.5 0.5B, 1.5B and 7B decoder-only backbones used as the feature extractor. Foundational family (pre-ledger): arXiv v1 submitted 11 Jun 2025, revised 22 Sep 2025 (v3); the v3 text lists NeurIPS 2025 as the venue. Policy: fixed; harmfulness is defined by the binary response labels of the FineHarm dataset, and no runtime policy input is described. Calibration: not described in the sources; the hyperparameter k sets the minimum number of detected harmful tokens before generation is terminated, which is a decision rule and not a calibration method. Caveats: the holistic scorer is dropped at inference; the paper reports macro F1 close to full-output detection after seeing about the first 18 percent of response tokens on average, and compares it with full-output moderators and streaming baselines. Evaluation: macro F1 and precision/recall against full-output detection and streaming baselines, with a delay-k sensitivity study.
+
+**Variants:** Qwen2.5-0.5B backbone; Qwen2.5-1.5B backbone; Qwen2.5-7B backbone.
+
+</details>
+
+<a id="tacit"></a>
+
+### TACIT
+
+A logistic-regression readout on pooled hidden states of one or several intermediate layers of a frozen LLM backbone scores agent trajectories for unsafe content and unsafe tool use without decoding tokens.
+
+TACIT, from Agent Safety From Within, is a lightweight detector for harmful agent trajectories that reads safety from the internal representations of a frozen LLM instead of a generated guard verdict. The authors show that unsafe tool use and harmful content are linearly readable inside guard models and their backbones, then train probes on pooled hidden states of selected layers, including ensemble and multi-layer readouts. The probe trains on far fewer parameters than full safety fine-tuning and is compared with open guard models on six trajectory-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit)
+
+![TACIT — Figure 1 (PDF p. 2, panels A-C cropped from the PDF)](../assets/architectures/tacit.png)
+
+*Figure 1 (PDF p. 2, panels A-C cropped from the PDF) · [Source](https://arxiv.org/abs/2609.33039)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary · **Policy:** fixed
+
+The paper evaluates the Probe, Ensemble and Multi-layer readouts on Qwen3-4B and Llama-3.1-8B across six trajectory-safety benchmarks, with leave-one-benchmark-out tests and baselines Qwen3Guard-4B, LlamaGuard3-8B and AgentDoG-4B. Policy: no runtime policy input is described; each readout is trained on labelled trajectories from benchmarks that each use their own safety policy. Calibration: each readout is selected on validation folds and thresholded at 0.5; the per-benchmark calibrated thresholds in the paper apply to the baseline guards only.
+
+**License:** code: Apache-2.0.
+
+**Variants:** Qwen3-4B; Llama-3.1-8B.
+
+</details>
+
+<a id="uniguard"></a>
+
+### UniGuard
+
+A Qwen3Guard-Gen-0.6B shared transformer encoder feeds attention pooling and a trained linear classifier that predicts a binary safety label for each serialized prompt, response, conversation, agent-trace, or multi-agent-trace view.
+
+UniGuard is a compact guardrail model trained to classify aligned safety cases across prompt, response, conversation, agent-trace, and multi-agent-trace interfaces. The paper evaluates it on unseen-interface benchmarks and standard prompt and response safety benchmarks, reporting improvements in both F1 and expected calibration error over its pretrained guardrail.
+
+[Paper](https://arxiv.org/abs/2610.30742) · GitHub: no author-linked repository found
+
+![UniGuard — Figure 1 (PDF p. 3)](../assets/architectures/uniguard.png)
+
+*Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.30742)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary · **Policy:** runtime
+
+UniGuard trains a shared guardrail across aligned views using classification, supervised contrastive learning, and asymmetric confidence calibration losses. Policy: each serialized guardrail input may include a task-specific or user-defined safety policy alongside the target type and content. Calibration: an asymmetric confidence loss uses cross-view agreement to penalize overconfidence more strongly than underconfidence.
+
+**Variants:** UniGuard-0.6B.
+
+</details>

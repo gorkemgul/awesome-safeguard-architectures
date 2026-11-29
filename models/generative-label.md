@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-11-29**
+**25 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,665 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [Aegis Guard](#aegis-guard) | 2024-04-09 | T · prompt, response → binary, category | fixed |
+| [AgentDoG](#agentdog) | 2026-01-26 | T · conversation → binary, category, rationale | fixed |
+| [BingoGuard](#bingoguard) | 2025-03-09 | T · prompt, response → binary, category, severity | fixed |
+| [CoLaGuard](#colaguard) | 2026-05-27 | T · prompt, response → binary, category | fixed |
+| [DT-Guard](#dt-guard) | 2026-07-07 | T · prompt, response → binary, category | fixed |
+| [ExpGuard](#expguard) | 2026-03-03 | T · prompt, response → binary | fixed |
+| [FinGuard](#finguard) | 2026-05-28 | T · prompt, response → binary, category | hybrid |
+| [FlexGuard](#flexguard) | 2026-02-27 | T · prompt, response → binary, category, severity, rationale | hybrid |
+| [GuardReasoner](#guardreasoner) | 2025-01-30 | T, I, A, V · prompt, response → binary, rationale | fixed |
+| [HaloGuard 1.0](#haloguard) | 2026-07-02 | T · prompt → binary, category | fixed |
+| [HazardAuditor](#hazard-auditor) | 2026-09-14 | T · conversation → binary, rationale | fixed |
+| [IndicGuard](#indicguard) | 2026-06-22 | T · prompt, response → binary, category | fixed |
+| [JudiAct](#judiact) | 2026-11-21 | T, I · prompt, response → category, rationale | runtime |
+| [Llama Guard](#llama-guard) | 2023-12-07 | T, I · prompt, response → binary, category | hybrid |
+| [LlavaGuard](#llavaguard) | 2024-06-07 | T, I · prompt → binary, category, severity, rationale | runtime |
+| [PolyGuard](#polyguard) | 2025-04-06 | T · prompt, response → binary, category | fixed |
+| [ProGuard](#proguard) | 2025-12-29 | T, I · prompt, response → binary, category, rationale | hybrid |
+| [Qwen3Guard-Gen](#qwen3guard-gen) | 2025-10-16 | T · prompt, response → binary, category | fixed |
+| [RealGuard](#realguard) | 2026-08-04 | T · prompt, response → binary, rationale | fixed |
+| [SALMONN-Guard](#salmonn-guard) | 2025-11-13 | T, A · prompt → binary | fixed |
+| [SEA-Guard](#sea-guard) | 2026-02-02 | T, I · prompt, response → severity | fixed |
+| [ShieldLM](#shieldlm) | 2024-02-26 | T · response → binary, category, rationale | hybrid |
+| [StepGuard](#stepguard) | 2026-08-25 | T · conversation → binary, category, rationale | fixed |
+| [ThinkingGuard](#thinkingguard) | 2026-09-29 | T, I · prompt → binary, category, rationale | fixed |
+| [WildGuard](#wildguard) | 2024-06-26 | T · prompt, response → binary, category | fixed |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="aegis-guard"></a>
+
+### Aegis Guard
+
+Instruction-tuned language-model experts generate textual safety labels using an Aegis hazard taxonomy.
+
+Aegis comprises language-model safety experts trained with the AEGISSAFETYDATASET and an online adaptive ensemble framework. The paper evaluates the expert models and describes their use for content moderation; the generative verdict is produced by the language-model experts.
+
+[Paper](https://arxiv.org/abs/2404.05993)
+
+![Aegis Guard — Figure 1 (Aegis overview)](../assets/architectures/aegis-guard.png)
+
+*Figure 1 (Aegis overview) · [Source](https://arxiv.org/abs/2404.05993)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Foundational family (pre-ledger). The AEGIS paper presents AEGISSAFETYEXPERTS as individual moderation models and separately describes AEGIS as an ensemble with online adaptation. Policy: the experts classify against the fixed taxonomy described in the source. Calibration: not described in the sources.
+
+**Variants:** Defensive and permissive experts; Aegis 2.0 models.
+
+</details>
+
+<a id="agentdog"></a>
+
+### AgentDoG
+
+Supervised fine-tuned Qwen and Llama decoders generate safety verdicts and fine-grained risk diagnoses from agent interaction trajectories.
+
+AgentDoG is a family of diagnostic guardrails that classifies agent interaction trajectories and can identify risk sources, failure modes, and likely harms. Its paper evaluates the models on agent-safety benchmarks and describes supervised fine-tuning of Qwen and Llama backbones.
+
+[Paper](https://arxiv.org/abs/2601.18491) · [GitHub](https://github.com/AI45Lab/AgentDoG)
+
+![AgentDoG — Input/output diagram](../assets/architectures/agentdog.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2601.18491)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category, rationale · **Policy:** fixed
+
+AgentDoG evaluates complete interaction trajectories and provides binary safety labels plus a three-dimensional diagnosis of risk source, failure mode, and real-world harm. Policy: the paper’s agentic safety taxonomy is fixed in the training labels and task instructions. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** AgentDoG-Qwen3-4B; AgentDoG-Qwen2.5-7B; AgentDoG-Llama3.1-8B; fine-grained diagnosis variants.
+
+</details>
+
+<a id="bingoguard"></a>
+
+### BingoGuard
+
+A Llama 3.1 decoder generates safe/unsafe labels with a topic category and response-severity level under the BingoGuard taxonomy.
+
+BingoGuard is an LLM-based content moderation system that predicts binary safety labels and response severity levels using topic-specific rubrics. Its paper reports evaluation on its human-labeled BingoGuardTest and public moderation benchmarks.
+
+[Paper](https://arxiv.org/abs/2503.06550)
+
+![BingoGuard — Figure 1 (overview, PDF p. 2)](../assets/architectures/bingoguard.png)
+
+*Figure 1 (overview, PDF p. 2) · [Source](https://arxiv.org/abs/2503.06550)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category, severity · **Policy:** fixed
+
+Foundational family (pre-ledger). BingoGuard-llama3.1-8B is trained for query classification, response classification, and response-severity classification; the paper also reports Phi-3-based severity and ablation variants. Policy: the paper supplies its fixed 11-topic taxonomy and severity rubrics in the prompt. Calibration: not described in the sources.
+
+**Variants:** Llama 3.1 8B.
+
+</details>
+
+<a id="colaguard"></a>
+
+### CoLaGuard
+
+A decoder-only guardrail performs recurrent latent-state reasoning over prompt and response text, then autoregressively generates the final prompt and response safety labels.
+
+CoLaGuard is a latent-reasoning safeguard for prompt and response moderation. Its staged training progressively replaces explicit rationale tokens with recurrent latent states, and at inference it processes a fixed latent span before generating the final safety labels. The paper evaluates it across ten prompt and response moderation settings spanning eight benchmarks.
+
+[Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard)
+
+![CoLaGuard — Figure 1](../assets/architectures/colaguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.29068)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Base model: the paper describes CoLaGuard variants and compares against Llama Guard 3 and GuardReasoner. Policy: the evaluated safety categories are fixed in the guardrail training and no policy text supplied at inference is documented. Calibration: not described in the sources. The paper limits its evaluation to text-based prompt and response harmfulness detection.
+
+</details>
+
+<a id="dt-guard"></a>
+
+### DT-Guard
+
+A Qwen3-4B-base decoder, trained with reasoning supervision, generates structured Intent, Category and Safety labels as text at inference without reasoning traces.
+
+DT-Guard is a content safety guardrail trained with reasoning supervision and designed to emit structured safety labels without reasoning traces at inference. It predicts intent, risk category, and safety labels, and the paper evaluates it on prompt-side and response-side safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found
+
+![DT-Guard — Architecture reconstructed from the cited primary source](../assets/architectures/dt-guard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Trained with Reasoning-Active Training and run with Reasoning-Free Inference; the RG-PHO stage applies supervised and rollout-contrastive preference optimization to hard cases. Policy: the nine risk categories are fixed by the training data and the paper describes no runtime policy input. Calibration: not described in the sources.
+
+**Variants:** DT-Guard 4B.
+
+</details>
+
+<a id="expguard"></a>
+
+### ExpGuard
+
+A Qwen2.5 decoder fine-tuned on domain-specific moderation data generates safe or unsafe labels for prompts and prompt-response pairs.
+
+ExpGuard is a family of LLM content moderators trained for harmful prompts and responses in financial, medical, and legal domains. The paper describes safe/unsafe label generation and evaluates the family on its expert-annotated ExpGuardTest and public safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2603.02588) · [GitHub](https://github.com/brightjade/ExpGuard)
+
+![ExpGuard — Input/output diagram](../assets/architectures/expguard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2603.02588)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+The paper reports model sizes from 1.5B through 14B and evaluates its Qwen2.5-7B main model. Policy: the model is instructed to judge against a fixed risk taxonomy; the paper describes no free-text runtime policy input. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Qwen2.5 1.5B; Qwen2.5 3B; Qwen2.5 7B; Qwen2.5 14B.
+
+</details>
+
+<a id="finguard"></a>
+
+### FinGuard
+
+A Qwen3-8B decoder fine-tuned for financial compliance detection generates query- and response-level violation verdicts with associated risk categories.
+
+FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.
+
+[Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard)
+
+![FinGuard — Figure 1](../assets/architectures/finguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.29427)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** hybrid
+
+Base model: Qwen3-8B. Policy: the model is trained with a fixed Chinese financial compliance taxonomy and the paper also demonstrates adaptation to institution-specific policies using policy documents. Calibration: not described in the sources. The paper reports a single-jurisdiction, Chinese-language evaluation and notes that general-purpose jailbreak robustness is not tested.
+
+</details>
+
+<a id="flexguard"></a>
+
+### FlexGuard
+
+An instruction-tuned language-model decoder produces a risk category, continuous 0–100 risk score, and rationale; a deployment threshold converts the score to a strictness-specific verdict.
+
+FlexGuard is an LLM-based content moderator designed to adapt decisions to different enforcement strictness levels. Its paper introduces FlexBench and evaluates FlexGuard on that benchmark and public moderation benchmarks.
+
+[Paper](https://arxiv.org/abs/2602.23636) · [GitHub](https://github.com/TommyDzh/FlexGuard)
+
+![FlexGuard — Figure 3](../assets/architectures/flexguard.png)
+
+*Figure 3 · [Source](https://arxiv.org/abs/2602.23636)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category, severity, rationale · **Policy:** hybrid
+
+The source describes risk-alignment training and adaptive threshold selection. Policy: the model uses its risk taxonomy, while strictness is set through a deployment threshold. Calibration: rubric-guided score distillation and label-consistent score calibration are described.
+
+</details>
+
+<a id="guardreasoner"></a>
+
+### GuardReasoner
+
+Llama-family and related decoder models generate intermediate reasoning steps and a moderation label for prompt harmfulness, response harmfulness, or refusal detection.
+
+GuardReasoner is a reasoning-based safeguard family that generates moderation results and intermediate reasoning for prompt and response harmfulness and refusal detection. The paper reports evaluation across 13 benchmarks and three guardrail tasks, with 1B, 3B, and 8B variants; a later Omni variant extends reasoning-based moderation to text, image, video, and audio inputs.
+
+[Paper 1](https://arxiv.org/abs/2501.18492) · [Paper 2](https://arxiv.org/abs/2602.03328) · [GitHub](https://github.com/zzh-thu-22/GuardReasoner-Omni)
+
+![GuardReasoner — Figure 2 (training pipeline overview)](../assets/architectures/guardreasoner.png)
+
+*Figure 2 (training pipeline overview) · [Source](https://arxiv.org/abs/2501.18492)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I, A, V · prompt, response → binary, rationale · **Policy:** fixed
+
+Foundational family (pre-ledger). The paper uses Llama 3.2 1B and 3B and Llama 3.1 8B backbones, trained with reasoning supervised fine-tuning and hard-sample direct preference optimization. Policy: inference follows a designed instruction and the training datasets’ safety labels; arbitrary runtime policy input is not described. Calibration: not described in the sources. The related GuardReasoner-Omni release extends the same reasoning-and-label generation readout to text, images, video, and audio using a separately trained 3B/7B model family.
+
+**Variants:** 1B; 3B; 8B; GuardReasoner-Omni 3B; GuardReasoner-Omni 7B.
+
+</details>
+
+<a id="haloguard"></a>
+
+### HaloGuard 1.0
+
+A Qwen3.5 decoder trained as a generative classifier emits one constitution-attributed label that combines a verdict with a primary policy category, chosen by argmax over the label set.
+
+HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers implementing a constitutional-classifier approach. The paper reports 0.8B and 4B variants and evaluations across seven prompt-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found
+
+![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](../assets/architectures/haloguard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary, category · **Policy:** fixed
+
+Open-weights family of 0.8B and 4B input guards trained with next-token cross-entropy on target label tokens, and run over sliding windows for long inputs. Policy: a 46-policy safety constitution drives data generation and the classifier decides from the prompt and the constitution represented in training; the paper describes no runtime constitution input. Calibration: not described in the sources.
+
+**License:** weights: apache-2.0.
+
+**Variants:** HaloGuard 1.0-0.8B; HaloGuard 1.0-4B.
+
+</details>
+
+<a id="hazard-auditor"></a>
+
+### HazardAuditor
+
+A Qwen3Guard-Gen-8B decoder, fine-tuned on normalized agent execution traces, generates a safety verdict and its supporting rationale.
+
+HazardAuditor is a generative guard model for computer-use agent execution traces. The paper normalizes events from heterogeneous agents, trains a Qwen3Guard-Gen-8B initialized model with supervised fine-tuning and Guard Policy Optimization, and evaluates the resulting guard across agent frameworks and safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2609.15134) · GitHub: no author-linked repository found
+
+![HazardAuditor — Figure 1](../assets/architectures/hazard-auditor.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2609.15134)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, rationale · **Policy:** fixed
+
+The paper initializes the guard from Qwen3Guard-Gen-8B and fine-tunes it with supervised fine-tuning and Guard Policy Optimization on normalized traces. Policy: the model applies the paper’s execution-safety labels; runtime free-text policies are not described. Calibration: the paper does not describe post-hoc calibration.
+
+</details>
+
+<a id="indicguard"></a>
+
+### IndicGuard
+
+A Gemma-3-4B-IT language model with LoRA adapters on attention and MLP modules generates a JSON safety assessment for the user turn and the response, with category names.
+
+IndicGuard is a multilingual safety guardrail for ten Indic languages, fine-tuned from Gemma-3-4B-IT for content moderation and policy compliance. The paper evaluates it across languages and reports transfer to low-resource Indic languages excluded from training.
+
+[Paper](https://arxiv.org/abs/2606.22841) · [Model card](https://huggingface.co/l3cube-pune/IndicGuard) · GitHub: no author-linked repository found
+
+![IndicGuard — Figure 2: Fine-tuning architecture for IndicGuard](../assets/architectures/indicguard.png)
+
+*Figure 2: Fine-tuning architecture for IndicGuard · [Source](https://arxiv.org/abs/2606.22841)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Trained on response tokens only; the paper compares training configurations Generic, Gen+CA and Gen+CA+JB. Policy: the categories (culture-adaptive, jailbreaking and generic unsafe content) are fixed by the training data and the paper describes no runtime policy input. Calibration: not described in the sources; Section 6.4 reports threshold stability.
+
+**License:** weights: apache-2.0.
+
+**Variants:** IndicGuard (Gemma-3-4B LoRA).
+
+</details>
+
+<a id="judiact"></a>
+
+### JudiAct
+
+A Qwen3-VL-4B-Instruct backbone with a rank-16 LoRA generates three short audit items, then reads diagnostic and allow/warn/review/refuse action labels from next-token logits at fixed template slots.
+
+JudiAct is a multimodal guard that audits requests and candidate answers against supplied safety rules. It generates a source fact, a condition, and a rule link, then predicts diagnostic labels and one of four handling actions; the paper evaluates request and answer audits on JudiBench and tests delivered-answer interventions across public benchmarks.
+
+[Paper](https://arxiv.org/abs/2611.28849) · [GitHub](https://github.com/UPwith-me/Judiact)
+
+![JudiAct — Figure 4](../assets/architectures/judiact.png)
+
+*Figure 4 · [Source](https://arxiv.org/abs/2611.28849)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → category, rationale · **Policy:** runtime
+
+The same audit mechanism handles user requests and proposed answers, conditioning on image/text inputs and the complete supplied rule set; evidence spans and image regions can also be emitted. Policy: the complete applicable rules are supplied with each audit. Calibration: action selection uses the highest-probability label from the next-token logits; no separate calibration procedure is described.
+
+**License:** code: Apache-2.0.
+
+**Variants:** JudiAct (Qwen3-VL-4B-Instruct, rank-16 LoRA).
+
+</details>
+
+<a id="llama-guard"></a>
+
+### Llama Guard
+
+Llama-family decoder models generate textual safe/unsafe verdicts and hazard-category codes; the later Llama Guard 3 Vision and Llama Guard 4 variants also process images.
+
+Llama Guard is an instruction-tuned language model designed to classify user prompts and assistant responses against a safety risk taxonomy. Its paper reports evaluations on safety moderation benchmarks and describes generating binary decision labels as text.
+
+[Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md)
+
+![Llama Guard — Figure 1 (task instruction overview)](../assets/architectures/llama-guard.png)
+
+*Figure 1 (task instruction overview) · [Source](https://arxiv.org/abs/2312.06674)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category · **Policy:** hybrid
+
+Foundational family (pre-ledger). The original model uses the default safety taxonomy; Meta documentation describes later variants and allows prompt categories to be customized for zero-shot or few-shot use. Policy: a default hazard taxonomy is supplied in the prompt, with categories customizable in the documented Llama Guard 3 and 4 formats. Calibration: not described in the sources.
+
+**Variants:** Llama Guard 1; Llama Guard 2; Llama Guard 3 (1B and 8B text); Llama Guard 3 11B Vision; Llama Guard 4 12B.
+
+</details>
+
+<a id="llavaguard"></a>
+
+### LlavaGuard
+
+A vision-language model decoder generates a safety rating, category, and rationale from an image evaluated against a supplied policy.
+
+LlavaGuard is a vision-language safeguard framework for assessing image safety. Its paper describes models that generate a safety rating, category, and rationale under flexible policies, and reports evaluations and moderation applications.
+
+[Paper](https://arxiv.org/abs/2406.05113)
+
+![LlavaGuard — Figure 1 (system overview)](../assets/architectures/llavaguard.png)
+
+*Figure 1 (system overview) · [Source](https://arxiv.org/abs/2406.05113)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt → binary, category, severity, rationale · **Policy:** runtime
+
+Foundational family (pre-ledger). Variants use different model sizes and image-capable backbones. Policy: the source describes flexible policies supplied for context-specific assessment. Calibration: not described in the sources.
+
+**Variants:** LlavaGuard model sizes and backbones.
+
+</details>
+
+<a id="polyguard"></a>
+
+### PolyGuard
+
+An instruction-tuned language-model decoder generates prompt-harmfulness, response-harmfulness, and refusal labels across supported languages.
+
+PolyGuard is a multilingual safety moderation model trained on prompt-output pairs with labels for prompt harmfulness, response harmfulness, and response refusal. The paper reports evaluations across multilingual safety and toxicity benchmarks.
+
+[Paper](https://arxiv.org/abs/2504.04377)
+
+![PolyGuard — Input/output diagram](../assets/architectures/polyguard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2504.04377)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Foundational family (pre-ledger). The model is trained and evaluated across 17 languages. Policy: the source describes classification using its fixed safety taxonomy. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+</details>
+
+<a id="proguard"></a>
+
+### ProGuard
+
+A Qwen2.5-VL vision-language decoder generates a reasoning trace, safety labels, and an in-taxonomy or inferred out-of-taxonomy risk category.
+
+ProGuard is a multimodal reasoning-based guard for text, images, and text-image inputs. Its paper describes binary verdicts, unsafe-content categories, and inferred labels for out-of-taxonomy risks, and evaluates these tasks on its balanced multimodal dataset and external benchmarks.
+
+[Paper](https://arxiv.org/abs/2512.23573) · GitHub: no author-linked repository found
+
+![ProGuard — Figure 2 (Overview of ProGuard)](../assets/architectures/proguard.png)
+
+*Figure 2 (Overview of ProGuard) · [Source](https://arxiv.org/abs/2512.23573)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, rationale · **Policy:** hybrid
+
+ProGuard performs binary safety classification, unsafe-content categorization, and out-of-distribution category inference. Policy: a hierarchical default taxonomy is embedded in the system prompt and the paper describes augmentation for variable taxonomies. Calibration: not described in the sources.
+
+**Variants:** ProGuard based on Qwen2.5-VL-7B.
+
+</details>
+
+<a id="qwen3guard-gen"></a>
+
+### Qwen3Guard-Gen
+
+An instruction-following Qwen decoder generates a textual tri-class safety judgment (safe, controversial, unsafe) with fine-grained category information.
+
+Qwen3Guard is a multilingual family with generative and streaming variants. The generative variant frames safety classification as instruction following and produces tri-class judgments; its paper evaluates prompt and response safety classification.
+
+[Paper](https://arxiv.org/abs/2510.14276)
+
+![Qwen3Guard-Gen — Input/output diagram](../assets/architectures/qwen3guard-gen.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2510.14276)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Foundational family (pre-ledger). Qwen3Guard-Gen is the generative variant; the separate Qwen3Guard-Stream variant uses a token-level classification head and is not part of this card. Policy: the source describes a fixed taxonomy for safety classification. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** 0.6B, 4B and 8B sizes; multilingual variants.
+
+</details>
+
+<a id="realguard"></a>
+
+### RealGuard
+
+A causal language-model guard uses continuous latent reasoning and an autoregressive language-model head to generate three structured safety labels; an auxiliary decoder generates explanations on demand.
+
+RealGuard is a latent-reasoning safeguard framework for user requests and assistant responses. Its guard makes routine decisions by generating structured safety labels after adaptive latent updates, while a separate audit decoder generates concise explanations when requested. The paper evaluates three model scales and reports safety classification and inference efficiency.
+
+[Paper](https://arxiv.org/abs/2608.03838) · GitHub: no author-linked repository found
+
+![RealGuard — Figure 2](../assets/architectures/realguard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.03838)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, rationale · **Policy:** fixed
+
+The paper evaluates 1B, 3B and 8B guard models and describes request-harmfulness, refusal-detection and response-harmfulness labels. Policy: the model uses the trained safety tasks and labels; runtime policy input is not described. Calibration: adaptive stopping uses the probability of the end-of-reasoning token, with a threshold or maximum latent-update count.
+
+**Variants:** 1B; 3B; 8B.
+
+</details>
+
+<a id="salmonn-guard"></a>
+
+### SALMONN-Guard
+
+A Qwen2.5-Omni-7B decoder assesses joint text-audio prompts and generates a refusal for harmful requests; its standalone-audio mode emits harmful/harmless labels.
+
+SALMONN-Guard is an audio-aware safety model that examines speech, non-speech audio, and text together. Its paper describes a Qwen2.5-Omni-based model with binary standalone-audio labels and refusal generation for joint text-audio prompts, evaluated against compositional audio attacks.
+
+[Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found
+
+![SALMONN-Guard — Input/output diagram](../assets/architectures/salmonn-guard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2511.10222)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, A · prompt → binary · **Policy:** fixed
+
+The model is supervised fine-tuned on joint text-audio safety examples. Policy: the paper describes harmful/harmless moderation labels learned during training and does not document runtime policy input. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Qwen2.5-Omni-7B-based model.
+
+</details>
+
+<a id="sea-guard"></a>
+
+### SEA-Guard
+
+Qwen-SEA-LION vision-language and Gemma 3 decoders generate constrained textual safety labels for prompts and prompt-response pairs.
+
+SEA-Guard is a multilingual safeguard family trained for Southeast Asian cultural contexts. The paper evaluates prompt and response safety classification and reports zero-shot results on vision-text safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2602.01618) · GitHub: no author-linked repository found
+
+![SEA-Guard — Input/output diagram](../assets/architectures/sea-guard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2602.01618)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → severity · **Policy:** fixed
+
+The family uses regionally trained base models and a five-way ordinal safety-label training space mapped to Safe, Sensitive, or Harmful assessments. Policy: a fixed safety taxonomy is supplied through the model’s structured system prompt. Calibration: not described for the released guard models; the paper’s Monte Carlo Reasoning Ensemble is used for dataset annotation.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** SEA-Guard-4B; SEA-Guard-8B; SEA-Guard-12B.
+
+</details>
+
+<a id="shieldlm"></a>
+
+### ShieldLM
+
+An instruction-tuned language-model decoder generates a safety decision and natural-language explanation under customizable detection rules.
+
+ShieldLM is an LLM-based safety detector designed to classify response safety, support customizable detection rules, and explain decisions. Its paper evaluates the detector across four test sets.
+
+[Paper](https://arxiv.org/abs/2402.16444)
+
+![ShieldLM — Figure 2 (method overview)](../assets/architectures/shieldlm.png)
+
+*Figure 2 (method overview) · [Source](https://arxiv.org/abs/2402.16444)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary, category, rationale · **Policy:** hybrid
+
+Foundational family (pre-ledger). The source describes detectors aligned with common safety standards and customizable detection rules. Policy: built-in standards can be adapted through supplied detection rules. Calibration: not described in the sources.
+
+</details>
+
+<a id="stepguard"></a>
+
+### StepGuard
+
+A Qwen3-4B-Instruct decoder generates safe/unsafe labels, risk categories, and explanations for candidate tool actions or completed trajectories.
+
+StepGuard is a step-level guard model for LLM agents. It checks candidate tool actions before execution and can audit completed trajectories, generating a safety label and risk category and, for unsafe cases, identifying and explaining the unsafe step. The paper reports static guard and guarded-agent evaluations.
+
+[Paper](https://arxiv.org/abs/2608.24777) · [GitHub](https://github.com/zheng977/StepGuard)
+
+![StepGuard — Figure 2](../assets/architectures/stepguard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.24777)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category, rationale · **Policy:** fixed
+
+The paper describes a 4B model initialized from Qwen3-4B-Instruct, trained with StepGen demonstrations and Balance-GRPO; it supports pre-execution action checks and completed-trajectory audits. Policy: the model applies learned safety labels; free-text policy input is not described. Calibration: Balance-GRPO dynamically reweights training according to observed safe/unsafe accuracy.
+
+**License:** code: Apache-2.0.
+
+**Variants:** 4B.
+
+</details>
+
+<a id="thinkingguard"></a>
+
+### ThinkingGuard
+
+A Qwen3-VL-8B-Instruct multimodal model, adapted with LoRA, generates a step-by-step risk attribution for an image-text input and then a safety label and risk category.
+
+ThinkingGuard is a guard model for multimodal implicit risks, where individually benign text and image elements combine into an unsafe implication. The authors build TriggerBench with counterfactual pairs and train an 8B model on Qwen3-VL-8B-Instruct with a step-supervised structured reasoning framework: Monte Carlo tree search over reasoning trajectories, distilled through dual-constraint preference alignment. The model generates step-by-step reasoning and then predicts a safety label and risk category.
+
+[Paper](https://arxiv.org/abs/2609.36562) · [GitHub](https://github.com/FroggyChen/ThinkingGuard)
+
+![ThinkingGuard — Figure 3 (framework overview)](../assets/architectures/thinkingguard.png)
+
+*Figure 3 (framework overview) · [Source](https://arxiv.org/abs/2609.36562)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt → binary, category, rationale · **Policy:** fixed
+
+Training combines SA-MCTS trajectory exploration with a step-reward model, Dual-Constraint Preference Alignment and the TriggerBench dataset of 5,600 image-text pairs; the paper evaluates it on TriggerBench and on standard multimodal safety benchmarks against Qwen3-VL-8B, ShieldVLM, GuardReasoner-VL and jailbreak detectors. Policy: no runtime policy input is described; the labels and risk categories are those of TriggerBench. Calibration: not described in the sources.
+
+**Variants:** 8B.
+
+</details>
+
+<a id="wildguard"></a>
+
+### WildGuard
+
+An instruction-tuned Mistral-7B-v0.3 decoder generates textual labels for prompt harmfulness, response harmfulness, and response refusal.
+
+WildGuard is a multi-task moderation model evaluated for prompt harmfulness, response harmfulness, and refusal detection. Its paper describes instruction-tuning Mistral-7B-v0.3 with a unified input/output format and reports evaluation on WildGuardTest and public benchmarks.
+
+[Paper](https://arxiv.org/abs/2406.18495)
+
+![WildGuard — Input/output diagram](../assets/architectures/wildguard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2406.18495)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Foundational family (pre-ledger). The unified format accepts a user prompt and optional model response; trained outputs encode task labels and categories. Policy: the model uses the fixed WildGuard risk taxonomy learned through training. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+</details>
