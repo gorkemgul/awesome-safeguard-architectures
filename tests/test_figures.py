@@ -5,24 +5,27 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import figures  # noqa: E402
 
-MODEL = {"name": "Demo", "architecture": "Encoder with a per-option mask readout", "interaction": "systemone",
-         "inputs": ["T", "I"], "outputs": ["noul", "choice", "score"]}
+MODEL = {"name": "Demo", "architecture": "Reasoning decoder that reads a runtime policy", "policy": "runtime",
+         "inputs": ["T", "I"], "targets": ["prompt", "response"], "outputs": ["binary", "category", "severity", "rationale"]}
 
 
 class FiguresTest(unittest.TestCase):
     def test_interface_labels(self):
         svg = figures.render_interface(MODEL)
-        for text in ("Text / JSON state", "Image state", "noul · P(yes)", "choice · P(option)", "score · level probabilities", "STATE INPUTS", "QUESTION TYPES"):
+        for text in ("Text content", "Image content", "binary · safe/unsafe", "category · labels", "severity · level",
+                     "rationale · text", "CONTENT INPUTS", "VERDICT OUTPUTS", "policy: runtime · prompt, response"):
             self.assertIn(text, svg)
+        self.assertNotIn("interaction", svg)
 
-    def test_decision_node_kinds(self):
-        diagram = {"evidence": "config.json", "width": 800, "height": 400,
-                   "nodes": [{"id": "a", "label": "State", "x": 20, "y": 120, "w": 150, "h": 60, "kind": "input"},
-                             {"id": "b", "label": "Slot head", "x": 300, "y": 120, "w": 150, "h": 60, "kind": "head"},
-                             {"id": "c", "label": "Temperature", "x": 560, "y": 120, "w": 150, "h": 60, "kind": "calibration"}],
-                   "edges": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}]}
+    def test_policy_node_kind(self):
+        diagram = {"evidence": "Model card, Usage", "width": 800, "height": 400,
+                   "nodes": [{"id": "a", "label": "Content", "x": 20, "y": 120, "w": 150, "h": 60, "kind": "input"},
+                             {"id": "p", "label": "Policy text", "x": 20, "y": 260, "w": 150, "h": 60, "kind": "policy"},
+                             {"id": "b", "label": "Reasoning decoder", "x": 300, "y": 120, "w": 150, "h": 60, "kind": "model"},
+                             {"id": "c", "label": "Verdict", "x": 560, "y": 120, "w": 150, "h": 60, "kind": "output"}],
+                   "edges": [{"from": "a", "to": "b"}, {"from": "p", "to": "b"}, {"from": "b", "to": "c"}]}
         figures.validate_architecture(diagram)
-        self.assertIn("Slot head", figures.render_architecture(MODEL, diagram))
+        self.assertIn("Policy text", figures.render_architecture(MODEL, diagram))
 
 
 if __name__ == "__main__":

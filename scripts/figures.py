@@ -12,9 +12,9 @@ import struct
 import textwrap
 from urllib.parse import urlsplit
 
-INPUT_NAMES = {"T": "Text / JSON state", "I": "Image state", "A": "Audio state", "V": "Video state"}
-OUTPUT_NAMES = {"noul": "noul · P(yes)", "choice": "choice · P(option)", "score": "score · level probabilities"}
-SIDES = {"inputs": ("STATE INPUTS", INPUT_NAMES), "outputs": ("QUESTION TYPES", OUTPUT_NAMES)}
+INPUT_NAMES = {"T": "Text content", "I": "Image content", "A": "Audio content", "V": "Video content"}
+OUTPUT_NAMES = {"binary": "binary · safe/unsafe", "category": "category · labels", "severity": "severity · level", "rationale": "rationale · text"}
+SIDES = {"inputs": ("CONTENT INPUTS", INPUT_NAMES), "outputs": ("VERDICT OUTPUTS", OUTPUT_NAMES)}
 
 
 def validate_figures(catalog, manifest, root):
@@ -83,7 +83,7 @@ def render_interface(model):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
         f"<title id=\"title\">{name}: documented inputs and outputs</title>",
-        "<desc id=\"desc\">Editorial interface diagram. A text question is asked about the state; internal architecture and per-variant limits are not shown. See the model notes and primary sources.</desc>",
+        "<desc id=\"desc\">Editorial interface diagram. Content is classified against a policy; internal architecture and per-variant limits are not shown. See the model notes and primary sources.</desc>",
         '<rect width="1120" height="100%" rx="18" fill="#f8fafc"/>',
         '<g font-family="Arial, Helvetica, sans-serif">',
         '<text x="42" y="33" font-size="13" font-weight="700" letter-spacing="2" fill="#64748b">DOCUMENTED INTERFACE · EDITORIAL DIAGRAM</text>',
@@ -97,7 +97,7 @@ def render_interface(model):
     start = center - (len(architecture) - 1) * 13
     for index, line in enumerate(architecture):
         parts.append(f'<text x="560" y="{start + index * 26}" text-anchor="middle" font-size="19" font-weight="600" fill="#0f172a">{escape(line)}</text>')
-    parts.append(f'<text x="560" y="{center + 67}" text-anchor="middle" font-size="14" fill="#64748b">{escape(model["interaction"])}</text>')
+    parts.append(f'<text x="560" y="{center + 67}" text-anchor="middle" font-size="14" fill="#64748b">{escape("policy: " + model["policy"] + " · " + ", ".join(model["targets"]))}</text>')
     for side, x, color in [("inputs", 42, "#0369a1"), ("outputs", 842, "#047857")]:
         values = model[side]
         heading, names = SIDES[side]
@@ -138,7 +138,7 @@ def render_credits(models, manifest):
 
 
 DIAGRAM_COLORS = {
-    'input': ('#e0f2fe', '#0284c7'), 'encoder': ('#ede9fe', '#7c3aed'),
+    'input': ('#e0f2fe', '#0284c7'), 'policy': ('#fee2e2', '#dc2626'), 'encoder': ('#ede9fe', '#7c3aed'),
     'model': ('#dbeafe', '#2563eb'), 'latent': ('#fef3c7', '#d97706'),
     'decoder': ('#ccfbf1', '#0d9488'), 'head': ('#fce7f3', '#db2777'),
     'calibration': ('#f1f5f9', '#475569'), 'output': ('#dcfce7', '#16a34a'),
