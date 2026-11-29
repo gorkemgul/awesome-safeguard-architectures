@@ -1,0 +1,1 @@
+# awesome-safeguard-architectures
