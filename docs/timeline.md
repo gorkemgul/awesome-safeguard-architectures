@@ -4,7 +4,7 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-11-29**. 65 entries have a verified source date; 3 are undated in this catalog.
+Reviewed as of **2026-11-29**. 99 entries have a verified source date; 7 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
@@ -13,15 +13,20 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2026-11-24 | [MindGuard2](../models/policy-reasoning.md#mindguard2) | paper | [Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found |
 | 2026-11-21 | [JudiAct](../models/generative-label.md#judiact) | paper | [Paper](https://arxiv.org/abs/2611.28849) · [GitHub](https://github.com/UPwith-me/Judiact) |
 | 2026-11-20 | [Budgeted Safety Verification](../models/classifier-head.md#budgeted-video-guard) | paper | [Paper](https://arxiv.org/abs/2611.27268) · GitHub: no author-linked repository found |
+| 2026-11-02 | [PGuard](../models/classifier-head.md#pguard) | paper | [Paper](https://arxiv.org/abs/2611.02791) · [GitHub](https://github.com/Alibaba-AAIG/PGuard) |
 | 2026-11-01 | [HaloGuard 2.0](../models/classifier-head.md#haloguard-2) | paper | [Paper](https://arxiv.org/abs/2611.02134) · GitHub: no author-linked repository found |
+| 2026-10-27 | [ADTGuard](../models/classifier-head.md#adtguard) | paper | [Paper](https://arxiv.org/abs/2610.36574) · GitHub: no author-linked repository found |
 | 2026-10-22 | [UniGuard](../models/classifier-head.md#uniguard) | paper | [Paper](https://arxiv.org/abs/2610.30742) · GitHub: no author-linked repository found |
 | 2026-10-22 | [SCOPE](../models/policy-reasoning.md#scope) | paper | [Paper](https://arxiv.org/abs/2610.31062) · GitHub: no author-linked repository found |
+| 2026-10-22 | [Clinician-Led Checkable Guardrail](../models/classifier-head.md#clinical-rule-guardrail) | paper | [Paper](https://arxiv.org/abs/2610.30690) · GitHub: no author-linked repository found |
 | 2026-10-20 | [MAS-Guard](../models/policy-reasoning.md#mas-guard) | paper | [Paper](https://arxiv.org/abs/2610.28397) · GitHub: no author-linked repository found |
 | 2026-10-19 | [Conditional Semantic Trajectory Interception (CSTI)](../models/classifier-head.md#csti) | paper | [Paper](https://arxiv.org/abs/2610.26452) · GitHub: no author-linked repository found |
+| 2026-10-13 | [LR-Guard (Latent Reasoning Guardrail)](../models/generative-label.md#lr-guard) | paper | [Paper](https://arxiv.org/abs/2610.18304) · GitHub: no author-linked repository found |
 | 2026-10-13 | [Jev-Guard](../models/classifier-head.md#jev-guard) | paper | [Paper](https://arxiv.org/abs/2610.18326) · GitHub: no author-linked repository found |
 | 2026-09-29 | [ThinkingGuard](../models/generative-label.md#thinkingguard) | paper | [Paper](https://arxiv.org/abs/2609.36562) · [GitHub](https://github.com/FroggyChen/ThinkingGuard) |
 | 2026-09-28 | [AdaGuard](../models/policy-reasoning.md#adaguard) | paper | [Paper](https://arxiv.org/abs/2609.34241) · [GitHub](https://github.com/Yunhao-Feng/AdaGuard) |
 | 2026-09-27 | [TACIT](../models/classifier-head.md#tacit) | paper | [Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit) |
+| 2026-09-27 | [SaplingGuard](../models/generative-label.md#saplingguard) | paper | [Paper](https://arxiv.org/abs/2609.35892) · GitHub: no author-linked repository found |
 | 2026-09-27 | [LLaDA-Guard](../models/logit-score.md#llada-guard) | paper | [Paper](https://arxiv.org/abs/2609.33634) · GitHub: no author-linked repository found |
 | 2026-09-14 | [HazardAuditor](../models/generative-label.md#hazard-auditor) | paper | [Paper](https://arxiv.org/abs/2609.15134) · GitHub: no author-linked repository found |
 | 2026-09-11 | [Herald](../models/classifier-head.md#herald) | paper | [Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found |
@@ -29,19 +34,28 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2026-08-29 | [SafeAtlas Guard](../models/classifier-head.md#safeatlas-guard) | paper | [Paper](https://arxiv.org/abs/2608.29098) · [GitHub](https://github.com/zrwang1211/SafeAtlas-VL) |
 | 2026-08-27 | [Nemotron 3.5 Content Safety Moderator](../models/compact.md#nemotron-3-5-content-safety) | paper | [Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found |
 | 2026-08-25 | [StepGuard](../models/generative-label.md#stepguard) | paper | [Paper](https://arxiv.org/abs/2608.24777) · [GitHub](https://github.com/zheng977/StepGuard) |
+| 2026-08-25 | [RePolicy](../models/policy-reasoning.md#repolicy) | paper | [Paper](https://arxiv.org/abs/2608.24275) · [GitHub](https://github.com/JiangHoucheng/RePolicy) |
 | 2026-08-16 | [PL-Guard](../models/policy-reasoning.md#pl-guard) | paper | [Paper](https://arxiv.org/abs/2608.15673) · GitHub: no author-linked repository found |
+| 2026-08-09 | [HoloAegis](../models/compact.md#holoaegis) | paper | [Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found |
+| 2026-08-06 | [DreamGuard](../models/classifier-head.md#dreamguard) | paper | [Paper](https://arxiv.org/abs/2608.05695) · GitHub: no author-linked repository found |
 | 2026-08-04 | [RealGuard](../models/generative-label.md#realguard) | paper | [Paper](https://arxiv.org/abs/2608.03838) · GitHub: no author-linked repository found |
 | 2026-07-28 | [Shieldstral](../models/logit-score.md#shieldstral) | paper | [Paper](https://arxiv.org/abs/2607.25857) · GitHub: no author-linked repository found |
 | 2026-07-23 | [ResponseGuard](../models/classifier-head.md#responseguard) | paper | [Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard) |
+| 2026-07-20 | [ARBITER](../models/generative-label.md#arbiter) | paper | [Paper](https://arxiv.org/abs/2607.17575) · GitHub: no author-linked repository found |
+| 2026-07-07 | [PolicyShiftGuard](../models/generative-label.md#policyshiftguard) | paper | [Paper](https://arxiv.org/abs/2607.05910) · [GitHub](https://github.com/ssmisya/PolicyShiftGuard) |
 | 2026-07-07 | [DT-Guard](../models/generative-label.md#dt-guard) | paper | [Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found |
 | 2026-07-02 | [kNNGuard](../models/classifier-head.md#knnguard) | paper | [Paper](https://arxiv.org/abs/2607.02072) · GitHub: no author-linked repository found |
 | 2026-07-02 | [HaloGuard 1.0](../models/generative-label.md#haloguard) | paper | [Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found |
 | 2026-06-22 | [SingGuard](../models/policy-reasoning.md#singguard) | paper | [Paper](https://arxiv.org/abs/2606.22873) · [GitHub](https://github.com/inclusionAI/SingGuard) |
 | 2026-06-22 | [IndicGuard](../models/generative-label.md#indicguard) | paper | [Paper](https://arxiv.org/abs/2606.22841) · [Model card](https://huggingface.co/l3cube-pune/IndicGuard) · GitHub: no author-linked repository found |
+| 2026-06-13 | [CHILLGuard](../models/generative-label.md#chillguard) | paper | [Paper](https://arxiv.org/abs/2606.15396) · GitHub: no author-linked repository found |
 | 2026-06-11 | [FreoStream](../models/classifier-head.md#freostream) | paper | [Paper](https://arxiv.org/abs/2606.13737) · GitHub: no author-linked repository found |
+| 2026-06-01 | [SentGuard](../models/generative-label.md#sentguard) | paper | [Paper](https://arxiv.org/abs/2606.02041) · GitHub: no author-linked repository found |
 | 2026-05-28 | [Opir](../models/compact.md#opir) | paper | [Paper](https://arxiv.org/abs/2605.29659) · [GitHub](https://github.com/Knowledgator/Opir) · [Model card](https://huggingface.co/knowledgator/opir-multitask-large-v1.0) |
 | 2026-05-28 | [FinGuard](../models/generative-label.md#finguard) | paper | [Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard) |
 | 2026-05-27 | [CoLaGuard](../models/generative-label.md#colaguard) | paper | [Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard) |
+| 2026-05-17 | [SafeLens](../models/policy-reasoning.md#safelens) | paper | [Paper](https://arxiv.org/abs/2605.17610) · GitHub: no author-linked repository found |
+| 2026-05-17 | [Latent Policy Guardrail (LPG)](../models/policy-reasoning.md#lpg) | paper | [Paper](https://arxiv.org/abs/2605.17329) · [GitHub](https://github.com/SaFo-Lab/Latent_Policy_Guard) |
 | 2026-05-08 | [GLiGuard](../models/classifier-head.md#gliguard) | paper | [Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard) |
 | 2026-05-06 | [GLiNER Guard](../models/classifier-head.md#gliner-guard) | paper | [Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found |
 | 2026-04-20 | [SIREN](../models/classifier-head.md#siren) | paper | [Paper](https://arxiv.org/abs/2604.18519) · [GitHub](https://github.com/CSSLab/SIREN) |
@@ -52,25 +66,45 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2026-02-08 | [Bielik Guard](../models/classifier-head.md#bielik-guard) | paper | [Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found |
 | 2026-02-02 | [SEA-Guard](../models/generative-label.md#sea-guard) | paper | [Paper](https://arxiv.org/abs/2602.01618) · GitHub: no author-linked repository found |
 | 2026-01-26 | [AgentDoG](../models/generative-label.md#agentdog) | paper | [Paper](https://arxiv.org/abs/2601.18491) · [GitHub](https://github.com/AI45Lab/AgentDoG) |
+| 2026-01-24 | [Lightweight Explainable Guardrail (LEG)](../models/classifier-head.md#leg) | paper | [Paper](https://arxiv.org/abs/2602.15853) · [GitHub](https://github.com/clulab/releases/tree/master/acl2026-LEG) |
 | 2026-01-22 | [YuFeng-XGuard](../models/policy-reasoning.md#yufeng-xguard) | paper | [Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found |
+| 2026-01-22 | [PromptShield](../models/classifier-head.md#promptshield) | paper | [Paper](https://arxiv.org/abs/2602.02509) · [GitHub](https://github.com/mraihan-gmu/CodeGuard) · [Model card](https://huggingface.co/md-nishat-008/PromptShield) |
 | 2025-12-29 | [ProGuard](../models/generative-label.md#proguard) | paper | [Paper](https://arxiv.org/abs/2512.23573) · GitHub: no author-linked repository found |
+| 2025-12-23 | [AprielGuard](../models/generative-label.md#aprielguard) | paper | [Paper](https://arxiv.org/abs/2512.20293) · GitHub: no author-linked repository found |
+| 2025-12-22 | [GGuard (GemmaGuard)](../models/generative-label.md#gguard) | paper | [Paper](https://arxiv.org/abs/2601.03273) · GitHub: no author-linked repository found |
+| 2025-12-05 | [Roblox Guard 1.0](../models/generative-label.md#roblox-guard-1) | paper | [Paper](https://arxiv.org/abs/2512.05339) · [GitHub](https://github.com/Roblox/RobloxGuard-1.0) |
+| 2025-12-02 | [OmniGuard (Omni-Modal)](../models/generative-label.md#omniguard-omni-modal) | paper | [Paper](https://arxiv.org/abs/2512.02306) · [Project](https://luka-group.github.io/OmniGuard_webpage/) · GitHub: no author-linked repository found |
+| 2025-12-02 | [CREST](../models/classifier-head.md#crest) | paper | [Paper](https://arxiv.org/abs/2512.02711) · GitHub: no author-linked repository found |
+| 2025-11-26 | [GuardTrace-VL](../models/generative-label.md#guardtrace-vl) | paper | [Paper](https://arxiv.org/abs/2511.20994) · GitHub: no author-linked repository found |
+| 2025-11-16 | [SGuard-v1](../models/generative-label.md#sguard-v1) | paper | [Paper](https://arxiv.org/abs/2511.12497) · GitHub: no author-linked repository found |
 | 2025-11-13 | [SALMONN-Guard](../models/generative-label.md#salmonn-guard) | paper | [Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found |
 | 2025-10-29 | [gpt-oss-safeguard](../models/policy-reasoning.md#gpt-oss-safeguard) | announcement | [Announcement](https://openai.com/index/introducing-gpt-oss-safeguard/) · [Model card 1](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Model card 2](https://huggingface.co/openai/gpt-oss-safeguard-120b) · [Docs 1](https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide) · [Docs 2](https://openai.com/index/gpt-oss-safeguard-technical-report/) |
 | 2025-10-16 | [Qwen3Guard-Stream](../models/classifier-head.md#qwen3guard-stream) | paper | [Paper](https://arxiv.org/abs/2510.14276) · [Model card](https://huggingface.co/Qwen/Qwen3Guard-Stream-4B) · [GitHub](https://github.com/QwenLM/Qwen3Guard) |
 | 2025-10-16 | [Qwen3Guard-Gen](../models/generative-label.md#qwen3guard-gen) | paper | [Paper](https://arxiv.org/abs/2510.14276) |
 | 2025-10-09 | [Kelp](../models/classifier-head.md#kelp) | paper | [Paper](https://arxiv.org/abs/2510.09694) · [GitHub](https://github.com/Alibaba-AAIG/Kelp) |
+| 2025-09-02 | [DynaGuard](../models/policy-reasoning.md#dynaguard) | paper | [Paper](https://arxiv.org/abs/2509.02563) |
+| 2025-08-03 | [NVIDIA Nemotron Safety Guard](../models/generative-label.md#nemotron-safety-guard) | paper | [Paper](https://arxiv.org/abs/2508.01710) · [Model card](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) · GitHub: no author-linked repository found |
 | 2025-07-21 | [LionGuard 2](../models/compact.md#lionguard-2) | paper | [Paper](https://arxiv.org/abs/2507.15339) · [Model card](https://huggingface.co/govtech/lionguard-2) |
 | 2025-06-11 | [Streaming Content Monitor (SCM)](../models/classifier-head.md#streaming-content-monitor) | paper | [Paper](https://arxiv.org/abs/2506.09996) |
 | 2025-06-09 | [RSafe](../models/policy-reasoning.md#rsafe) | paper | [Paper](https://arxiv.org/abs/2506.07736) · [GitHub](https://github.com/SophieZheng998/RSafe) |
+| 2025-05-29 | [OmniGuard](../models/classifier-head.md#omniguard) | paper | [Paper](https://arxiv.org/abs/2505.23856) |
+| 2025-05-27 | [Kanana Safeguard](../models/generative-label.md#kanana-safeguard) | announcement | [Announcement](https://www.kakaocorp.com/page/detail/11568?lang=KOR) · [Model card](https://huggingface.co/kakaocorp/kanana-safeguard-8b) |
+| 2025-04-11 | [X-Guard](../models/generative-label.md#x-guard) | paper | [Paper](https://arxiv.org/abs/2504.08848) |
 | 2025-04-06 | [PolyGuard](../models/generative-label.md#polyguard) | paper | [Paper](https://arxiv.org/abs/2504.04377) |
+| 2025-03-26 | [ShieldAgent](../models/policy-reasoning.md#shieldagent) | paper | [Paper](https://arxiv.org/abs/2503.22738) |
 | 2025-03-09 | [BingoGuard](../models/generative-label.md#bingoguard) | paper | [Paper](https://arxiv.org/abs/2503.06550) |
-| 2025-01-30 | [GuardReasoner](../models/generative-label.md#guardreasoner) | paper | [Paper 1](https://arxiv.org/abs/2501.18492) · [Paper 2](https://arxiv.org/abs/2602.03328) · [GitHub](https://github.com/zzh-thu-22/GuardReasoner-Omni) |
-| 2024-12-10 | [Granite Guardian](../models/logit-score.md#granite-guardian) | paper | [Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) |
+| 2025-02-07 | [DuoGuard](../models/classifier-head.md#duoguard) | paper | [Paper](https://arxiv.org/abs/2502.05163v1) |
+| 2025-01-31 | [Constitutional Classifiers](../models/classifier-head.md#constitutional-classifiers) | paper | [Paper](https://arxiv.org/abs/2501.18837) · [Announcement](https://www.anthropic.com/research/constitutional-classifiers) |
+| 2025-01-30 | [GuardReasoner](../models/generative-label.md#guardreasoner) | paper | [Paper 1](https://arxiv.org/abs/2501.18492) · [Paper 2](https://arxiv.org/abs/2602.03328) · [GitHub 1](https://github.com/zzh-thu-22/GuardReasoner-Omni) · [Paper 3](https://arxiv.org/abs/2505.11049) · [GitHub 2](https://github.com/yueliu1999/GuardReasoner-VL) |
+| 2024-12-10 | [Granite Guardian](../models/logit-score.md#granite-guardian) | paper | [Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [GitHub](https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md) |
+| 2024-12-09 | [SafeWatch](../models/generative-label.md#safewatch) | paper | [Paper](https://arxiv.org/abs/2412.06878) |
 | 2024-11-07 | [Mistral Moderation](../models/api.md#mistral-moderation) | announcement | [Announcement](https://mistral.ai/news/mistral-moderation) · [Docs](https://docs.mistral.ai/studio/safety-moderation) |
 | 2024-09-26 | [OpenAI Moderation](../models/api.md#openai-moderation) | announcement | [Announcement](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/) · [Docs](https://platform.openai.com/docs/guides/moderation) |
 | 2024-07-31 | [ShieldGemma](../models/logit-score.md#shieldgemma) | paper | [Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/) |
+| 2024-07-08 | [R²-Guard](../models/logit-score.md#r2-guard) | paper | [Paper](https://arxiv.org/abs/2407.05557) |
 | 2024-07-03 | [LoRA-Guard](../models/classifier-head.md#lora-guard) | paper | [Paper](https://arxiv.org/abs/2407.02987) |
 | 2024-06-26 | [WildGuard](../models/generative-label.md#wildguard) | paper | [Paper](https://arxiv.org/abs/2406.18495) |
+| 2024-06-13 | [GuardAgent](../models/policy-reasoning.md#guardagent) | paper | [Paper](https://arxiv.org/abs/2406.09187) |
 | 2024-06-07 | [LlavaGuard](../models/generative-label.md#llavaguard) | paper | [Paper](https://arxiv.org/abs/2406.05113) |
 | 2024-04-09 | [Aegis Guard](../models/generative-label.md#aegis-guard) | paper | [Paper](https://arxiv.org/abs/2404.05993) |
 | 2024-02-26 | [ShieldLM](../models/generative-label.md#shieldlm) | paper | [Paper](https://arxiv.org/abs/2402.16444) |
@@ -82,4 +116,8 @@ These entries remain searchable without assigning a guessed publication or relea
 
 - [Amazon Bedrock Guardrails](../models/api.md#amazon-bedrock-guardrails)
 - [Azure AI Content Safety](../models/api.md#azure-ai-content-safety)
+- [Check Point AI Guardrails (Lakera Guard API)](../models/api.md#lakera-guard)
+- [Google Cloud Model Armor](../models/api.md#google-model-armor)
+- [Google Cloud Natural Language moderateText](../models/api.md#google-cloud-natural-language-moderate-text)
+- [Hive Text Moderation API](../models/api.md#hive-text-moderation)
 - [ShieldHead](../models/classifier-head.md#shieldhead)

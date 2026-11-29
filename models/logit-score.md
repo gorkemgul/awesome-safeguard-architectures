@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**4 models · Reviewed 2026-11-29**
+**5 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,6 +19,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | --- | --- | --- | --- |
 | [Granite Guardian](#granite-guardian) | 2024-12-10 | T · prompt, response, conversation → binary, severity | runtime |
 | [LLaDA-Guard](#llada-guard) | 2026-09-27 | T · prompt, response → binary | fixed |
+| [R²-Guard](#r2-guard) | 2024-07-08 | T · prompt, response → binary, severity | fixed |
 | [ShieldGemma](#shieldgemma) | 2024-07-31 | T, I · prompt, response → binary, severity | hybrid |
 | [Shieldstral](#shieldstral) | 2026-07-28 | T, I · prompt, response → binary | runtime |
 
@@ -34,7 +35,7 @@ A Granite decoder language model reads out a Yes/No risk verdict and probability
 
 Granite Guardian is a family of safeguards derived from Granite 3.0 for detecting risk in prompts and responses. The paper reports evaluations on harmful-content and retrieval-augmented-generation risks, including risk-probability estimates derived from generated answer-token likelihoods.
 
-[Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian)
+[Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [GitHub](https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md)
 
 ![Granite Guardian — Input/output diagram](../assets/architectures/granite-guardian.svg)
 
@@ -45,13 +46,13 @@ Granite Guardian is a family of safeguards derived from Granite 3.0 for detectin
 
 **Input · target → output:** T · prompt, response, conversation → binary, severity · **Policy:** runtime
 
-The paper describes the 3.0 2B and 8B variants; current official documentation also covers Granite Guardian 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).
+The paper describes the 3.0 2B and 8B variants; IBM also documents Granite Guardian 3.1 2B/8B, 3.2 3B-A800M/5B, 3.3 8B, and 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).
 
 **License:** weights: Apache 2.0.
 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
-**Variants:** 3.0 2B; 3.0 8B; 4.1 8B.
+**Variants:** 3.0 2B; 3.0 8B; 3.1 2B; 3.1 8B; 3.2 3B-A800M; 3.2 5B; 3.3 8B; 4.1 8B.
 
 </details>
 
@@ -77,6 +78,31 @@ LLaDA-Guard recasts prompt and response moderation as class-conditional generati
 The moderated prompt or response is randomly masked and reconstructed under each label; the paper frames the score as a likelihood ratio and evaluates it against Llama Guard 3 and 4, WildGuard, NemoGuard and Qwen3Guard on held-out benchmarks. The LoRA fine-tuning uses WildGuardMix and Aegis 2.0 training splits. Policy: no runtime policy input is described; the safe and unsafe labels are learned from those training datasets. Calibration: the decision uses a 0.5 threshold with equal class priors, and the paper reports ECE, Brier score and NLL, but no post-hoc calibration method is described.
 
 **Variants:** 8B.
+
+</details>
+
+<a id="r2-guard"></a>
+
+### R²-Guard
+
+Category-specific unsafety classifiers feed a Markov logic network or probabilistic-circuit reasoning component that outputs an overall unsafety probability.
+
+R²-Guard combines data-driven, category-specific unsafe-content predictors with a probabilistic reasoning component. It passes category probabilities and logical safety rules to either a Markov logic network or a probabilistic circuit, which returns the probability that an input or output prompt is unsafe. The paper evaluates the family on safety benchmarks and jailbreak attacks.
+
+[Paper](https://arxiv.org/abs/2407.05557)
+
+![R²-Guard — Figure 1](../assets/architectures/r2-guard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2407.05557)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, severity · **Policy:** fixed
+
+Foundational family (pre-ledger). The paper evaluates R²-Guard using multiple safety benchmarks and jailbreak attacks; the reasoning component is implemented with either Markov logic networks or probabilistic circuits. Policy: category relations and logical safety rules are encoded in the fixed reasoning component. Calibration: the source describes probabilistic outputs but no separate calibration procedure.
+
+**Variants:** Markov logic network reasoning; Probabilistic circuit reasoning.
 
 </details>
 

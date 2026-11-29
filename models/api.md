@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**4 models · Reviewed 2026-11-29**
+**8 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,6 +19,10 @@ Dates refer to papers or announcements, not necessarily model releases.
 | --- | --- | --- | --- |
 | [Amazon Bedrock Guardrails](#amazon-bedrock-guardrails) | — | T, I · prompt, response → binary, category, severity | hybrid |
 | [Azure AI Content Safety](#azure-ai-content-safety) | — | T, I · prompt, response → category, severity | fixed |
+| [Check Point AI Guardrails (Lakera Guard API)](#lakera-guard) | — | T · prompt, response → binary, category | hybrid |
+| [Google Cloud Model Armor](#google-model-armor) | — | T, I · prompt, response → binary, category | fixed |
+| [Google Cloud Natural Language moderateText](#google-cloud-natural-language-moderate-text) | — | T · prompt, response → category | fixed |
+| [Hive Text Moderation API](#hive-text-moderation) | — | T · response → category, severity | hybrid |
 | [Mistral Moderation](#mistral-moderation) | 2024-11-07 | T · prompt, response, conversation → binary, category | fixed |
 | [OpenAI Moderation](#openai-moderation) | 2024-09-26 | T, I · prompt, response → binary, category, severity | fixed |
 
@@ -73,6 +77,106 @@ Documented interface: Analyze text returns a severity for each of four harm cate
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** Analyze text API; Analyze image API; Analyze multimodal API (preview, retires 2027-04-30).
+
+</details>
+
+<a id="lakera-guard"></a>
+
+### Check Point AI Guardrails (Lakera Guard API)
+
+The Guard API screens submitted message text against configured detectors and returns a flagged decision with detector labels; detector internals are undisclosed.
+
+[Docs 1](https://docs.lakera.ai/docs/content-moderation) · [Docs 2](https://docs.lakera.ai/api-reference/lakera-api/guard/screen-content) · [Docs 3](https://docs.lakera.ai/docs/api/results)
+
+![Check Point AI Guardrails (Lakera Guard API) — Input/output diagram](../assets/architectures/lakera-guard.svg)
+
+*Input/output diagram · [Source](https://docs.lakera.ai/docs/content-moderation)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** hybrid
+
+Documented interface: the Guard API can screen user and assistant messages and return an overall flagged result with an optional detector breakdown. The content-moderation detectors cover crime, hate, profanity, sexual content, violence, weapons and self-harm; separate prompt-defense functions are outside this card. Customers can tune detector sensitivity and create custom content-moderation guardrails. Policy: built-in categories are supplemented by custom guardrails configured in the project policy; no per-request natural-language policy is documented. Calibration: a results endpoint returns detector confidence levels for threshold analysis and policy tuning; the exact calibration procedure is not specified in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Guard API v2.
+
+</details>
+
+<a id="google-model-armor"></a>
+
+### Google Cloud Model Armor
+
+The managed screening interface applies enabled template filters and returns violation status and per-filter results; underlying models are undisclosed.
+
+[Docs 1](https://docs.cloud.google.com/security-command-center/docs/model-armor?hl=en) · [Docs 2](https://docs.cloud.google.com/model-armor/overview)
+
+![Google Cloud Model Armor — Input/output diagram](../assets/architectures/google-model-armor.svg)
+
+*Input/output diagram · [Source](https://docs.cloud.google.com/model-armor/overview)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category · **Policy:** fixed
+
+Documented interface: Model Armor screens prompts and generated responses against enabled template filters and returns whether violations were found plus detailed results for each filter. The service documents responsible-AI safety categories as well as other security filters; injection-only and sensitive-data filters are not the basis of this card. The overview documents standalone image screening and text extraction from supported images. Policy: safety categories are predefined; templates configure enabled filters, confidence thresholds and enforcement behavior, and the documentation does not describe free-text policy input. Calibration: callers are instructed to test configurations against representative data and tune thresholds; a formal calibration method is not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Model Armor templates and sanitize API.
+
+</details>
+
+<a id="google-cloud-natural-language-moderate-text"></a>
+
+### Google Cloud Natural Language moderateText
+
+The managed moderateText interface returns category-specific safety-attribute confidence scores; its underlying model architecture is undisclosed.
+
+[Docs](https://docs.cloud.google.com/natural-language/docs/moderating-text)
+
+![Google Cloud Natural Language moderateText — Input/output diagram](../assets/architectures/google-cloud-natural-language-moderate-text.svg)
+
+*Input/output diagram · [Source](https://docs.cloud.google.com/natural-language/docs/moderating-text)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → category · **Policy:** fixed
+
+Documented interface: moderateText analyzes plain text against fixed safety attributes that include harmful content categories and sensitive topics, and returns a confidence score per attribute. Scores indicate likelihood of category membership, not severity; Google recommends testing thresholds on the caller's use case and cautions against relying on scores for accuracy or reliability. Policy: the API uses its documented safety-attribute taxonomy; callers choose thresholds and enforcement actions, with no free-text policy input described. Calibration: threshold selection is left to the caller's use-case evaluation; no calibration method is described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Cloud Natural Language API documents:moderateText.
+
+</details>
+
+<a id="hive-text-moderation"></a>
+
+### Hive Text Moderation API
+
+A proprietary text-classification model returns category severity levels, alongside configurable rule-based pattern matches; model internals are undisclosed.
+
+[Docs 1](https://docs.thehive.ai/docs/classification-text) · [Docs 2](https://docs.thehive.ai/docs/text-moderation-api)
+
+![Hive Text Moderation API — Input/output diagram](../assets/architectures/hive-text-moderation.svg)
+
+*Input/output diagram · [Source](https://docs.thehive.ai/docs/classification-text)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → category, severity · **Policy:** hybrid
+
+Documented interface: the text service classifies text across sexual, hate, violence, bullying, promotions and external-link classes and returns severity levels; rule-based pattern matching separately reports profanity, PII and user-added patterns. Hive states that it returns classification metadata and leaves enforcement to the customer. Policy: the moderation classes are fixed in the model, while users can add custom pattern-matching rules and choose their own severity thresholds and actions. Calibration: threshold and enforcement choices are left to customers; no score calibration method is described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Text Moderation API v2; Text Moderation API v3.
 
 </details>
 

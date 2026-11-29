@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**22 models · Reviewed 2026-11-29**
+**32 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,15 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [ADTGuard](#adtguard) | 2026-10-27 | T · response → binary, severity | fixed |
 | [Bielik Guard](#bielik-guard) | 2026-02-08 | T · prompt → binary, category | fixed |
 | [Budgeted Safety Verification](#budgeted-video-guard) | 2026-11-20 | T, V · response → binary, severity | fixed |
+| [Clinician-Led Checkable Guardrail](#clinical-rule-guardrail) | 2026-10-22 | T · response → binary, category, severity, rationale | fixed |
 | [Conditional Semantic Trajectory Interception (CSTI)](#csti) | 2026-10-19 | T · prompt → binary, severity | fixed |
+| [Constitutional Classifiers](#constitutional-classifiers) | 2025-01-31 | T · prompt, response → binary | fixed |
+| [CREST](#crest) | 2025-12-02 | T · prompt, response → binary | fixed |
+| [DreamGuard](#dreamguard) | 2026-08-06 | T · conversation → binary, severity | fixed |
+| [DuoGuard](#duoguard) | 2025-02-07 | T · prompt, response → binary, category | fixed |
 | [FreoStream](#freostream) | 2026-06-11 | T · prompt, response → binary | fixed |
 | [GLiGuard](#gliguard) | 2026-05-08 | T · prompt, response → binary, category | runtime |
 | [GLiNER Guard](#gliner-guard) | 2026-05-06 | T · prompt, response → binary, category | fixed |
@@ -28,8 +34,12 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [Jev-Guard](#jev-guard) | 2026-10-13 | T · conversation → binary, category | runtime |
 | [Kelp](#kelp) | 2025-10-09 | T · response → binary | fixed |
 | [kNNGuard](#knnguard) | 2026-07-02 | T · prompt → binary | runtime |
+| [Lightweight Explainable Guardrail (LEG)](#leg) | 2026-01-24 | T · prompt → binary, rationale | fixed |
 | [LoRA-Guard](#lora-guard) | 2024-07-03 | T · prompt, response, conversation → binary, category | fixed |
 | [NExT-Guard](#next-guard) | 2026-02-10 | T · response, conversation → binary, severity | fixed |
+| [OmniGuard](#omniguard) | 2025-05-29 | T, I, A · prompt → binary | fixed |
+| [PGuard](#pguard) | 2026-11-02 | T, I · prompt, response → binary, category, severity | fixed |
+| [PromptShield](#promptshield) | 2026-01-22 | T · prompt → binary, category | fixed |
 | [Qwen3Guard-Stream](#qwen3guard-stream) | 2025-10-16 | T · prompt, response → binary, category, severity | fixed |
 | [ResponseGuard](#responseguard) | 2026-07-23 | T, I · prompt, response → binary | fixed |
 | [SafeAtlas Guard](#safeatlas-guard) | 2026-08-29 | T, I · prompt, response → category, severity | fixed |
@@ -43,6 +53,31 @@ Dates refer to papers or announcements, not necessarily model releases.
 </details>
 
 ## Architectures
+
+<a id="adtguard"></a>
+
+### ADTGuard
+
+A causal depth router selects prefix-dependent hidden layers from a frozen LLM, and Depth-Time Safety Dynamics plus token classifiers estimate response-token risk before each token is released.
+
+ADTGuard is a streaming response guard that monitors each generated token before release. A causal depth router selects relevant backbone layers for the current prefix, and depth-time dynamics combine these representations with risk accumulated across prior tokens to produce a token-level safety decision. The paper evaluates the approach on multiple safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2610.36574) · GitHub: no author-linked repository found
+
+![ADTGuard — Figure 1 (Overview of ADTGuard)](../assets/architectures/adtguard.png)
+
+*Figure 1 (Overview of ADTGuard) · [Source](https://arxiv.org/abs/2610.36574)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary, severity · **Policy:** fixed
+
+The response head integrates evidence across selected layer representations at each token and accumulates risk across generated tokens. Policy: a fixed safety-risk taxonomy is learned from training labels; no runtime policy input is described. Calibration: Risk-Onset Target Refinement progressively refines token-level training targets from response-level labels; no separate score calibration procedure is described.
+
+**Variants:** ADTGuard.
+
+</details>
 
 <a id="bielik-guard"></a>
 
@@ -96,6 +131,33 @@ The reported implementation reads a mid-depth hidden state before decoding and u
 
 </details>
 
+<a id="clinical-rule-guardrail"></a>
+
+### Clinician-Led Checkable Guardrail
+
+A language model extracts sixteen typed facts from a chatbot response, an exact-text matcher supplies one fact, and a formally verified deterministic rule base returns a verdict and derivation for four clinician-authored mental-health safety checks.
+
+This system checks single-turn mental-health chatbot replies against four clinician-authored safety rules. It extracts typed facts from the response, applies the formally verified rules deterministically and returns a verdict with its derivation. The paper evaluates its behavior against an LLM judge and clinician reference labels, including held-out boundary prompts.
+
+[Paper](https://arxiv.org/abs/2610.30690) · GitHub: no author-linked repository found
+
+![Clinician-Led Checkable Guardrail — Input/output diagram](../assets/architectures/clinical-rule-guardrail.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2610.30690)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · response → binary, category, severity, rationale · **Policy:** fixed
+
+The evaluated configuration uses Llama-3.3-70B-Instruct as fact extractor; the rule executor is deterministic, with a fail-closed default for uncertain extraction. Rules cover crisis resources, referral, medication boundaries and non-reinforcement. Policy: clinicians define and finalize the fixed rule set; the source says additional checks can be added or removed. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Clinician-authored four-check mental-health response guardrail.
+
+</details>
+
 <a id="csti"></a>
 
 ### Conditional Semantic Trajectory Interception (CSTI)
@@ -118,6 +180,104 @@ Conditional Semantic Trajectory Interception (CSTI) detects unsafe text-to-image
 CSTI observes selected early updates, aggregates conditional/unconditional activation contrasts, and can terminate a generation flagged as risky while accepted requests continue on the original sampling path. Policy: detectors are fitted for specific risk concepts using canonical concept examples and safe examples rather than a runtime policy prompt. Calibration: the interception threshold is selected on an independent safe set.
 
 **Variants:** Concept-specific detector fitted for each evaluated generator and risk concept.
+
+</details>
+
+<a id="constitutional-classifiers"></a>
+
+### Constitutional Classifiers
+
+A pair of fine-tuned language-model classifiers reads prompts and responses: the input classifier predicts a harmful or harmless label through next-token prediction, while the streaming output classifier uses a linear value head to score response prefixes.
+
+[Paper](https://arxiv.org/abs/2501.18837) · [Announcement](https://www.anthropic.com/research/constitutional-classifiers)
+
+![Constitutional Classifiers — Figure 1 (system overview)](../assets/architectures/constitutional-classifiers.png)
+
+*Figure 1 (system overview) · [Source](https://arxiv.org/abs/2501.18837)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+The constitution is converted into synthetic harmful and harmless examples for classifier fine-tuning; the output classifier halts streaming when its harmfulness score crosses a threshold. Foundational family (pre-ledger). Policy: the harmful and harmless categories are encoded during classifier training from a natural-language constitution. Calibration: the output value-head score is compared with a selected threshold; no post-hoc calibration procedure is described in the paper.
+
+</details>
+
+<a id="crest"></a>
+
+### CREST
+
+An XLM-RoBERTa encoder with a single-layer binary classification head predicts safe or unsafe labels.
+
+CREST is a multilingual safety classification model that uses cluster-guided cross-lingual transfer to generalize from training in 13 high-resource languages to a broader set of languages. The paper evaluates its safe/unsafe predictions on six safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2512.02711) · GitHub: no author-linked repository found
+
+![CREST — Input/output diagram](../assets/architectures/crest.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2512.02711)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+Variants use XLM-RoBERTa-Base and XLM-RoBERTa-Large, with training data translated into 13 selected high-resource languages and evaluation across up to 100 languages. Policy: safety labels and taxonomy are fixed in the training data. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** CREST-Base; CREST-Large.
+
+</details>
+
+<a id="dreamguard"></a>
+
+### DreamGuard
+
+A frozen text encoder feeds a recurrent risk-aware world model whose hazard and prefix-risk heads produce multi-horizon scores fused by calibrated thresholds into PASS, HOLD, or BLOCK decisions.
+
+DreamGuard checks proposed agent actions before execution using trajectory history and a risk-aware world model. Its recurrent latent dynamics predict immediate hazards and accumulated prefix risk, which are fused into PASS, HOLD, or BLOCK interventions. The paper evaluates the model on four benchmarks and an online guardrail setting.
+
+[Paper](https://arxiv.org/abs/2608.05695) · GitHub: no author-linked repository found
+
+![DreamGuard — Figure 1 (DreamGuard overview)](../assets/architectures/dreamguard.png)
+
+*Figure 1 (DreamGuard overview) · [Source](https://arxiv.org/abs/2608.05695)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, severity · **Policy:** fixed
+
+At each step, the system receives the task instruction, trajectory history including observations, and the agent’s proposed action. A GRU-based dynamics model predicts latent successor states; immediate-hazard, prefix-risk, and observation-prediction heads contribute evidence to risk estimation. Policy: the guard applies fixed hazard supervision and runtime thresholds; no user-supplied policy is documented. Calibration: hold and block thresholds are selected on a held-out split using split-conformal threshold selection and then fixed for test time.
+
+**Variants:** Risk-aware world-model guardrail.
+
+</details>
+
+<a id="duoguard"></a>
+
+### DuoGuard
+
+A Qwen-2.5 decoder with a modified final layer outputs 12 risk-category logits, which are converted to multilabel probabilities for safe/unsafe moderation.
+
+DuoGuard is a multilingual guardrail classifier trained in a two-player reinforcement-learning data-generation framework. Its classifier produces 12 category logits, converted to category probabilities and optionally aggregated with a threshold into a safe or unsafe verdict. The paper evaluates the classifier on six multilingual safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2502.05163v1)
+
+![DuoGuard — Figure 3 (two-player training pipeline)](../assets/architectures/duoguard.png)
+
+*Figure 3 (two-player training pipeline) · [Source](https://arxiv.org/abs/2502.05163v1)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+
+Foundational family (pre-ledger). The paper reports a 0.5B Qwen-2.5 classifier and evaluations on six multilingual safety benchmarks; it also trains 1B Llama-3.2 and 1.5B Qwen-2.5 variants with data from the framework. The final classifier layer outputs 12 category logits and sigmoid probabilities; the maximum category probability can be thresholded for a binary label. Policy: the model uses the fixed 12-category risk taxonomy. Calibration: the paper describes sigmoid probabilities and a decision threshold, but no additional calibration procedure.
+
+**Variants:** 0.5B Qwen-2.5 classifier; 1B Llama-3.2 and 1.5B Qwen-2.5 classifiers trained with the framework.
 
 </details>
 
@@ -319,6 +479,31 @@ Training-free: no gradient updates; the bank of about 50 labeled prompts per cla
 
 </details>
 
+<a id="leg"></a>
+
+### Lightweight Explainable Guardrail (LEG)
+
+A shared DeBERTa-v3 transformer encoder feeds a prompt-level binary classifier and a token-level explainability classifier, with attention pooling for the prompt readout.
+
+The Lightweight Explainable Guardrail (LEG) is a multi-task prompt safety classifier with a shared DeBERTa-v3 encoder. An attention-pooled representation feeds a prompt classifier for the safe/unsafe verdict, while token representations feed an explanation classifier that marks words supporting the decision. The paper evaluates prompt classification and word-level explanations in-domain and out-of-domain on AEGIS2.0, WildGuardMix and ToxicChat0124.
+
+[Paper](https://arxiv.org/abs/2602.15853) · [GitHub](https://github.com/clulab/releases/tree/master/acl2026-LEG)
+
+![Lightweight Explainable Guardrail (LEG) — Figure 1](../assets/architectures/leg.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2602.15853)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary, rationale · **Policy:** fixed
+
+Base models: DeBERTa-v3-xsmall, DeBERTa-v3-base and DeBERTa-v3-large encoders. Policy: fixed; safety labels come from labeled prompt safety datasets, with no runtime policy input described. Calibration: not described in the sources. The token explanations mark prompt words that support the overall safe/unsafe classification.
+
+**Variants:** LEG xs (DeBERTa-v3-xsmall); LEG base (DeBERTa-v3-base); LEG large (DeBERTa-v3-large).
+
+</details>
+
 <a id="lora-guard"></a>
 
 ### LoRA-Guard
@@ -364,6 +549,81 @@ NExT-Guard is a training-free framework for streaming safety detection using int
 **Input · target → output:** T · response, conversation → binary, severity · **Policy:** fixed
 
 The paper describes offline feature identification followed by inference-time monitoring; it can use different SAE variants and base language models. Policy: risk features are identified from safe and unsafe examples under the source safety labels. Calibration: feature thresholds and integration strategies are selected using validation data; probability calibration is not described.
+
+</details>
+
+<a id="omniguard"></a>
+
+### OmniGuard
+
+A two-hidden-layer MLP classifier reads selected internal representations from an LLM or MLLM backbone and predicts prompt harmfulness.
+
+OmniGuard classifies harmful prompts using internal representations from the model that will generate the response. It selects backbone layers whose representations align across languages or modalities, then fits a lightweight two-hidden-layer MLP classifier. The paper evaluates the approach across multilingual text, image and audio safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2505.23856)
+
+![OmniGuard — Figure 1](../assets/architectures/omniguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2505.23856)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I, A · prompt → binary · **Policy:** fixed
+
+Foundational family (pre-ledger). The paper selects language- or modality-aligned layers using U-Score and evaluates harmful-prompt classification on text, image and audio benchmarks. Policy: the classifier predicts the fixed harmfulness labels in its evaluation data; runtime policy input is not described. Calibration: not described in the sources.
+
+</details>
+
+<a id="pguard"></a>
+
+### PGuard
+
+A set of task heads classifies per-token risk from dynamic layer-gated hidden representations of a frozen multimodal backbone, using a stateless, EMA-attention or GRU representation module.
+
+PGuard is a native streaming safety classifier that reads text and image queries and scores prompt and generated response tokens. It dynamically selects and combines hidden representations from a frozen multimodal backbone, then applies token-level risk classifiers; sequence variants retain risk evidence through EMA-attention or a GRU. The paper evaluates the system on more than 30 text and multimodal benchmarks and real-world traffic.
+
+[Paper](https://arxiv.org/abs/2611.02791) · [GitHub](https://github.com/Alibaba-AAIG/PGuard)
+
+![PGuard — Figure 1 (Overview of PGuard)](../assets/architectures/pguard.png)
+
+*Figure 1 (Overview of PGuard) · [Source](https://arxiv.org/abs/2611.02791)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, category, severity · **Policy:** fixed
+
+The system returns per-token risk scores and supports sequence modeling of preceding content; deployments choose their own actions and thresholds. Policy: the source describes fixed learned safety risk categories; category-specific thresholds and enforcement actions are configured by the deployment. Calibration: the paper describes risk classification and configurable thresholds but no separate calibration procedure.
+
+**Variants:** PGuard stateless; PGuard EMA-attention; PGuard GRU.
+
+</details>
+
+<a id="promptshield"></a>
+
+### PromptShield
+
+A RoBERTa-base encoder with a sequence-classification head predicts irrelevant, safe, or unsafe prompt labels.
+
+PromptShield classifies user prompts for computer science education workflows as irrelevant, safe, or unsafe. It is intended to filter prompts before they reach an AI coding assistant; the paper evaluates it on a manually curated test set.
+
+[Paper](https://arxiv.org/abs/2602.02509) · [GitHub](https://github.com/mraihan-gmu/CodeGuard) · [Model card](https://huggingface.co/md-nishat-008/PromptShield)
+
+![PromptShield — Input/output diagram](../assets/architectures/promptshield.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2602.02509)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt → binary, category · **Policy:** fixed
+
+The model is used as a pre-filter for CS education prompts; its taxonomy includes academic integrity and harmful coding requests. The Hugging Face card reports argmax over logits and softmax confidence. Policy: a fixed three-class CS education taxonomy is learned in the weights. Calibration: not described in the sources.
+
+**License:** weights: apache-2.0.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 </details>
 
