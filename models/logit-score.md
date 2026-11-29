@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-11-29**
+**4 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,117 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [Granite Guardian](#granite-guardian) | 2024-12-10 | T · prompt, response, conversation → binary, severity | runtime |
+| [LLaDA-Guard](#llada-guard) | 2026-09-27 | T · prompt, response → binary | fixed |
+| [ShieldGemma](#shieldgemma) | 2024-07-31 | T, I · prompt, response → binary, severity | hybrid |
+| [Shieldstral](#shieldstral) | 2026-07-28 | T, I · prompt, response → binary | runtime |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="granite-guardian"></a>
+
+### Granite Guardian
+
+A Granite decoder language model reads out a Yes/No risk verdict and probability from generated-token likelihoods.
+
+Granite Guardian is a family of safeguards derived from Granite 3.0 for detecting risk in prompts and responses. The paper reports evaluations on harmful-content and retrieval-augmented-generation risks, including risk-probability estimates derived from generated answer-token likelihoods.
+
+[Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian)
+
+![Granite Guardian — Input/output diagram](../assets/architectures/granite-guardian.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2412.07724)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary, severity · **Policy:** runtime
+
+The paper describes the 3.0 2B and 8B variants; current official documentation also covers Granite Guardian 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).
+
+**License:** weights: Apache 2.0.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** 3.0 2B; 3.0 8B; 4.1 8B.
+
+</details>
+
+<a id="llada-guard"></a>
+
+### LLaDA-Guard
+
+A LLaDA-8B-Instruct masked diffusion language model, adapted with LoRA, scores the moderated text under safe and unsafe label hypotheses and reads the verdict from the sign of the masked-reconstruction log-likelihood difference.
+
+LLaDA-Guard recasts prompt and response moderation as class-conditional generative scoring. Instead of predicting a single verdict token, it scores how well the moderated region is reconstructed under each safety label in a masked diffusion language model, LLaDA-8B-Instruct, adapted with LoRA. The verdict is the sign of the difference between the two reconstruction likelihoods. The paper reports discrimination and calibration results on seven held-out safety benchmarks and compares them with discriminative guard models.
+
+[Paper](https://arxiv.org/abs/2609.33634) · GitHub: no author-linked repository found
+
+![LLaDA-Guard — Figure 1 (verdict-token moderation vs class-conditional reconstruction)](../assets/architectures/llada-guard.png)
+
+*Figure 1 (verdict-token moderation vs class-conditional reconstruction) · [Source](https://arxiv.org/abs/2609.33634)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+The moderated prompt or response is randomly masked and reconstructed under each label; the paper frames the score as a likelihood ratio and evaluates it against Llama Guard 3 and 4, WildGuard, NemoGuard and Qwen3Guard on held-out benchmarks. The LoRA fine-tuning uses WildGuardMix and Aegis 2.0 training splits. Policy: no runtime policy input is described; the safe and unsafe labels are learned from those training datasets. Calibration: the decision uses a 0.5 threshold with equal class priors, and the paper reports ECE, Brier score and NLL, but no post-hoc calibration method is described.
+
+**Variants:** 8B.
+
+</details>
+
+<a id="shieldgemma"></a>
+
+### ShieldGemma
+
+Gemma decoder-only models classify text or images from the likelihoods of the Yes and No answer tokens.
+
+ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluates user prompts and model responses against safety guidelines and reports its own evaluations on internal and external benchmarks.
+
+[Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/)
+
+![ShieldGemma — Input/output diagram](../assets/architectures/shieldgemma.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2407.21772)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary, severity · **Policy:** hybrid
+
+Foundational family (pre-ledger). ShieldGemma 1 comprises instruction-tuned Gemma 2 variants (2B, 9B and 27B); ShieldGemma 2 is a Gemma 3 4B image classifier. The text and image variants use a violation probability from Yes and No token log-likelihoods; the ShieldGemma 1 paper uses temperature T and uncertainty parameter alpha (reported results T=1, alpha=0). The models are intended for scoring mode. Policy: default safety taxonomies are stated in the sources and guideline text is supplied in the prompt; ShieldGemma 2 is sensitive to the user-provided safety principle. Calibration: ShieldGemma 1 describes temperature and uncertainty parameters and ShieldGemma 2 exposes Yes/No probabilities for calibration; no post-hoc calibration method is described.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** ShieldGemma 1 2B; ShieldGemma 1 9B; ShieldGemma 1 27B; ShieldGemma 2 Image 4B.
+
+</details>
+
+<a id="shieldstral"></a>
+
+### Shieldstral
+
+A LoRA-tuned Ministral-3B causal decoder with a Pixtral vision encoder reads a yes/no safety question and the content, and the verdict is the softmax over the yes and no logits.
+
+Shieldstral is a 3B policy-adaptive multimodal safety classifier. It frames moderation as a binary question-answering task over an instruction, a natural-language query, and text or image content, then uses the softmax-normalized yes/no logits as the safety score. The paper reports text and multimodal safety benchmarks and a policy-adaptability evaluation.
+
+[Paper](https://arxiv.org/abs/2607.25857) · GitHub: no author-linked repository found
+
+![Shieldstral — Figure 1 (PDF p. 2): Shieldstral architecture](../assets/architectures/shieldstral.png)
+
+*Figure 1 (PDF p. 2): Shieldstral architecture · [Source](https://arxiv.org/abs/2607.25857)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, I · prompt, response → binary · **Policy:** runtime
+
+Built on Ministral-3B-Base-2512 and fine-tuned with LoRA on a unified instruction, query and document format; the paper reports about 54.1M training samples. Policy: the safety question and instruction are supplied in the user message at inference, so the policy is runtime text under a fixed system prompt. Calibration: the yes/no softmax score is thresholded at 0.5; no further calibration method is described in the sources.
+
+**Variants:** Shieldstral 3B.
+
+</details>

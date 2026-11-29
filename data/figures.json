@@ -1,10 +1,800 @@
 {
  "schema_version": 1,
  "models": {
+  "adaguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/adaguard.png",
+   "source_url": "https://arxiv.org/abs/2609.34241",
+   "origin_url": "https://arxiv.org/html/2609.34241v2/framework.png",
+   "locator": "Figure 2 (overview of AdaGuard)",
+   "sha256": "bf0a132ab47d2599ff1ff7da631cb097b61b21fb64080ff91db02f8bbfc32097"
+  },
+  "aegis-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/aegis-guard.png",
+   "source_url": "https://arxiv.org/abs/2404.05993",
+   "origin_url": "https://arxiv.org/html/2404.05993v2/Figures/Aegis.png",
+   "locator": "Figure 1 (Aegis overview)",
+   "sha256": "7492fd468512b59771078ec0915061853ac852c197709e1d6f79f14805670877"
+  },
+  "agentdog": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/agentdog.svg",
+   "source_url": "https://arxiv.org/abs/2601.18491",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "amazon-bedrock-guardrails": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/amazon-bedrock-guardrails.svg",
+   "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "azure-ai-content-safety": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/azure-ai-content-safety.svg",
+   "source_url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "bielik-guard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/bielik-guard.svg",
+   "source_url": "https://arxiv.org/abs/2602.07954",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "bingoguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/bingoguard.png",
+   "source_url": "https://arxiv.org/abs/2503.06550",
+   "origin_url": "https://arxiv.org/pdf/2503.06550v1",
+   "locator": "Figure 1 (overview, PDF p. 2)",
+   "sha256": "352e128391f637efbddcdd8f205df88556f52dc2318aed288bf83fc00295a99f"
+  },
+  "blm-guard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/blm-guard.svg",
+   "source_url": "https://arxiv.org/abs/2602.18193",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "budgeted-video-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/budgeted-video-guard.png",
+   "source_url": "https://arxiv.org/abs/2611.27268",
+   "origin_url": "https://arxiv.org/pdf/2611.27268v1",
+   "locator": "Figure 1 (PDF p. 2)",
+   "sha256": "803092ab41d84e15d5544064b161a1492fec094422133c840a1921e3e081fd89"
+  },
+  "colaguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/colaguard.png",
+   "source_url": "https://arxiv.org/abs/2605.29068",
+   "origin_url": "https://arxiv.org/html/2605.29068v2/colaguard_emnlp_figure_5-23.png",
+   "locator": "Figure 1",
+   "sha256": "63c1877ec332e324d4f0e85b451fe808a4e5d6abf19269a4b57a40957ccf42ab"
+  },
+  "csti": {
+   "kind": "source-figure",
+   "path": "assets/architectures/csti.png",
+   "source_url": "https://arxiv.org/abs/2610.26452",
+   "origin_url": "https://arxiv.org/html/2610.26452v1/fig2.png",
+   "locator": "Figure 2",
+   "sha256": "24778db53d6b0a5a8f463ac54a66b3e566805dce5ccf58f11ecf61fbd3d2552a"
+  },
+  "dt-guard": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/dt-guard-architecture.svg",
+   "source_url": "https://arxiv.org/abs/2607.06326",
+   "origin_url": null,
+   "locator": "Architecture reconstructed from the cited primary source",
+   "sha256": null,
+   "diagram": {
+    "evidence": "arXiv:2607.06326 Section 4 (Intent-Category-Safety formulation), Table 4 (Qwen3-4B-base training variants) and Section 4.5 (Reasoning-Free inference, structured labels without CoT traces).",
+    "width": 1100,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "in",
+      "kind": "input",
+      "label": "Prompt or response text",
+      "x": 40,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     },
+     {
+      "id": "lm",
+      "kind": "decoder",
+      "label": "Qwen3-4B-base decoder",
+      "x": 300,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     },
+     {
+      "id": "int",
+      "kind": "latent",
+      "label": "Intent",
+      "x": 590,
+      "y": 110,
+      "w": 150,
+      "h": 100
+     },
+     {
+      "id": "cat",
+      "kind": "latent",
+      "label": "Category",
+      "x": 780,
+      "y": 110,
+      "w": 150,
+      "h": 100
+     },
+     {
+      "id": "saf",
+      "kind": "output",
+      "label": "Safety label",
+      "x": 970,
+      "y": 110,
+      "w": 110,
+      "h": 100
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "lm"
+     },
+     {
+      "from": "lm",
+      "to": "int"
+     },
+     {
+      "from": "int",
+      "to": "cat"
+     },
+     {
+      "from": "cat",
+      "to": "saf"
+     }
+    ]
+   }
+  },
+  "expguard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/expguard.svg",
+   "source_url": "https://arxiv.org/abs/2603.02588",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "finguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/finguard.png",
+   "source_url": "https://arxiv.org/abs/2605.29427",
+   "origin_url": "https://arxiv.org/html/2605.29427v1/main.png",
+   "locator": "Figure 1",
+   "sha256": "befbd13be1a108eb8a49539261cdf93e45906df82ce1fc093252ee700c150fdc"
+  },
+  "flexguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/flexguard.png",
+   "source_url": "https://arxiv.org/abs/2602.23636",
+   "origin_url": "https://arxiv.org/html/2602.23636v3/framework.png",
+   "locator": "Figure 3",
+   "sha256": "12c60b2edb99722390fdc35749b968908fd7bd759b14d4c38981a0d7996a1542"
+  },
+  "freostream": {
+   "kind": "source-figure",
+   "path": "assets/architectures/freostream.png",
+   "source_url": "https://arxiv.org/abs/2606.13737",
+   "origin_url": "https://arxiv.org/html/2606.13737v1/mainfigure.png",
+   "locator": "Figure 2",
+   "sha256": "a044d49cef04dec6be2731c89177aa6b8ebfcb5eb41e7480dc98aacf7f3da805"
+  },
+  "gliguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/gliguard.png",
+   "source_url": "https://arxiv.org/abs/2605.07982",
+   "origin_url": "https://arxiv.org/html/2605.07982v1/task_spec.png",
+   "locator": "Figure 1",
+   "sha256": "ba21319a193a55c3713762274a07d71919715968dc5f753308ec6622b0fe73a1"
+  },
+  "gliner-guard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/gliner-guard.svg",
+   "source_url": "https://arxiv.org/abs/2605.05277",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
   "gpt-oss-safeguard": {
    "kind": "io-diagram",
    "path": "assets/architectures/gpt-oss-safeguard.svg",
    "source_url": "https://openai.com/index/introducing-gpt-oss-safeguard/",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "granite-guardian": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/granite-guardian.svg",
+   "source_url": "https://arxiv.org/abs/2412.07724",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "guardreasoner": {
+   "kind": "source-figure",
+   "path": "assets/architectures/guardreasoner.png",
+   "source_url": "https://arxiv.org/abs/2501.18492",
+   "origin_url": "https://arxiv.org/html/2501.18492v2/7_overall.png",
+   "locator": "Figure 2 (training pipeline overview)",
+   "sha256": "c3b6ddad739f34a743b2d96282e12312d66d817e35db6346654e87b4da1d2ea1"
+  },
+  "haloguard": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/haloguard-architecture.svg",
+   "source_url": "https://arxiv.org/abs/2607.02079",
+   "origin_url": null,
+   "locator": "Architecture reconstructed from the cited primary source",
+   "sha256": null,
+   "diagram": {
+    "evidence": "arXiv:2607.02079 method text: 'HaloGuard 1.0 is a generative classifier built on Qwen3.5 base models'; label chosen by argmax over the label set; Section 7.1 next-token cross-entropy on target label tokens.",
+    "width": 1100,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "in",
+      "kind": "input",
+      "label": "User prompt",
+      "x": 40,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     },
+     {
+      "id": "lm",
+      "kind": "decoder",
+      "label": "Qwen3.5 decoder (0.8B or 4B)",
+      "x": 320,
+      "y": 110,
+      "w": 260,
+      "h": 100
+     },
+     {
+      "id": "lab",
+      "kind": "output",
+      "label": "Constitution-attributed label (verdict + policy category)",
+      "x": 650,
+      "y": 110,
+      "w": 400,
+      "h": 100
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "lm"
+     },
+     {
+      "from": "lm",
+      "to": "lab"
+     }
+    ]
+   }
+  },
+  "haloguard-2": {
+   "kind": "source-figure",
+   "path": "assets/architectures/haloguard-2.png",
+   "source_url": "https://arxiv.org/abs/2611.02134",
+   "origin_url": "https://arxiv.org/pdf/2611.02134v1",
+   "locator": "Figure 1 (PDF p. 5)",
+   "sha256": "4e8741ecef61ca24a3053b29af65f9ce814d3620a3e72c82496203bb1c228f64"
+  },
+  "hazard-auditor": {
+   "kind": "source-figure",
+   "path": "assets/architectures/hazard-auditor.png",
+   "source_url": "https://arxiv.org/abs/2609.15134",
+   "origin_url": "https://arxiv.org/html/2609.15134v1/fig1.png",
+   "locator": "Figure 1",
+   "sha256": "69b35df3e479ceca36bfa876f6cc2d882cc5b8cc6e9e7e5d2ca58721a472bdab"
+  },
+  "herald": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/herald-architecture.svg",
+   "source_url": "https://arxiv.org/abs/2609.13534",
+   "origin_url": null,
+   "locator": "Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1",
+   "sha256": null,
+   "diagram": {
+    "evidence": "arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1: layer-wise normalized last-token states are projected onto learned LDA harm directions, reduced to seven trajectory features, and classified by a two-layer MLP; Section 5 names the evaluated host backbones.",
+    "width": 1200,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "prompt",
+      "kind": "input",
+      "label": "Prompt",
+      "x": 30,
+      "y": 130,
+      "w": 150,
+      "h": 80
+     },
+     {
+      "id": "backbone",
+      "kind": "model",
+      "label": "Host LLM\n(backbone)",
+      "x": 220,
+      "y": 130,
+      "w": 210,
+      "h": 80
+     },
+     {
+      "id": "states",
+      "kind": "latent",
+      "label": "Last-token states\nper layer",
+      "x": 470,
+      "y": 130,
+      "w": 190,
+      "h": 80
+     },
+     {
+      "id": "directions",
+      "kind": "head",
+      "label": "LDA harm directions\nprojection trajectory",
+      "x": 700,
+      "y": 130,
+      "w": 210,
+      "h": 80
+     },
+     {
+      "id": "features",
+      "kind": "latent",
+      "label": "7 trajectory\nfeatures",
+      "x": 950,
+      "y": 95,
+      "w": 110,
+      "h": 80
+     },
+     {
+      "id": "mlp",
+      "kind": "head",
+      "label": "288-parameter MLP\nharmful probability",
+      "x": 950,
+      "y": 185,
+      "w": 210,
+      "h": 80
+     }
+    ],
+    "edges": [
+     {
+      "from": "prompt",
+      "to": "backbone"
+     },
+     {
+      "from": "backbone",
+      "to": "states"
+     },
+     {
+      "from": "states",
+      "to": "directions"
+     },
+     {
+      "from": "directions",
+      "to": "features"
+     },
+     {
+      "from": "features",
+      "to": "mlp"
+     }
+    ]
+   }
+  },
+  "indicguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/indicguard.png",
+   "source_url": "https://arxiv.org/abs/2606.22841",
+   "origin_url": "https://arxiv.org/html/2606.22841v1/fine_tune.png",
+   "locator": "Figure 2: Fine-tuning architecture for IndicGuard",
+   "sha256": "411b3971e9e4e622337b2567bece6addc13794eede96696f8864b46b47755b46"
+  },
+  "jev-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/jev-guard.png",
+   "source_url": "https://arxiv.org/abs/2610.18326",
+   "origin_url": "https://arxiv.org/pdf/2610.18326v1",
+   "locator": "Figure 1 (PDF p. 2, cropped from the PDF)",
+   "sha256": "73bc1e9419d02eeaee305bfc70baf27da6f9cf973b7955d902a9a273ebf61336"
+  },
+  "judiact": {
+   "kind": "source-figure",
+   "path": "assets/architectures/judiact.png",
+   "source_url": "https://arxiv.org/abs/2611.28849",
+   "origin_url": "https://arxiv.org/html/2611.28849v1/method_shared_audit.png",
+   "locator": "Figure 4",
+   "sha256": "1f80a20065432029955affc47d9bfda234c4ca6010f34718e57b0f36c6bd95c1"
+  },
+  "kelp": {
+   "kind": "source-figure",
+   "path": "assets/architectures/kelp.png",
+   "source_url": "https://arxiv.org/abs/2510.09694",
+   "origin_url": "https://arxiv.org/html/2510.09694v1/SLD_new.png",
+   "locator": "Figure 2 (arXiv HTML v1, streaming latent dynamics head)",
+   "sha256": "fec1c110be15a8553aaecbded3c87509c1678d852118f42822ff742126ce2169"
+  },
+  "knnguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/knnguard.png",
+   "source_url": "https://arxiv.org/abs/2607.02072",
+   "origin_url": "https://arxiv.org/pdf/2607.02072v2",
+   "locator": "Figure 1 (PDF p. 3): Architecture of kNNGuard",
+   "sha256": "f5882db148b77cfffa5759b23eceaa8c68442d8c5ed400203b0bf921516e645e"
+  },
+  "lionguard-2": {
+   "kind": "source-figure",
+   "path": "assets/architectures/lionguard-2.png",
+   "source_url": "https://arxiv.org/abs/2507.15339",
+   "origin_url": "https://arxiv.org/html/2507.15339v2/assets/model_architecture.png",
+   "locator": "Figure 8 (arXiv v2 HTML, model architecture)",
+   "sha256": "267d587d895b41443530eaa10770a39a82a03097d17b5e5ff137f9589731056c"
+  },
+  "llada-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/llada-guard.png",
+   "source_url": "https://arxiv.org/abs/2609.33634",
+   "origin_url": "https://arxiv.org/html/2609.33634v1/introfigpdf_cropped.png",
+   "locator": "Figure 1 (verdict-token moderation vs class-conditional reconstruction)",
+   "sha256": "d708257bde59337e4b2cb6a170717798a9db5e9274bee7e9c658ba5f73d09050"
+  },
+  "llama-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/llama-guard.png",
+   "source_url": "https://arxiv.org/abs/2312.06674",
+   "origin_url": "https://arxiv.org/html/2312.06674v1/figure/task3.png",
+   "locator": "Figure 1 (task instruction overview)",
+   "sha256": "ee0b179fb9ab2e9a61be1d1bacf37d91ae79220c56cfdded907df53ef44dac16"
+  },
+  "llavaguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/llavaguard.png",
+   "source_url": "https://arxiv.org/abs/2406.05113",
+   "origin_url": "https://arxiv.org/html/2406.05113v3/figs/pipe.png",
+   "locator": "Figure 1 (system overview)",
+   "sha256": "4c552864963b7e413894ab6ada275caac15e229f201986ac9a54717a90b1f316"
+  },
+  "lora-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/lora-guard.png",
+   "source_url": "https://arxiv.org/abs/2407.02987",
+   "origin_url": "https://arxiv.org/pdf/2407.02987v2",
+   "locator": "Figure 1 (PDF p. 1, v2)",
+   "sha256": "023552f5315a734f0e599b097a8647d2b311f73a63dfe29311d75f073fa36dd1"
+  },
+  "mas-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/mas-guard.png",
+   "source_url": "https://arxiv.org/abs/2610.28397",
+   "origin_url": "https://arxiv.org/pdf/2610.28397v1",
+   "locator": "Figure 1 (PDF p. 2)",
+   "sha256": "2e2b1fa42ed86adcaad481fd9075491f14dc6c487a2222faf394b163c491c19f"
+  },
+  "mindguard2": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/mindguard2.svg",
+   "source_url": "https://arxiv.org/abs/2611.33263",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "mistral-moderation": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/mistral-moderation.svg",
+   "source_url": "https://docs.mistral.ai/studio/safety-moderation",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "nemotron-3-5-content-safety": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/nemotron-3-5-content-safety.svg",
+   "source_url": "https://arxiv.org/abs/2608.27548",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "next-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/next-guard.png",
+   "source_url": "https://arxiv.org/abs/2603.02219",
+   "origin_url": "https://arxiv.org/html/2603.02219v1/method.png",
+   "locator": "Figure 2",
+   "sha256": "69eac5b4718e9d49dd14f49dd1f8fb8e86eaff8342932491b578543cf466b2cf"
+  },
+  "openai-moderation": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/openai-moderation.svg",
+   "source_url": "https://platform.openai.com/docs/guides/moderation",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "opir": {
+   "kind": "source-figure",
+   "path": "assets/architectures/opir.png",
+   "source_url": "https://arxiv.org/abs/2605.29659",
+   "origin_url": "https://arxiv.org/html/2605.29659v1/images/model_architecture.png",
+   "locator": "Figure 2 (model architecture)",
+   "sha256": "370d35b73a78cd481de950d5068c23f0120697f7c8363a5a6561d5ee6e3bf452"
+  },
+  "pl-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/pl-guard.png",
+   "source_url": "https://arxiv.org/abs/2608.15673",
+   "origin_url": "https://arxiv.org/html/2608.15673v1/figures/PL-Guard.drawio.png",
+   "locator": "Figure 1",
+   "sha256": "79f68b1e1ecec0f6ee9c3ca41eb710b7346d2e0e5231cfba359da46bf4b7995a"
+  },
+  "polyguard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/polyguard.svg",
+   "source_url": "https://arxiv.org/abs/2504.04377",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "proguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/proguard.png",
+   "source_url": "https://arxiv.org/abs/2512.23573",
+   "origin_url": "https://arxiv.org/html/2512.23573v1/framework.png",
+   "locator": "Figure 2 (Overview of ProGuard)",
+   "sha256": "66ed32db311a5da6c05b402c809ea5561cb5edbaf9a43ecf8ade8fd014138bc4"
+  },
+  "qwen3guard-gen": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/qwen3guard-gen.svg",
+   "source_url": "https://arxiv.org/abs/2510.14276",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "qwen3guard-stream": {
+   "kind": "source-figure",
+   "path": "assets/architectures/qwen3guard-stream.png",
+   "source_url": "https://arxiv.org/abs/2510.14276",
+   "origin_url": "https://arxiv.org/html/2510.14276v1/streamguard.png",
+   "locator": "Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard)",
+   "sha256": "aa8eef2dd68a379254b91e53ec4719f8a948e082a2e57fa56fa350a2ba0bfc09"
+  },
+  "realguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/realguard.png",
+   "source_url": "https://arxiv.org/abs/2608.03838",
+   "origin_url": "https://arxiv.org/html/2608.03838v2/method.png",
+   "locator": "Figure 2",
+   "sha256": "a55658ba826234d1a45192f3e7b994ac47f932492108be91458a64f277f19d51"
+  },
+  "responseguard": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/responseguard-architecture.svg",
+   "source_url": "https://arxiv.org/abs/2607.21401",
+   "origin_url": null,
+   "locator": "Architecture reconstructed from the cited primary source",
+   "sha256": null,
+   "diagram": {
+    "evidence": "arXiv:2607.21401 Section 3 'Backbone and head' and Eq. (1)-(3): last-token pooling over a 2B vision-language backbone, a small head with safe and harm reference banks, sigmoid probability; the repository README names the backbone Qwen3-VL-Embedding-2B.",
+    "width": 1100,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "in",
+      "kind": "input",
+      "label": "Request, response, image",
+      "x": 40,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     },
+     {
+      "id": "bb",
+      "kind": "model",
+      "label": "2B VL backbone (LoRA)",
+      "x": 320,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     },
+     {
+      "id": "pool",
+      "kind": "latent",
+      "label": "Last-token state h",
+      "x": 610,
+      "y": 110,
+      "w": 200,
+      "h": 100
+     },
+     {
+      "id": "head",
+      "kind": "head",
+      "label": "Reference-bank head: harm probability",
+      "x": 850,
+      "y": 110,
+      "w": 230,
+      "h": 100
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "pool"
+     },
+     {
+      "from": "pool",
+      "to": "head"
+     }
+    ]
+   }
+  },
+  "rsafe": {
+   "kind": "source-figure",
+   "path": "assets/architectures/rsafe.png",
+   "source_url": "https://arxiv.org/abs/2506.07736",
+   "origin_url": "https://arxiv.org/html/2506.07736v3/materials/intro.png",
+   "locator": "Figure 1",
+   "sha256": "ebb5c4d5afadb4f579aee2030e354d7b6a0e44895f33a070fa4fb1ea6da17c15"
+  },
+  "safeatlas-guard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/safeatlas-guard.png",
+   "source_url": "https://arxiv.org/abs/2608.29098",
+   "origin_url": "https://arxiv.org/html/2608.29098v1/overview.png",
+   "locator": "Figure 1",
+   "sha256": "8abe091cf59fe74f33a8540685c90115ab2f811955915c286ffbad2997c5a9be"
+  },
+  "salmonn-guard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/salmonn-guard.svg",
+   "source_url": "https://arxiv.org/abs/2511.10222",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "scope": {
+   "kind": "source-figure",
+   "path": "assets/architectures/scope.png",
+   "source_url": "https://arxiv.org/abs/2610.31062",
+   "origin_url": "https://arxiv.org/html/2610.31062v1/overview_figure.png",
+   "locator": "Figure 1",
+   "sha256": "6b5b5052dc601b35b04e843f842389dc9550756b21cf980e85439fbba762e35b"
+  },
+  "sea-guard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/sea-guard.svg",
+   "source_url": "https://arxiv.org/abs/2602.01618",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "shieldgemma": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/shieldgemma.svg",
+   "source_url": "https://arxiv.org/abs/2407.21772",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "shieldhead": {
+   "kind": "source-figure",
+   "path": "assets/architectures/shieldhead.png",
+   "source_url": "https://aclanthology.org/2025.findings-acl.932/",
+   "origin_url": "https://aclanthology.org/2025.findings-acl.932.pdf",
+   "locator": "Figure 2 (PDF p. 2)",
+   "sha256": "ae8f473a3c17203c8f36ab276a94b95ab7387d1c4aa05e19ec3101eb55a2c0df"
+  },
+  "shieldlm": {
+   "kind": "source-figure",
+   "path": "assets/architectures/shieldlm.png",
+   "source_url": "https://arxiv.org/abs/2402.16444",
+   "origin_url": "https://arxiv.org/html/2402.16444v2/figs/method.png",
+   "locator": "Figure 2 (method overview)",
+   "sha256": "ccf35ddc3976b87e539bf7885136c27190832bb8017001e3d02ec4080b71926c"
+  },
+  "shieldstral": {
+   "kind": "source-figure",
+   "path": "assets/architectures/shieldstral.png",
+   "source_url": "https://arxiv.org/abs/2607.25857",
+   "origin_url": "https://arxiv.org/pdf/2607.25857v2",
+   "locator": "Figure 1 (PDF p. 2): Shieldstral architecture",
+   "sha256": "13c64d1209994726362c6a361cfe6ba711da99d0de68f4add040ee5c35c97b25"
+  },
+  "singguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/singguard.png",
+   "source_url": "https://arxiv.org/abs/2606.22873",
+   "origin_url": "https://arxiv.org/html/2606.22873v3/singguard_comparison.png",
+   "locator": "Figure 2 (PDF/HTML p. 2: Overview of SingGuard)",
+   "sha256": "1bf6b381a1efec3c57df8faf0ae91002f60f057af7d2f114807f720e71d71541"
+  },
+  "singprobe": {
+   "kind": "source-figure",
+   "path": "assets/architectures/singprobe.png",
+   "source_url": "https://arxiv.org/abs/2608.30703",
+   "origin_url": "https://arxiv.org/html/2608.30703v2/overview.png",
+   "locator": "Figure 2",
+   "sha256": "f2dcd7b8ce3d2b4c77877de1d2b6668edf3614a1242a8b4234c381575fa88857"
+  },
+  "siren": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/siren.svg",
+   "source_url": "https://arxiv.org/abs/2604.18519",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "stepguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/stepguard.png",
+   "source_url": "https://arxiv.org/abs/2608.24777",
+   "origin_url": "https://arxiv.org/html/2608.24777v1/methodv4.png",
+   "locator": "Figure 2",
+   "sha256": "58676b37a268ee8e86494496b882852398ce1e79cee4b657192da4077187f98e"
+  },
+  "streaming-content-monitor": {
+   "kind": "source-figure",
+   "path": "assets/architectures/streaming-content-monitor.png",
+   "source_url": "https://arxiv.org/abs/2506.09996",
+   "origin_url": "https://arxiv.org/html/2506.09996v3/training_v5.png",
+   "locator": "Figure 3 (arXiv HTML v3, overview of modules)",
+   "sha256": "27e4565e48c060e4f1f577424105962519514edf1f1bd61aedfdfc1efb4f9fed"
+  },
+  "tacit": {
+   "kind": "source-figure",
+   "path": "assets/architectures/tacit.png",
+   "source_url": "https://arxiv.org/abs/2609.33039",
+   "origin_url": "https://arxiv.org/pdf/2609.33039v1",
+   "locator": "Figure 1 (PDF p. 2, panels A-C cropped from the PDF)",
+   "sha256": "613c7606d002df3e9504cc50fbeb84728b30de97b01174e38db200993f2a8b93"
+  },
+  "thinkingguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/thinkingguard.png",
+   "source_url": "https://arxiv.org/abs/2609.36562",
+   "origin_url": "https://arxiv.org/html/2609.36562v1/framework.png",
+   "locator": "Figure 3 (framework overview)",
+   "sha256": "393888ac0869e95b8b07172b254afc106866224647ddee8f1b573aa78ea47ef2"
+  },
+  "uniguard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/uniguard.png",
+   "source_url": "https://arxiv.org/abs/2610.30742",
+   "origin_url": "https://arxiv.org/pdf/2610.30742v1",
+   "locator": "Figure 1 (PDF p. 3)",
+   "sha256": "35fea14da7ec1c4e217b3443997516cc5dc3ab09160379ced8a05958a009b6da"
+  },
+  "wildguard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/wildguard.svg",
+   "source_url": "https://arxiv.org/abs/2406.18495",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "yufeng-xguard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/yufeng-xguard.svg",
+   "source_url": "https://arxiv.org/abs/2601.15588",
    "origin_url": null,
    "locator": "Input/output diagram",
    "sha256": null

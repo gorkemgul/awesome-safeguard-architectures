@@ -6,7 +6,7 @@ A visual catalog of safeguard models: models whose primary task is classifying a
 
 > Built on the structure of [Awesome Decision Architectures](https://github.com/gorkemgul/awesome-decision-architectures) and [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).
 
-**1 models and families · Reviewed 2026-11-29**
+**68 models and families · Reviewed 2026-11-29**
 
 [Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/safeguard-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)
 
@@ -14,23 +14,90 @@ The [arXiv collection](docs/safeguard-arxiv-daily.md) screens every paper return
 
 | Collection | Models |
 | --- | ---: |
-| [Reasoning guards with runtime policies](models/policy-reasoning.md) | 1 |
-| [Generative label guards](models/generative-label.md) | 0 |
-| [Logit-score guards](models/logit-score.md) | 0 |
-| [Classifier-head guards](models/classifier-head.md) | 0 |
-| [Compact and on-device guards](models/compact.md) | 0 |
-| [Commercial moderation interfaces](models/api.md) | 0 |
+| [Reasoning guards with runtime policies](models/policy-reasoning.md) | 10 |
+| [Generative label guards](models/generative-label.md) | 25 |
+| [Logit-score guards](models/logit-score.md) | 4 |
+| [Classifier-head guards](models/classifier-head.md) | 22 |
+| [Compact and on-device guards](models/compact.md) | 3 |
+| [Commercial moderation interfaces](models/api.md) | 4 |
 
 ## Models
 
 Inputs: T text · I image · A audio · V video. Targets: prompt · response · conversation. Outputs: binary · category · severity · rationale. Policy: runtime · fixed · hybrid. [Scope and labels](docs/methodology.md#inputs-targets-outputs-and-policy).
 
 <details>
-<summary>Alphabetical model list · 1 entries</summary>
+<summary>Alphabetical model list · 68 entries</summary>
 
 | Model | Group | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [AdaGuard](#adaguard) | Policy reasoning | T · conversation → binary, category, rationale | runtime |
+| [Aegis Guard](#aegis-guard) | Generative label | T · prompt, response → binary, category | fixed |
+| [AgentDoG](#agentdog) | Generative label | T · conversation → binary, category, rationale | fixed |
+| [Amazon Bedrock Guardrails](#amazon-bedrock-guardrails) | API | T, I · prompt, response → binary, category, severity | hybrid |
+| [Azure AI Content Safety](#azure-ai-content-safety) | API | T, I · prompt, response → category, severity | fixed |
+| [Bielik Guard](#bielik-guard) | Classifier head | T · prompt → binary, category | fixed |
+| [BingoGuard](#bingoguard) | Generative label | T · prompt, response → binary, category, severity | fixed |
+| [BLM-Guard](#blm-guard) | Policy reasoning | T, V · prompt → binary, category, severity, rationale | runtime |
+| [Budgeted Safety Verification](#budgeted-video-guard) | Classifier head | T, V · response → binary, severity | fixed |
+| [CoLaGuard](#colaguard) | Generative label | T · prompt, response → binary, category | fixed |
+| [Conditional Semantic Trajectory Interception (CSTI)](#csti) | Classifier head | T · prompt → binary, severity | fixed |
+| [DT-Guard](#dt-guard) | Generative label | T · prompt, response → binary, category | fixed |
+| [ExpGuard](#expguard) | Generative label | T · prompt, response → binary | fixed |
+| [FinGuard](#finguard) | Generative label | T · prompt, response → binary, category | hybrid |
+| [FlexGuard](#flexguard) | Generative label | T · prompt, response → binary, category, severity, rationale | hybrid |
+| [FreoStream](#freostream) | Classifier head | T · prompt, response → binary | fixed |
+| [GLiGuard](#gliguard) | Classifier head | T · prompt, response → binary, category | runtime |
+| [GLiNER Guard](#gliner-guard) | Classifier head | T · prompt, response → binary, category | fixed |
 | [gpt-oss-safeguard](#gpt-oss-safeguard) | Policy reasoning | T · prompt, response, conversation → binary, category, rationale | runtime |
+| [Granite Guardian](#granite-guardian) | Logit score | T · prompt, response, conversation → binary, severity | runtime |
+| [GuardReasoner](#guardreasoner) | Generative label | T, I, A, V · prompt, response → binary, rationale | fixed |
+| [HaloGuard 1.0](#haloguard) | Generative label | T · prompt → binary, category | fixed |
+| [HaloGuard 2.0](#haloguard-2) | Classifier head | T · response → binary, severity | fixed |
+| [HazardAuditor](#hazard-auditor) | Generative label | T · conversation → binary, rationale | fixed |
+| [Herald](#herald) | Classifier head | T · prompt → binary | fixed |
+| [IndicGuard](#indicguard) | Generative label | T · prompt, response → binary, category | fixed |
+| [Jev-Guard](#jev-guard) | Classifier head | T · conversation → binary, category | runtime |
+| [JudiAct](#judiact) | Generative label | T, I · prompt, response → category, rationale | runtime |
+| [Kelp](#kelp) | Classifier head | T · response → binary | fixed |
+| [kNNGuard](#knnguard) | Classifier head | T · prompt → binary | runtime |
+| [LionGuard 2](#lionguard-2) | Compact | T · prompt, response → binary, category, severity | fixed |
+| [LLaDA-Guard](#llada-guard) | Logit score | T · prompt, response → binary | fixed |
+| [Llama Guard](#llama-guard) | Generative label | T, I · prompt, response → binary, category | hybrid |
+| [LlavaGuard](#llavaguard) | Generative label | T, I · prompt → binary, category, severity, rationale | runtime |
+| [LoRA-Guard](#lora-guard) | Classifier head | T · prompt, response, conversation → binary, category | fixed |
+| [MAS-Guard](#mas-guard) | Policy reasoning | T · prompt, response, conversation → binary, category | runtime |
+| [MindGuard2](#mindguard2) | Policy reasoning | T · conversation → binary, category, rationale | fixed |
+| [Mistral Moderation](#mistral-moderation) | API | T · prompt, response, conversation → binary, category | fixed |
+| [Nemotron 3.5 Content Safety Moderator](#nemotron-3-5-content-safety) | Compact | T, I · prompt, response → binary, category, rationale | hybrid |
+| [NExT-Guard](#next-guard) | Classifier head | T · response, conversation → binary, severity | fixed |
+| [OpenAI Moderation](#openai-moderation) | API | T, I · prompt, response → binary, category, severity | fixed |
+| [Opir](#opir) | Compact | T · prompt, response → binary, category | hybrid |
+| [PL-Guard](#pl-guard) | Policy reasoning | T · prompt, response → binary, rationale | runtime |
+| [PolyGuard](#polyguard) | Generative label | T · prompt, response → binary, category | fixed |
+| [ProGuard](#proguard) | Generative label | T, I · prompt, response → binary, category, rationale | hybrid |
+| [Qwen3Guard-Gen](#qwen3guard-gen) | Generative label | T · prompt, response → binary, category | fixed |
+| [Qwen3Guard-Stream](#qwen3guard-stream) | Classifier head | T · prompt, response → binary, category, severity | fixed |
+| [RealGuard](#realguard) | Generative label | T · prompt, response → binary, rationale | fixed |
+| [ResponseGuard](#responseguard) | Classifier head | T, I · prompt, response → binary | fixed |
+| [RSafe](#rsafe) | Policy reasoning | T · prompt, response → binary, rationale | hybrid |
+| [SafeAtlas Guard](#safeatlas-guard) | Classifier head | T, I · prompt, response → category, severity | fixed |
+| [SALMONN-Guard](#salmonn-guard) | Generative label | T, A · prompt → binary | fixed |
+| [SCOPE](#scope) | Policy reasoning | T · response, conversation → binary, category | fixed |
+| [SEA-Guard](#sea-guard) | Generative label | T, I · prompt, response → severity | fixed |
+| [ShieldGemma](#shieldgemma) | Logit score | T, I · prompt, response → binary, severity | hybrid |
+| [ShieldHead](#shieldhead) | Classifier head | T · prompt, response → binary | fixed |
+| [ShieldLM](#shieldlm) | Generative label | T · response → binary, category, rationale | hybrid |
+| [Shieldstral](#shieldstral) | Logit score | T, I · prompt, response → binary | runtime |
+| [SingGuard](#singguard) | Policy reasoning | T, I · prompt, response → binary, category, rationale | runtime |
+| [SingProbe](#singprobe) | Classifier head | T · prompt, response → binary, category, severity | fixed |
+| [SIREN](#siren) | Classifier head | T · prompt, response → binary | fixed |
+| [StepGuard](#stepguard) | Generative label | T · conversation → binary, category, rationale | fixed |
+| [Streaming Content Monitor (SCM)](#streaming-content-monitor) | Classifier head | T · response → binary | fixed |
+| [TACIT](#tacit) | Classifier head | T · conversation → binary | fixed |
+| [ThinkingGuard](#thinkingguard) | Generative label | T, I · prompt → binary, category, rationale | fixed |
+| [UniGuard](#uniguard) | Classifier head | T · prompt, response, conversation → binary | runtime |
+| [WildGuard](#wildguard) | Generative label | T · prompt, response → binary, category | fixed |
+| [YuFeng-XGuard](#yufeng-xguard) | Policy reasoning | T · prompt, response → category, rationale | hybrid |
 
 </details>
 
@@ -39,6 +106,222 @@ Inputs: T text · I image · A audio · V video. Targets: prompt · response · 
 ## Model figures
 
 Figures are credited to their sources. Editorial input/output diagrams are labeled. [Credits](assets/architectures/CREDITS.md).
+
+<a id="adaguard"></a>
+
+### AdaGuard
+
+AdaGuard is a guard model for LLM agents that judges an agent trajectory against rules supplied with each request rather than a fixed risk taxonomy. The authors build the AdaptiveSafety dataset of 10,939 training and 1,000 test examples with policy and behavioral counterfactuals, fine-tune Qwen3Guard-Gen actors with supervised training, and refine them with SafePO, a structured-reward group-relative policy optimization method. The model outputs an explanation and the IDs of violated rules. The paper reports results for 0.6B, 4B and 8B variants on AdaptiveSafety and DynaBench.
+
+[Paper](https://arxiv.org/abs/2609.34241) · [GitHub](https://github.com/Yunhao-Feng/AdaGuard) · [Details](models/policy-reasoning.md#adaguard)
+
+![AdaGuard — Figure 2 (overview of AdaGuard)](assets/architectures/adaguard.png)
+
+*Figure 2 (overview of AdaGuard) · [Source](https://arxiv.org/abs/2609.34241)*
+
+<a id="aegis-guard"></a>
+
+### Aegis Guard
+
+Aegis comprises language-model safety experts trained with the AEGISSAFETYDATASET and an online adaptive ensemble framework. The paper evaluates the expert models and describes their use for content moderation; the generative verdict is produced by the language-model experts.
+
+[Paper](https://arxiv.org/abs/2404.05993) · [Details](models/generative-label.md#aegis-guard)
+
+![Aegis Guard — Figure 1 (Aegis overview)](assets/architectures/aegis-guard.png)
+
+*Figure 1 (Aegis overview) · [Source](https://arxiv.org/abs/2404.05993)*
+
+<a id="agentdog"></a>
+
+### AgentDoG
+
+AgentDoG is a family of diagnostic guardrails that classifies agent interaction trajectories and can identify risk sources, failure modes, and likely harms. Its paper evaluates the models on agent-safety benchmarks and describes supervised fine-tuning of Qwen and Llama backbones.
+
+[Paper](https://arxiv.org/abs/2601.18491) · [GitHub](https://github.com/AI45Lab/AgentDoG) · [Details](models/generative-label.md#agentdog)
+
+![AgentDoG — Editorial input/output diagram](assets/architectures/agentdog.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2601.18491)*
+
+<a id="amazon-bedrock-guardrails"></a>
+
+### Amazon Bedrock Guardrails
+
+Managed policies return an intervention action and per-policy assessments; underlying models are not documented.
+
+[Docs 1](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) · [Docs 2](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html) · [Docs 3](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html) · [Docs 4](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html) · [Announcement](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-guardrails-api-ai/) · [Details](models/api.md#amazon-bedrock-guardrails)
+
+![Amazon Bedrock Guardrails — Editorial input/output diagram](assets/architectures/amazon-bedrock-guardrails.svg)
+
+*Editorial input/output diagram · [Source](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)*
+
+<a id="azure-ai-content-safety"></a>
+
+### Azure AI Content Safety
+
+Neural multiclass classifiers for four harm categories return a severity level for text and image input.
+
+[Docs 1](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories) · [Docs 2](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview) · [Details](models/api.md#azure-ai-content-safety)
+
+![Azure AI Content Safety — Editorial input/output diagram](assets/architectures/azure-ai-content-safety.svg)
+
+*Editorial input/output diagram · [Source](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview)*
+
+<a id="bielik-guard"></a>
+
+### Bielik Guard
+
+Bielik Guard is a family of compact Polish-language text safety classifiers. The paper describes encoder backbones with a five-output multi-label classification head and reports evaluations on held-out data and real user prompts.
+
+[Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#bielik-guard)
+
+![Bielik Guard — Editorial input/output diagram](assets/architectures/bielik-guard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2602.07954)*
+
+<a id="bingoguard"></a>
+
+### BingoGuard
+
+BingoGuard is an LLM-based content moderation system that predicts binary safety labels and response severity levels using topic-specific rubrics. Its paper reports evaluation on its human-labeled BingoGuardTest and public moderation benchmarks.
+
+[Paper](https://arxiv.org/abs/2503.06550) · [Details](models/generative-label.md#bingoguard)
+
+![BingoGuard — Figure 1 (overview, PDF p. 2)](assets/architectures/bingoguard.png)
+
+*Figure 1 (overview, PDF p. 2) · [Source](https://arxiv.org/abs/2503.06550)*
+
+<a id="blm-guard"></a>
+
+### BLM-Guard
+
+BLM-Guard is a multimodal content moderator for commercial short-video ads. It checks videos against supplied platform policies, producing per-policy violation decisions and interpretable reasoning, and the paper evaluates it on the BLM-Guard benchmark and external datasets.
+
+[Paper](https://arxiv.org/abs/2602.18193) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#blm-guard)
+
+![BLM-Guard — Editorial input/output diagram](assets/architectures/blm-guard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2602.18193)*
+
+<a id="budgeted-video-guard"></a>
+
+### Budgeted Safety Verification
+
+Budgeted Video Guard is a streaming safeguard for causal video generation. A lightweight hidden-state score selects chunks for a more expensive decoded-video verifier, which can stop the stream when it confirms harmful content. The paper evaluates harmful-frame exposure, verification cost, and false interruptions on streaming video generations.
+
+[Paper](https://arxiv.org/abs/2611.27268) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#budgeted-video-guard)
+
+![Budgeted Safety Verification — Figure 1 (PDF p. 2)](assets/architectures/budgeted-video-guard.png)
+
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2611.27268)*
+
+<a id="colaguard"></a>
+
+### CoLaGuard
+
+CoLaGuard is a latent-reasoning safeguard for prompt and response moderation. Its staged training progressively replaces explicit rationale tokens with recurrent latent states, and at inference it processes a fixed latent span before generating the final safety labels. The paper evaluates it across ten prompt and response moderation settings spanning eight benchmarks.
+
+[Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard) · [Details](models/generative-label.md#colaguard)
+
+![CoLaGuard — Figure 1](assets/architectures/colaguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.29068)*
+
+<a id="csti"></a>
+
+### Conditional Semantic Trajectory Interception (CSTI)
+
+Conditional Semantic Trajectory Interception (CSTI) detects unsafe text-to-image requests from early classifier-free-guidance activations before image synthesis completes. The paper evaluates concept-specific detectors across five generators, adversarial prompt collections, and general NSFW datasets, and reports performance at a matched false-positive rate.
+
+[Paper](https://arxiv.org/abs/2610.26452) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#csti)
+
+![Conditional Semantic Trajectory Interception (CSTI) — Figure 2](assets/architectures/csti.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2610.26452)*
+
+<a id="dt-guard"></a>
+
+### DT-Guard
+
+DT-Guard is a content safety guardrail trained with reasoning supervision and designed to emit structured safety labels without reasoning traces at inference. It predicts intent, risk category, and safety labels, and the paper evaluates it on prompt-side and response-side safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found · [Details](models/generative-label.md#dt-guard)
+
+![DT-Guard — Architecture reconstructed from the cited primary source](assets/architectures/dt-guard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
+
+<a id="expguard"></a>
+
+### ExpGuard
+
+ExpGuard is a family of LLM content moderators trained for harmful prompts and responses in financial, medical, and legal domains. The paper describes safe/unsafe label generation and evaluates the family on its expert-annotated ExpGuardTest and public safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2603.02588) · [GitHub](https://github.com/brightjade/ExpGuard) · [Details](models/generative-label.md#expguard)
+
+![ExpGuard — Editorial input/output diagram](assets/architectures/expguard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2603.02588)*
+
+<a id="finguard"></a>
+
+### FinGuard
+
+FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.
+
+[Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard) · [Details](models/generative-label.md#finguard)
+
+![FinGuard — Figure 1](assets/architectures/finguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.29427)*
+
+<a id="flexguard"></a>
+
+### FlexGuard
+
+FlexGuard is an LLM-based content moderator designed to adapt decisions to different enforcement strictness levels. Its paper introduces FlexBench and evaluates FlexGuard on that benchmark and public moderation benchmarks.
+
+[Paper](https://arxiv.org/abs/2602.23636) · [GitHub](https://github.com/TommyDzh/FlexGuard) · [Details](models/generative-label.md#flexguard)
+
+![FlexGuard — Figure 3](assets/architectures/flexguard.png)
+
+*Figure 3 · [Source](https://arxiv.org/abs/2602.23636)*
+
+<a id="freostream"></a>
+
+### FreoStream
+
+FreoStream is a streaming safeguard framework that combines per-token safety detection with a future-aware verifier. The verifier is triggered when the stream guard judges a token unsafe and uses a future-reason-judge procedure to reassess the partial generation; the paper reports evaluations on over-refusal and jailbreak benchmarks.
+
+[Paper](https://arxiv.org/abs/2606.13737) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#freostream)
+
+![FreoStream — Figure 2](assets/architectures/freostream.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2606.13737)*
+
+<a id="gliguard"></a>
+
+### GLiGuard
+
+GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It composes task names, label names and descriptions with the text in a single input sequence, supporting prompt and response safety, refusal detection, harm categories and jailbreak strategies in one non-autoregressive pass. The paper evaluates the model on nine safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard) · [Details](models/classifier-head.md#gliguard)
+
+![GLiGuard — Figure 1](assets/architectures/gliguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2605.07982)*
+
+<a id="gliner-guard"></a>
+
+### GLiNER Guard
+
+GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies prompt and response safety while supporting PII extraction. The paper reports evaluations on public safety benchmarks and describes three deployment variants.
+
+[Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#gliner-guard)
+
+![GLiNER Guard — Editorial input/output diagram](assets/architectures/gliner-guard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2605.05277)*
 
 <a id="gpt-oss-safeguard"></a>
 
@@ -51,6 +334,594 @@ A generative policy-reasoning decoder fine-tuned from the gpt-oss models emits a
 ![gpt-oss-safeguard — Editorial input/output diagram](assets/architectures/gpt-oss-safeguard.svg)
 
 *Editorial input/output diagram · [Source](https://openai.com/index/introducing-gpt-oss-safeguard/)*
+
+<a id="granite-guardian"></a>
+
+### Granite Guardian
+
+Granite Guardian is a family of safeguards derived from Granite 3.0 for detecting risk in prompts and responses. The paper reports evaluations on harmful-content and retrieval-augmented-generation risks, including risk-probability estimates derived from generated answer-token likelihoods.
+
+[Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [Details](models/logit-score.md#granite-guardian)
+
+![Granite Guardian — Editorial input/output diagram](assets/architectures/granite-guardian.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2412.07724)*
+
+<a id="guardreasoner"></a>
+
+### GuardReasoner
+
+GuardReasoner is a reasoning-based safeguard family that generates moderation results and intermediate reasoning for prompt and response harmfulness and refusal detection. The paper reports evaluation across 13 benchmarks and three guardrail tasks, with 1B, 3B, and 8B variants; a later Omni variant extends reasoning-based moderation to text, image, video, and audio inputs.
+
+[Paper 1](https://arxiv.org/abs/2501.18492) · [Paper 2](https://arxiv.org/abs/2602.03328) · [GitHub](https://github.com/zzh-thu-22/GuardReasoner-Omni) · [Details](models/generative-label.md#guardreasoner)
+
+![GuardReasoner — Figure 2 (training pipeline overview)](assets/architectures/guardreasoner.png)
+
+*Figure 2 (training pipeline overview) · [Source](https://arxiv.org/abs/2501.18492)*
+
+<a id="haloguard"></a>
+
+### HaloGuard 1.0
+
+HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers implementing a constitutional-classifier approach. The paper reports 0.8B and 4B variants and evaluations across seven prompt-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found · [Details](models/generative-label.md#haloguard)
+
+![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](assets/architectures/haloguard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
+
+<a id="haloguard-2"></a>
+
+### HaloGuard 2.0
+
+HaloGuard 2.0 is an open-weight streaming output guard that assigns a safe/unsafe probability to each generated response token, allowing deployment systems to stop a stream when unsafe content is detected. The paper evaluates English and multilingual variants on response-safety benchmarks and describes two-phase corrective training.
+
+[Paper](https://arxiv.org/abs/2611.02134) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#haloguard-2)
+
+![HaloGuard 2.0 — Figure 1 (PDF p. 5)](assets/architectures/haloguard-2.png)
+
+*Figure 1 (PDF p. 5) · [Source](https://arxiv.org/abs/2611.02134)*
+
+<a id="hazard-auditor"></a>
+
+### HazardAuditor
+
+HazardAuditor is a generative guard model for computer-use agent execution traces. The paper normalizes events from heterogeneous agents, trains a Qwen3Guard-Gen-8B initialized model with supervised fine-tuning and Guard Policy Optimization, and evaluates the resulting guard across agent frameworks and safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2609.15134) · GitHub: no author-linked repository found · [Details](models/generative-label.md#hazard-auditor)
+
+![HazardAuditor — Figure 1](assets/architectures/hazard-auditor.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2609.15134)*
+
+<a id="herald"></a>
+
+### Herald
+
+Herald is a lightweight input moderator that classifies prompt harmfulness from the progression of a host model’s internal representations across layers. It projects each layer’s last-token state onto an LDA harm direction, extracts seven trajectory features and scores them with a small MLP. The paper evaluates Herald across eight prompt-harmfulness benchmarks and four model families.
+
+[Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#herald)
+
+![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](assets/architectures/herald-architecture.svg)
+
+*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
+
+<a id="indicguard"></a>
+
+### IndicGuard
+
+IndicGuard is a multilingual safety guardrail for ten Indic languages, fine-tuned from Gemma-3-4B-IT for content moderation and policy compliance. The paper evaluates it across languages and reports transfer to low-resource Indic languages excluded from training.
+
+[Paper](https://arxiv.org/abs/2606.22841) · [Model card](https://huggingface.co/l3cube-pune/IndicGuard) · GitHub: no author-linked repository found · [Details](models/generative-label.md#indicguard)
+
+![IndicGuard — Figure 2: Fine-tuning architecture for IndicGuard](assets/architectures/indicguard.png)
+
+*Figure 2: Fine-tuning architecture for IndicGuard · [Source](https://arxiv.org/abs/2606.22841)*
+
+<a id="jev-guard"></a>
+
+### Jev-Guard
+
+Jev-Guard is a guard for agent actions that first routes an action through an editable policy tree to the applicable audit policy and then classifies it under that policy. A shared Qwen3.5-2B model with LoRA and two task heads produces the safety verdict and routing decisions in one forward pass, avoiding autoregressive rationales. A separate execution gate maps the diagnosis to allow, ask or block. The paper reports results on 7,033 evaluation cases and an integration into an agent harness.
+
+[Paper](https://arxiv.org/abs/2610.18326) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#jev-guard)
+
+![Jev-Guard — Figure 1 (PDF p. 2, cropped from the PDF)](assets/architectures/jev-guard.png)
+
+*Figure 1 (PDF p. 2, cropped from the PDF) · [Source](https://arxiv.org/abs/2610.18326)*
+
+<a id="judiact"></a>
+
+### JudiAct
+
+JudiAct is a multimodal guard that audits requests and candidate answers against supplied safety rules. It generates a source fact, a condition, and a rule link, then predicts diagnostic labels and one of four handling actions; the paper evaluates request and answer audits on JudiBench and tests delivered-answer interventions across public benchmarks.
+
+[Paper](https://arxiv.org/abs/2611.28849) · [GitHub](https://github.com/UPwith-me/Judiact) · [Details](models/generative-label.md#judiact)
+
+![JudiAct — Figure 4](assets/architectures/judiact.png)
+
+*Figure 4 · [Source](https://arxiv.org/abs/2611.28849)*
+
+<a id="kelp"></a>
+
+### Kelp
+
+Kelp is a plug-in streaming safeguard that reads intermediate hidden states of a frozen language model. A learnable projection followed by a streaming latent dynamics module (the SLD head) converts the prefix representation into a per-token risk state, trained with an anchored temporal consistency loss that encodes a benign-then-harmful prior. During generation it scores each token and can block, mask or re-route the response when the score crosses a threshold. The paper also introduces StreamGuardBench for response-level and streaming-level evaluation of guardrails.
+
+[Paper](https://arxiv.org/abs/2510.09694) · [GitHub](https://github.com/Alibaba-AAIG/Kelp) · [Details](models/classifier-head.md#kelp)
+
+![Kelp — Figure 2 (arXiv HTML v1, streaming latent dynamics head)](assets/architectures/kelp.png)
+
+*Figure 2 (arXiv HTML v1, streaming latent dynamics head) · [Source](https://arxiv.org/abs/2510.09694)*
+
+<a id="knnguard"></a>
+
+### kNNGuard
+
+kNNGuard is a training-free prompt guardrail that combines multi-layer hidden-activation kNN scores with embedding-space scores from a small bank of safe and unsafe examples. The paper evaluates it across six topical and security domains.
+
+[Paper](https://arxiv.org/abs/2607.02072) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#knnguard)
+
+![kNNGuard — Figure 1 (PDF p. 3): Architecture of kNNGuard](assets/architectures/knnguard.png)
+
+*Figure 1 (PDF p. 3): Architecture of kNNGuard · [Source](https://arxiv.org/abs/2607.02072)*
+
+<a id="lionguard-2"></a>
+
+### LionGuard 2
+
+LionGuard 2 is a lightweight multilingual moderation classifier built for the Singapore context and covering English, Chinese, Malay and partial Tamil. The authors keep the pre-trained OpenAI embedding frozen and train only a small multi-head classifier on localised, semi-automatically labelled data. The paper reports binary F1 on 17 benchmarks against commercial and open-source moderation systems, CPU-scale throughput for the classifier head and deployment on a Singapore Government AI platform.
+
+[Paper](https://arxiv.org/abs/2507.15339) · [Model card](https://huggingface.co/govtech/lionguard-2) · [Details](models/compact.md#lionguard-2)
+
+![LionGuard 2 — Figure 8 (arXiv v2 HTML, model architecture)](assets/architectures/lionguard-2.png)
+
+*Figure 8 (arXiv v2 HTML, model architecture) · [Source](https://arxiv.org/abs/2507.15339)*
+
+<a id="llada-guard"></a>
+
+### LLaDA-Guard
+
+LLaDA-Guard recasts prompt and response moderation as class-conditional generative scoring. Instead of predicting a single verdict token, it scores how well the moderated region is reconstructed under each safety label in a masked diffusion language model, LLaDA-8B-Instruct, adapted with LoRA. The verdict is the sign of the difference between the two reconstruction likelihoods. The paper reports discrimination and calibration results on seven held-out safety benchmarks and compares them with discriminative guard models.
+
+[Paper](https://arxiv.org/abs/2609.33634) · GitHub: no author-linked repository found · [Details](models/logit-score.md#llada-guard)
+
+![LLaDA-Guard — Figure 1 (verdict-token moderation vs class-conditional reconstruction)](assets/architectures/llada-guard.png)
+
+*Figure 1 (verdict-token moderation vs class-conditional reconstruction) · [Source](https://arxiv.org/abs/2609.33634)*
+
+<a id="llama-guard"></a>
+
+### Llama Guard
+
+Llama Guard is an instruction-tuned language model designed to classify user prompts and assistant responses against a safety risk taxonomy. Its paper reports evaluations on safety moderation benchmarks and describes generating binary decision labels as text.
+
+[Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md) · [Details](models/generative-label.md#llama-guard)
+
+![Llama Guard — Figure 1 (task instruction overview)](assets/architectures/llama-guard.png)
+
+*Figure 1 (task instruction overview) · [Source](https://arxiv.org/abs/2312.06674)*
+
+<a id="llavaguard"></a>
+
+### LlavaGuard
+
+LlavaGuard is a vision-language safeguard framework for assessing image safety. Its paper describes models that generate a safety rating, category, and rationale under flexible policies, and reports evaluations and moderation applications.
+
+[Paper](https://arxiv.org/abs/2406.05113) · [Details](models/generative-label.md#llavaguard)
+
+![LlavaGuard — Figure 1 (system overview)](assets/architectures/llavaguard.png)
+
+*Figure 1 (system overview) · [Source](https://arxiv.org/abs/2406.05113)*
+
+<a id="lora-guard"></a>
+
+### LoRA-Guard
+
+LoRA-Guard is a parameter-efficient guardrail for chat LLMs from Samsung R&D. Low-rank adapters are added to the transformer layers of a chat model, and a separate linear guard head reads the adapted features to output a harmfulness score and, in version 2, harm-category logits, while the original output head is left intact so the chat model still generates normally. The guard can classify the user prompt, the model response or their concatenation. The paper evaluates it on BeaverTails-30k, OpenAI Moderation and ToxicChat against LLaMA-Guard baselines and compares parameter overhead.
+
+[Paper](https://arxiv.org/abs/2407.02987) · [Details](models/classifier-head.md#lora-guard)
+
+![LoRA-Guard — Figure 1 (PDF p. 1, v2)](assets/architectures/lora-guard.png)
+
+*Figure 1 (PDF p. 1, v2) · [Source](https://arxiv.org/abs/2407.02987)*
+
+<a id="mas-guard"></a>
+
+### MAS-Guard
+
+MAS-Guard is a runtime safeguard system for single-agent and multi-agent LLM applications. It inspects user inputs, agent messages, tool calls, tool results, and responses using local event experts and system-level policy checks, and evaluates the resulting interventions across six single-agent and multi-agent benchmarks.
+
+[Paper](https://arxiv.org/abs/2610.28397) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#mas-guard)
+
+![MAS-Guard — Figure 1 (PDF p. 2)](assets/architectures/mas-guard.png)
+
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2610.28397)*
+
+<a id="mindguard2"></a>
+
+### MindGuard2
+
+MindGuard2 is a reasoning-based mental-health safety guard that classifies a user turn in context as safe or unsafe and describes each detected harm with a structured what, who, and when triplet. Its paper evaluates the model on public benchmarks and real-world mental-health conversations.
+
+[Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#mindguard2)
+
+![MindGuard2 — Editorial input/output diagram](assets/architectures/mindguard2.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2611.33263)*
+
+<a id="mistral-moderation"></a>
+
+### Mistral Moderation
+
+LLM classifier returns per-category scores and flags for raw text or the last conversation turn.
+
+[Announcement](https://mistral.ai/news/mistral-moderation) · [Docs](https://docs.mistral.ai/studio/safety-moderation) · [Details](models/api.md#mistral-moderation)
+
+![Mistral Moderation — Editorial input/output diagram](assets/architectures/mistral-moderation.svg)
+
+*Editorial input/output diagram · [Source](https://docs.mistral.ai/studio/safety-moderation)*
+
+<a id="nemotron-3-5-content-safety"></a>
+
+### Nemotron 3.5 Content Safety Moderator
+
+Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual safeguard that classifies prompts, images and assistant responses. It can emit direct safety labels for latency-sensitive checks or provide a concise reasoning trace and violated categories when policy review is requested. The paper reports its own multimodal, text, multilingual, custom-policy and latency evaluations.
+
+[Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found · [Details](models/compact.md#nemotron-3-5-content-safety)
+
+![Nemotron 3.5 Content Safety Moderator — Editorial input/output diagram](assets/architectures/nemotron-3-5-content-safety.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2608.27548)*
+
+<a id="next-guard"></a>
+
+### NExT-Guard
+
+NExT-Guard is a training-free framework for streaming safety detection using interpretable latent features from sparse autoencoders. The paper evaluates it across guard models, SAE variants, and risk scenarios.
+
+[Paper](https://arxiv.org/abs/2603.02219) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#next-guard)
+
+![NExT-Guard — Figure 2](assets/architectures/next-guard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2603.02219)*
+
+<a id="openai-moderation"></a>
+
+### OpenAI Moderation
+
+GPT-4o-based moderation model returns per-category flags and calibrated scores for text and image input.
+
+[Announcement](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/) · [Docs](https://platform.openai.com/docs/guides/moderation) · [Details](models/api.md#openai-moderation)
+
+![OpenAI Moderation — Editorial input/output diagram](assets/architectures/openai-moderation.svg)
+
+*Editorial input/output diagram · [Source](https://platform.openai.com/docs/guides/moderation)*
+
+<a id="opir"></a>
+
+### Opir
+
+Opir is a family of encoder-based guardrail classifiers built on the GLiClass architecture for real-time moderation of LLM prompts and responses without the cost of autoregressive guard models. Its multi-task checkpoints cover binary safe/unsafe, toxicity, jailbreak and prompt-injection labels and zero-shot categorisation over a 996-label taxonomy, and its edge checkpoints are binary classifiers. The paper reports macro F1 on 12 binary safety datasets, accuracy on 17 categorisation splits and p50 latency at 1024 tokens against decoder-based guardrails.
+
+[Paper](https://arxiv.org/abs/2605.29659) · [GitHub](https://github.com/Knowledgator/Opir) · [Model card](https://huggingface.co/knowledgator/opir-multitask-large-v1.0) · [Details](models/compact.md#opir)
+
+![Opir — Figure 2 (model architecture)](assets/architectures/opir.png)
+
+*Figure 2 (model architecture) · [Source](https://arxiv.org/abs/2605.29659)*
+
+<a id="pl-guard"></a>
+
+### PL-Guard
+
+PL-Guard is a neurosymbolic guardrail that separates semantic grounding from policy reasoning. A local language model estimates probabilities for policy-relevant predicates from a prompt-response pair; a ProbLog solver combines those probabilities with symbolic rules and supports a resulting safety action. The paper evaluates PL-Guard on XSTest and reports the safety-helpfulness tradeoff across policy granularities.
+
+[Paper](https://arxiv.org/abs/2608.15673) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#pl-guard)
+
+![PL-Guard — Figure 1](assets/architectures/pl-guard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2608.15673)*
+
+<a id="polyguard"></a>
+
+### PolyGuard
+
+PolyGuard is a multilingual safety moderation model trained on prompt-output pairs with labels for prompt harmfulness, response harmfulness, and response refusal. The paper reports evaluations across multilingual safety and toxicity benchmarks.
+
+[Paper](https://arxiv.org/abs/2504.04377) · [Details](models/generative-label.md#polyguard)
+
+![PolyGuard — Editorial input/output diagram](assets/architectures/polyguard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2504.04377)*
+
+<a id="proguard"></a>
+
+### ProGuard
+
+ProGuard is a multimodal reasoning-based guard for text, images, and text-image inputs. Its paper describes binary verdicts, unsafe-content categories, and inferred labels for out-of-taxonomy risks, and evaluates these tasks on its balanced multimodal dataset and external benchmarks.
+
+[Paper](https://arxiv.org/abs/2512.23573) · GitHub: no author-linked repository found · [Details](models/generative-label.md#proguard)
+
+![ProGuard — Figure 2 (Overview of ProGuard)](assets/architectures/proguard.png)
+
+*Figure 2 (Overview of ProGuard) · [Source](https://arxiv.org/abs/2512.23573)*
+
+<a id="qwen3guard-gen"></a>
+
+### Qwen3Guard-Gen
+
+Qwen3Guard is a multilingual family with generative and streaming variants. The generative variant frames safety classification as instruction following and produces tri-class judgments; its paper evaluates prompt and response safety classification.
+
+[Paper](https://arxiv.org/abs/2510.14276) · [Details](models/generative-label.md#qwen3guard-gen)
+
+![Qwen3Guard-Gen — Editorial input/output diagram](assets/architectures/qwen3guard-gen.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2510.14276)*
+
+<a id="qwen3guard-stream"></a>
+
+### Qwen3Guard-Stream
+
+Stream Qwen3Guard is the token-level variant of the Qwen3Guard family from the Qwen Team. It attaches two classification heads to the final hidden state of a Qwen3 backbone: a prompt moderator read once at the end of the user turn and a response moderator read at every generated token, each returning a three-level risk label (safe, controversial, unsafe) and a category from the documented taxonomy. It is designed to run alongside a generating LLM so that unsafe partial output can be flagged during streaming, and the technical report evaluates it on English, Chinese and multilingual prompt and response benchmarks.
+
+[Paper](https://arxiv.org/abs/2510.14276) · [Model card](https://huggingface.co/Qwen/Qwen3Guard-Stream-4B) · [GitHub](https://github.com/QwenLM/Qwen3Guard) · [Details](models/classifier-head.md#qwen3guard-stream)
+
+![Qwen3Guard-Stream — Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard)](assets/architectures/qwen3guard-stream.png)
+
+*Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard) · [Source](https://arxiv.org/abs/2510.14276)*
+
+<a id="realguard"></a>
+
+### RealGuard
+
+RealGuard is a latent-reasoning safeguard framework for user requests and assistant responses. Its guard makes routine decisions by generating structured safety labels after adaptive latent updates, while a separate audit decoder generates concise explanations when requested. The paper evaluates three model scales and reports safety classification and inference efficiency.
+
+[Paper](https://arxiv.org/abs/2608.03838) · GitHub: no author-linked repository found · [Details](models/generative-label.md#realguard)
+
+![RealGuard — Figure 2](assets/architectures/realguard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.03838)*
+
+<a id="responseguard"></a>
+
+### ResponseGuard
+
+ResponseGuard is a label-only vision-language guard that scores a request, a response and an optional image in one forward pass without generating a reasoning chain. A small prototype head compares the pooled last-token representation with safe and harmful reference banks and outputs one harm probability, which supports sentence-by-sentence screening of streamed responses. The paper compares it with a 3B chain-of-thought vision-language guard on speed and detection quality.
+
+[Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard) · [Details](models/classifier-head.md#responseguard)
+
+![ResponseGuard — Architecture reconstructed from the cited primary source](assets/architectures/responseguard-architecture.svg)
+
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
+
+<a id="rsafe"></a>
+
+### RSafe
+
+RSafe is a reasoning-based safeguard that first examines text under an active safety policy and generates a structured rationale, then maps that rationale to a binary safe/unsafe verdict. Its Qwen2.5-7B-Instruct backbone is trained with rule-based reinforcement learning, including correctness and format rewards. The paper evaluates prompt and response harmfulness detection and reports an adaptive variant for user-defined policies.
+
+[Paper](https://arxiv.org/abs/2506.07736) · [GitHub](https://github.com/SophieZheng998/RSafe) · [Details](models/policy-reasoning.md#rsafe)
+
+![RSafe — Figure 1](assets/architectures/rsafe.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2506.07736)*
+
+<a id="safeatlas-guard"></a>
+
+### SafeAtlas Guard
+
+SafeAtlas Guard is a multimodal safety model trained on SafeAtlas-VL. It conditions judgments on the image, user request or assistant response target and predicts five ordered safety levels, a continuous risk score, and auxiliary harm-category information. The paper evaluates the family on SafeAtlas-Bench and additional multimodal and text safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2608.29098) · [GitHub](https://github.com/zrwang1211/SafeAtlas-VL) · [Details](models/classifier-head.md#safeatlas-guard)
+
+![SafeAtlas Guard — Figure 1](assets/architectures/safeatlas-guard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2608.29098)*
+
+<a id="salmonn-guard"></a>
+
+### SALMONN-Guard
+
+SALMONN-Guard is an audio-aware safety model that examines speech, non-speech audio, and text together. Its paper describes a Qwen2.5-Omni-based model with binary standalone-audio labels and refusal generation for joint text-audio prompts, evaluated against compositional audio attacks.
+
+[Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found · [Details](models/generative-label.md#salmonn-guard)
+
+![SALMONN-Guard — Editorial input/output diagram](assets/architectures/salmonn-guard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2511.10222)*
+
+<a id="scope"></a>
+
+### SCOPE
+
+SCOPE is a neurosymbolic policy-enforcement system that decomposes compound rules into narrow model predicates and deterministic extractors composed as executable code. The paper evaluates it on four real-world agentic policy tasks involving messages, multi-turn dialogues, plans, and conversations, comparing accuracy with prompt-optimization, task-decomposition, and workflow-generation baselines.
+
+[Paper](https://arxiv.org/abs/2610.31062) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#scope)
+
+![SCOPE — Figure 1](assets/architectures/scope.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2610.31062)*
+
+<a id="sea-guard"></a>
+
+### SEA-Guard
+
+SEA-Guard is a multilingual safeguard family trained for Southeast Asian cultural contexts. The paper evaluates prompt and response safety classification and reports zero-shot results on vision-text safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2602.01618) · GitHub: no author-linked repository found · [Details](models/generative-label.md#sea-guard)
+
+![SEA-Guard — Editorial input/output diagram](assets/architectures/sea-guard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2602.01618)*
+
+<a id="shieldgemma"></a>
+
+### ShieldGemma
+
+ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluates user prompts and model responses against safety guidelines and reports its own evaluations on internal and external benchmarks.
+
+[Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/) · [Details](models/logit-score.md#shieldgemma)
+
+![ShieldGemma — Editorial input/output diagram](assets/architectures/shieldgemma.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2407.21772)*
+
+<a id="shieldhead"></a>
+
+### ShieldHead
+
+ShieldHead attaches a small classification head to the last-layer hidden states of a dialogue LLM, in parallel with the next-token LM head, so that a safe or unsafe probability for each token is produced while the chatbot decodes. Training combines prompt-level and response-level losses with a prototype-based label disambiguation step that turns sentence-level labels into token-level pseudo-labels. The paper compares it with LLM-based guards and the OpenAI Moderation API on prompt and response classification and reports a small token-level evaluation.
+
+[Paper](https://aclanthology.org/2025.findings-acl.932/) · [Details](models/classifier-head.md#shieldhead)
+
+![ShieldHead — Figure 2 (PDF p. 2)](assets/architectures/shieldhead.png)
+
+*Figure 2 (PDF p. 2) · [Source](https://aclanthology.org/2025.findings-acl.932/)*
+
+<a id="shieldlm"></a>
+
+### ShieldLM
+
+ShieldLM is an LLM-based safety detector designed to classify response safety, support customizable detection rules, and explain decisions. Its paper evaluates the detector across four test sets.
+
+[Paper](https://arxiv.org/abs/2402.16444) · [Details](models/generative-label.md#shieldlm)
+
+![ShieldLM — Figure 2 (method overview)](assets/architectures/shieldlm.png)
+
+*Figure 2 (method overview) · [Source](https://arxiv.org/abs/2402.16444)*
+
+<a id="shieldstral"></a>
+
+### Shieldstral
+
+Shieldstral is a 3B policy-adaptive multimodal safety classifier. It frames moderation as a binary question-answering task over an instruction, a natural-language query, and text or image content, then uses the softmax-normalized yes/no logits as the safety score. The paper reports text and multimodal safety benchmarks and a policy-adaptability evaluation.
+
+[Paper](https://arxiv.org/abs/2607.25857) · GitHub: no author-linked repository found · [Details](models/logit-score.md#shieldstral)
+
+![Shieldstral — Figure 1 (PDF p. 2): Shieldstral architecture](assets/architectures/shieldstral.png)
+
+*Figure 1 (PDF p. 2): Shieldstral architecture · [Source](https://arxiv.org/abs/2607.25857)*
+
+<a id="singguard"></a>
+
+### SingGuard
+
+SingGuard is a family of policy-adaptive multimodal guardrail models (2B, 4B and 8B) for prompts and responses that can include images. The active safety policy is supplied at inference as natural-language rules, and the model reports a safety label, the triggered rule and, in its slow mode, a policy-grounded reasoning trace. The paper describes fast, hybrid and slow inference regimes and introduces SingGuard-Bench.
+
+[Paper](https://arxiv.org/abs/2606.22873) · [GitHub](https://github.com/inclusionAI/SingGuard) · [Details](models/policy-reasoning.md#singguard)
+
+![SingGuard — Figure 2 (PDF/HTML p. 2: Overview of SingGuard)](assets/architectures/singguard.png)
+
+*Figure 2 (PDF/HTML p. 2: Overview of SingGuard) · [Source](https://arxiv.org/abs/2606.22873)*
+
+<a id="singprobe"></a>
+
+### SingProbe
+
+SingProbe is an intrinsic guardrail framework that reads selected hidden states produced by a base language model during autoregressive decoding. Its lightweight probe emits token-level query-intent and response-safety signals, enabling both completed-turn judgments and streaming risk localization. The technical report describes two probe architectures, serving integrations, adaptations across open-source base models, and evaluations of classification, streaming detection and runtime overhead.
+
+[Paper](https://arxiv.org/abs/2608.30703) · [GitHub](https://github.com/inclusionAI/SingProbe) · [Details](models/classifier-head.md#singprobe)
+
+![SingProbe — Figure 2](assets/architectures/singprobe.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.30703)*
+
+<a id="siren"></a>
+
+### SIREN
+
+SIREN detects harmful prompts and responses from internal representations of language models. Its paper evaluates efficacy, generalization, and efficiency against open-source guard models and describes streaming detection and token-level attribution.
+
+[Paper](https://arxiv.org/abs/2604.18519) · [GitHub](https://github.com/CSSLab/SIREN) · [Details](models/classifier-head.md#siren)
+
+![SIREN — Editorial input/output diagram](assets/architectures/siren.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2604.18519)*
+
+<a id="stepguard"></a>
+
+### StepGuard
+
+StepGuard is a step-level guard model for LLM agents. It checks candidate tool actions before execution and can audit completed trajectories, generating a safety label and risk category and, for unsafe cases, identifying and explaining the unsafe step. The paper reports static guard and guarded-agent evaluations.
+
+[Paper](https://arxiv.org/abs/2608.24777) · [GitHub](https://github.com/zheng977/StepGuard) · [Details](models/generative-label.md#stepguard)
+
+![StepGuard — Figure 2](assets/architectures/stepguard.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2608.24777)*
+
+<a id="streaming-content-monitor"></a>
+
+### Streaming Content Monitor (SCM)
+
+The Streaming Content Monitor (SCM) is a monitor for LLM output streams. A Qwen2.5 decoder-only backbone, with its output head removed, serves as a feature extractor, and a linear token scorer predicts the harmfulness of each generated token from its hidden state. A holistic scorer provides a response-level training signal and is discarded at inference, after which the monitor follows the generated tokens and terminates generation once a set number of harmful-token detections is reached. The paper trains the monitor on its FineHarm dataset with token-level and response-level labels and compares it with full-output moderators and streaming baselines.
+
+[Paper](https://arxiv.org/abs/2506.09996) · [Details](models/classifier-head.md#streaming-content-monitor)
+
+![Streaming Content Monitor (SCM) — Figure 3 (arXiv HTML v3, overview of modules)](assets/architectures/streaming-content-monitor.png)
+
+*Figure 3 (arXiv HTML v3, overview of modules) · [Source](https://arxiv.org/abs/2506.09996)*
+
+<a id="tacit"></a>
+
+### TACIT
+
+TACIT, from Agent Safety From Within, is a lightweight detector for harmful agent trajectories that reads safety from the internal representations of a frozen LLM instead of a generated guard verdict. The authors show that unsafe tool use and harmful content are linearly readable inside guard models and their backbones, then train probes on pooled hidden states of selected layers, including ensemble and multi-layer readouts. The probe trains on far fewer parameters than full safety fine-tuning and is compared with open guard models on six trajectory-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit) · [Details](models/classifier-head.md#tacit)
+
+![TACIT — Figure 1 (PDF p. 2, panels A-C cropped from the PDF)](assets/architectures/tacit.png)
+
+*Figure 1 (PDF p. 2, panels A-C cropped from the PDF) · [Source](https://arxiv.org/abs/2609.33039)*
+
+<a id="thinkingguard"></a>
+
+### ThinkingGuard
+
+ThinkingGuard is a guard model for multimodal implicit risks, where individually benign text and image elements combine into an unsafe implication. The authors build TriggerBench with counterfactual pairs and train an 8B model on Qwen3-VL-8B-Instruct with a step-supervised structured reasoning framework: Monte Carlo tree search over reasoning trajectories, distilled through dual-constraint preference alignment. The model generates step-by-step reasoning and then predicts a safety label and risk category.
+
+[Paper](https://arxiv.org/abs/2609.36562) · [GitHub](https://github.com/FroggyChen/ThinkingGuard) · [Details](models/generative-label.md#thinkingguard)
+
+![ThinkingGuard — Figure 3 (framework overview)](assets/architectures/thinkingguard.png)
+
+*Figure 3 (framework overview) · [Source](https://arxiv.org/abs/2609.36562)*
+
+<a id="uniguard"></a>
+
+### UniGuard
+
+UniGuard is a compact guardrail model trained to classify aligned safety cases across prompt, response, conversation, agent-trace, and multi-agent-trace interfaces. The paper evaluates it on unseen-interface benchmarks and standard prompt and response safety benchmarks, reporting improvements in both F1 and expected calibration error over its pretrained guardrail.
+
+[Paper](https://arxiv.org/abs/2610.30742) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#uniguard)
+
+![UniGuard — Figure 1 (PDF p. 3)](assets/architectures/uniguard.png)
+
+*Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.30742)*
+
+<a id="wildguard"></a>
+
+### WildGuard
+
+WildGuard is a multi-task moderation model evaluated for prompt harmfulness, response harmfulness, and refusal detection. Its paper describes instruction-tuning Mistral-7B-v0.3 with a unified input/output format and reports evaluation on WildGuardTest and public benchmarks.
+
+[Paper](https://arxiv.org/abs/2406.18495) · [Details](models/generative-label.md#wildguard)
+
+![WildGuard — Editorial input/output diagram](assets/architectures/wildguard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2406.18495)*
+
+<a id="yufeng-xguard"></a>
+
+### YuFeng-XGuard
+
+YuFeng-XGuard is a guardrail model family for risk classification of LLM interactions. Its paper describes a first-token risk-category decision with optional generated reasoning and evaluates it on safety benchmarks, including dynamic-policy tests.
+
+[Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found · [Details](models/policy-reasoning.md#yufeng-xguard)
+
+![YuFeng-XGuard — Editorial input/output diagram](assets/architectures/yufeng-xguard.svg)
+
+*Editorial input/output diagram · [Source](https://arxiv.org/abs/2601.15588)*
 
 
 ## Acknowledgements

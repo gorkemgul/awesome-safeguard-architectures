@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="260" viewBox="0 0 1100 260" role="img" aria-labelledby="title desc">
+<title id="title">HaloGuard 1.0 architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2607.02079 method text: &#x27;HaloGuard 1.0 is a generative classifier built on Qwen3.5 base models&#x27;; label chosen by argmax over the label set; Section 7.1 next-token cross-entropy on target label tokens.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1100" height="260" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">HaloGuard 1.0</text>
+<polyline points="270.0,160.0 295.0,160.0 295.0,160.0 320.0,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="580.0,160.0 615.0,160.0 615.0,160.0 650.0,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="110" width="230" height="100" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="155.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User prompt</text>
+<rect x="320" y="110" width="260" height="100" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+<text x="450.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen3.5 decoder (0.8B or 4B)</text>
+<rect x="650" y="110" width="400" height="100" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="850.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Constitution-attributed label (verdict + policy category)</text>
+</g></svg>
