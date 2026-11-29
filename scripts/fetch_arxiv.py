@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "safeguard-arxiv-daily.json"
 ATOM = {"a": "http://www.w3.org/2005/Atom", "os": "http://a9.com/-/spec/opensearch/1.1/"}
 PAGE = 200
-TERMS = 'abs:"guard model" OR abs:"guardrail model" OR abs:"safety classifier" OR abs:"policy-following" OR ti:"Guard"'
+TERMS = 'abs:"guard model" OR abs:"guardrail model" OR abs:"safety classifier" OR abs:"policy-following" OR ti:"Guard" OR abs:"safeguard model" OR abs:"moderation model" OR abs:"safety guard" OR ti:"guardrail" OR ti:"safeguard"'
 
 
 def query_for(until):

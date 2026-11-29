@@ -120,7 +120,7 @@ Unchanged from the decision catalog:
 ## arXiv collection
 
 - Threshold: first submission on or after the dated announcement of gpt-oss-safeguard (October 2025). The exact date is verified from OpenAI's announcement before `MIN_DATE` is set in `daily.py`.
-- Query terms in `fetch_arxiv.py` (pinned snapshot, adjustable during implementation if the hit count is unreasonable): `abs:"guard model"`, `abs:"guardrail model"`, `abs:"safety classifier"`, `abs:"policy-following"`, `ti:"Guard"` (final query after narrowing).
+- Query terms in `fetch_arxiv.py` (pinned snapshot, adjustable during implementation if the hit count is unreasonable): `abs:"guard model"`, `abs:"guardrail model"`, `abs:"safety classifier"`, `abs:"policy-following"`, `ti:"Guard"`, widened on 2026-11-29 with `abs:"safeguard model"`, `abs:"moderation model"`, `abs:"safety guard"`, `ti:"guardrail"`, `ti:"safeguard"` (641 papers). The bare terms `abs:"safeguard"` and `abs:"content moderation"` stay out: they add mostly unrelated papers.
 - Rows start as `pending`. A screening agent replaces each one with a decision (`included` / `excluded`), a reason and a `review_level`. Snapshot fields never change.
 - Reasons: `distinct-safeguard-system`, `data-or-evaluation`, `component-or-training-method`, `outside-scope`, `no-distinct-safeguard-system`, `before-threshold`. Benchmarks and red-teaming datasets are `data-or-evaluation` and may be cited on cards.
 
