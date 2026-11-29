@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "models": {
+  "gpt-oss-safeguard": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/gpt-oss-safeguard.svg",
+   "source_url": "https://openai.com/index/introducing-gpt-oss-safeguard/",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  }
+ }
+}

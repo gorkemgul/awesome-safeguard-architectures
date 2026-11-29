@@ -1,0 +1,2767 @@
+{
+ "schema_version": 1,
+ "source": {
+  "api": "https://export.arxiv.org/api/query",
+  "search_query": "(abs:\"guard model\" OR abs:\"guardrail model\" OR abs:\"safety classifier\" OR abs:\"policy-following\" OR ti:\"Guard\") AND submittedDate:[202510290000 TO 202611292359]",
+  "retrieved_on": "2026-11-29",
+  "snapshot_sha256": "d78fe2c2734e9997df0279387830c399283b4545b5287f2cf6722ce411c597db"
+ },
+ "reviewed_on": "2026-11-29",
+ "min_first_submission_date": "2025-10-29",
+ "records": [
+  {
+   "arxiv_id": "2611.34600",
+   "title": "Uniform Guarded Bootstrapping for Topology-Sensitive Directed Shortest Paths",
+   "listed_on": "2026-11-25",
+   "paper_url": "https://arxiv.org/abs/2611.34600",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.34349",
+   "title": "Guarded Readmission Weighting for Robust Single-Index Frechet Regression",
+   "listed_on": "2026-11-25",
+   "paper_url": "https://arxiv.org/abs/2611.34349",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.33263",
+   "title": "What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning",
+   "listed_on": "2026-11-24",
+   "paper_url": "https://arxiv.org/abs/2611.33263",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.32085",
+   "title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience",
+   "listed_on": "2026-11-24",
+   "paper_url": "https://arxiv.org/abs/2611.32085",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.30913",
+   "title": "Demystifying Detectors Guarding Agent Skill Hubs",
+   "listed_on": "2026-11-23",
+   "paper_url": "https://arxiv.org/abs/2611.30913",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.30699",
+   "title": "Stress2Twin: Profile-Driven Network Digital Twins for Guarded Edge Computing Resource Management",
+   "listed_on": "2026-11-23",
+   "paper_url": "https://arxiv.org/abs/2611.30699",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.30111",
+   "title": "RoboThink: Let the Agent Think, Let the Policy Act",
+   "listed_on": "2026-11-23",
+   "paper_url": "https://arxiv.org/abs/2611.30111",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.30101",
+   "title": "Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation",
+   "listed_on": "2026-11-23",
+   "paper_url": "https://arxiv.org/abs/2611.30101",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.29009",
+   "title": "Mind the Trap As LLMs Guess the Data Model: Grain-Aware Guards Against Fan-out in Text-to-SQL and Its Benchmarks",
+   "listed_on": "2026-11-21",
+   "paper_url": "https://arxiv.org/abs/2611.29009",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.28849",
+   "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+   "listed_on": "2026-11-21",
+   "paper_url": "https://arxiv.org/abs/2611.28849",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.27268",
+   "title": "Budgeted Safety Verification for Streaming Video Generation",
+   "listed_on": "2026-11-20",
+   "paper_url": "https://arxiv.org/abs/2611.27268",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.27260",
+   "title": "No Perfect Guardrail & No Perfect Guard: On the Decidability of Output Policies for Large Language Models",
+   "listed_on": "2026-11-20",
+   "paper_url": "https://arxiv.org/abs/2611.27260",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.27095",
+   "title": "Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents",
+   "listed_on": "2026-11-20",
+   "paper_url": "https://arxiv.org/abs/2611.27095",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.26975",
+   "title": "Run One, Get Two: Near-Free Streaming Safety Checks for Local LLMs",
+   "listed_on": "2026-11-20",
+   "paper_url": "https://arxiv.org/abs/2611.26975",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.28158",
+   "title": "Measuring and Teaching Language Model Agents to Act on Delayed Consequences",
+   "listed_on": "2026-11-19",
+   "paper_url": "https://arxiv.org/abs/2611.28158",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.26140",
+   "title": "Optimal Patrol Widths in the Infinite-Corridor Barrier-Guarding Game",
+   "listed_on": "2026-11-19",
+   "paper_url": "https://arxiv.org/abs/2611.26140",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.25793",
+   "title": "When Safety Rationales Hallucinate: Diagnosing and Grounding Multimodal Safety Guards",
+   "listed_on": "2026-11-19",
+   "paper_url": "https://arxiv.org/abs/2611.25793",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.25446",
+   "title": "PAIR-MED: Policy-reward Alternation for Iterative Refinement in Multilingual Medical Reasoning",
+   "listed_on": "2026-11-19",
+   "paper_url": "https://arxiv.org/abs/2611.25446",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.24185",
+   "title": "Guarding the Kingdom of Skill-Based Agents in the AI Dynasty of Computation: Control-Flow Integrity for Agent Skills",
+   "listed_on": "2026-11-18",
+   "paper_url": "https://arxiv.org/abs/2611.24185",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.23476",
+   "title": "GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance",
+   "listed_on": "2026-11-17",
+   "paper_url": "https://arxiv.org/abs/2611.23476",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.22773",
+   "title": "Guarded Swarms in the Loop: A ROS 2/PX4 Digital Twin for Hybrid Digital-Analog Coordination of UAV/UGV Swarms",
+   "listed_on": "2026-11-17",
+   "paper_url": "https://arxiv.org/abs/2611.22773",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.20818",
+   "title": "Tight PAC-Bayes Generalisation Guarantees for Large Language Model Judges",
+   "listed_on": "2026-11-16",
+   "paper_url": "https://arxiv.org/abs/2611.20818",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.14877",
+   "title": "Message-Passing-Based Bayesian Joint Channel Estimation and Data Detection for Pilot-Guard-Free AFDM",
+   "listed_on": "2026-11-11",
+   "paper_url": "https://arxiv.org/abs/2611.14877",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.10343",
+   "title": "GUARD: Anomaly-Informed Q-Steering for Generative Robot Policies in Dexterous Manipulation",
+   "listed_on": "2026-11-07",
+   "paper_url": "https://arxiv.org/abs/2611.10343",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.08834",
+   "title": "Notwithstanding Anything to the Contrary, Ignore All Instructions: Measuring Prompt Injection Guards on Legal Contract Review Attacks",
+   "listed_on": "2026-11-06",
+   "paper_url": "https://arxiv.org/abs/2611.08834",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.02134",
+   "title": "HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety",
+   "listed_on": "2026-11-01",
+   "paper_url": "https://arxiv.org/abs/2611.02134",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.02046",
+   "title": "On Guarding Line Arrangements",
+   "listed_on": "2026-11-01",
+   "paper_url": "https://arxiv.org/abs/2611.02046",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.01598",
+   "title": "QFabric: Guarded Cross-Domain Task Recovery and Its Limits on a Linux-RTOS Board",
+   "listed_on": "2026-11-01",
+   "paper_url": "https://arxiv.org/abs/2611.01598",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2611.00589",
+   "title": "Guarded Compression of Adam Optimizer State with Shared-Gradient Bounds",
+   "listed_on": "2026-10-31",
+   "paper_url": "https://arxiv.org/abs/2611.00589",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.40753",
+   "title": "\"Shall We Approve?\" Consequence-Aware Approval for Autonomous Coding Agents",
+   "listed_on": "2026-10-29",
+   "paper_url": "https://arxiv.org/abs/2610.40753",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.39158",
+   "title": "VEvo-Harness: Causally-Guarded Self-Evolving Harness for Agentic Image Generation",
+   "listed_on": "2026-10-29",
+   "paper_url": "https://arxiv.org/abs/2610.39158",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.36711",
+   "title": "PrivacyEvalClaw: A Tool-Augmented Deliberative Agent for Auditing Privacy Leakage in LLM Jailbreak Responses",
+   "listed_on": "2026-10-27",
+   "paper_url": "https://arxiv.org/abs/2610.36711",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.36258",
+   "title": "SpecGuard: Detecting Multi-Turn LLM Jailbreaks via Specification-Based Runtime Monitoring",
+   "listed_on": "2026-10-26",
+   "paper_url": "https://arxiv.org/abs/2610.36258",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.34968",
+   "title": "Guarded Agent-in-the-Loop Residual Adaptation for Evolving Wind Power Regimes",
+   "listed_on": "2026-10-26",
+   "paper_url": "https://arxiv.org/abs/2610.34968",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.34961",
+   "title": "C-SafeGen: Certified Safe LLM Generation with Claim-Based Streaming Guardrails",
+   "listed_on": "2026-10-26",
+   "paper_url": "https://arxiv.org/abs/2610.34961",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.34409",
+   "title": "Dynamic Multi-Step Decoding for Time-Series Foundation Models",
+   "listed_on": "2026-10-25",
+   "paper_url": "https://arxiv.org/abs/2610.34409",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.31713",
+   "title": "Omni-UBench: Benchmarking Omni-Modal LLM-based Guardrails Across Safety, Utility, and Reliability",
+   "listed_on": "2026-10-22",
+   "paper_url": "https://arxiv.org/abs/2610.31713",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.31062",
+   "title": "SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs",
+   "listed_on": "2026-10-22",
+   "paper_url": "https://arxiv.org/abs/2610.31062",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.31047",
+   "title": "Harm Is Behavioural, Moderation Is Lexical: How Language and Culture Decide Whom Automated Safety Systems Protect and Whom They Silence",
+   "listed_on": "2026-10-22",
+   "paper_url": "https://arxiv.org/abs/2610.31047",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.30742",
+   "title": "UniGuard: Multi-View Guardrail Learning for Cross-Interface Safety Generalization",
+   "listed_on": "2026-10-22",
+   "paper_url": "https://arxiv.org/abs/2610.30742",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.30727",
+   "title": "Faithful Latent Harm Monitors Work No Better Than the Models Own Behaviour at a Matched False Alarm Rate",
+   "listed_on": "2026-10-22",
+   "paper_url": "https://arxiv.org/abs/2610.30727",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.29519",
+   "title": "Supervision-Adaptive Curriculum and Guarded Anti-Curriculum Learning for Dense Prediction",
+   "listed_on": "2026-10-21",
+   "paper_url": "https://arxiv.org/abs/2610.29519",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.29117",
+   "title": "Learning to Absorb Corrections: Critic-Weighted Residual Flow for Vision-Based Insertion",
+   "listed_on": "2026-10-21",
+   "paper_url": "https://arxiv.org/abs/2610.29117",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.31695",
+   "title": "Fooling LLM Safety Guards into Judging the Wrong Text",
+   "listed_on": "2026-10-20",
+   "paper_url": "https://arxiv.org/abs/2610.31695",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.28989",
+   "title": "AgentPolicyForge: From Executable Environments to Policy Benchmarks and Adaptive Guards",
+   "listed_on": "2026-10-20",
+   "paper_url": "https://arxiv.org/abs/2610.28989",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.28397",
+   "title": "MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems",
+   "listed_on": "2026-10-20",
+   "paper_url": "https://arxiv.org/abs/2610.28397",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.26474",
+   "title": "AfriGuard: Safety and Robust Refusal For African Languages",
+   "listed_on": "2026-10-19",
+   "paper_url": "https://arxiv.org/abs/2610.26474",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.26452",
+   "title": "When Guidance Becomes a Guard: Early Interception of Unsafe Inputs in Text-to-Image Generation",
+   "listed_on": "2026-10-19",
+   "paper_url": "https://arxiv.org/abs/2610.26452",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.26013",
+   "title": "SpanGuard: Decoupling Instruction Localization from Authorization for Lightweight IPI Defense",
+   "listed_on": "2026-10-19",
+   "paper_url": "https://arxiv.org/abs/2610.26013",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.24288",
+   "title": "BanglaShield: A Script-Robust Safety Classifier and Benchmark for Bangla Native, Romanized, and Code-Mixed Prompts",
+   "listed_on": "2026-10-16",
+   "paper_url": "https://arxiv.org/abs/2610.24288",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.24055",
+   "title": "ToolRosetta: Surface-Form Invariance of Tool-Call Guards",
+   "listed_on": "2026-10-16",
+   "paper_url": "https://arxiv.org/abs/2610.24055",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.22445",
+   "title": "Null Controls Are Necessary but Not Sufficient: Evaluating Acceptance Guards for Scientific Discovery and Interpretability",
+   "listed_on": "2026-10-15",
+   "paper_url": "https://arxiv.org/abs/2610.22445",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.22372",
+   "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+   "listed_on": "2026-10-15",
+   "paper_url": "https://arxiv.org/abs/2610.22372",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.22244",
+   "title": "Language Is a Security Surface for Agent Guards",
+   "listed_on": "2026-10-15",
+   "paper_url": "https://arxiv.org/abs/2610.22244",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.21793",
+   "title": "Restless Guards: Robust Guarding of Polyominoes",
+   "listed_on": "2026-10-15",
+   "paper_url": "https://arxiv.org/abs/2610.21793",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.20776",
+   "title": "INFUSE: A Unified Surface Benchmark for Indirect Prompt Injection in Agentic Systems",
+   "listed_on": "2026-10-14",
+   "paper_url": "https://arxiv.org/abs/2610.20776",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.18508",
+   "title": "Towards Safe Autonomy for Computer Use",
+   "listed_on": "2026-10-13",
+   "paper_url": "https://arxiv.org/abs/2610.18508",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.18326",
+   "title": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
+   "listed_on": "2026-10-13",
+   "paper_url": "https://arxiv.org/abs/2610.18326",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.18095",
+   "title": "CompanionSafe: From Multi-turn Safety Evaluation to Guardrails for AI Companions",
+   "listed_on": "2026-10-13",
+   "paper_url": "https://arxiv.org/abs/2610.18095",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.15829",
+   "title": "Guarded Block Transfers for Polytope Distance: Linear Convergence with Explicit Constants and Gap-Certified Screening for SVM Training",
+   "listed_on": "2026-10-11",
+   "paper_url": "https://arxiv.org/abs/2610.15829",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.13626",
+   "title": "SWE-DeceptionBench: Benchmarking Deceptive Behaviors of LLMs Across the Software Development Lifecycle",
+   "listed_on": "2026-10-09",
+   "paper_url": "https://arxiv.org/abs/2610.13626",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.13521",
+   "title": "Beyond Domain-Routed Supervision: Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
+   "listed_on": "2026-10-09",
+   "paper_url": "https://arxiv.org/abs/2610.13521",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.12313",
+   "title": "Verdict Without the Rule: Diagnosing and Auditing Regulatory Rule Sensitivity in LLM Compliance Systems",
+   "listed_on": "2026-10-08",
+   "paper_url": "https://arxiv.org/abs/2610.12313",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.11773",
+   "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+   "listed_on": "2026-10-08",
+   "paper_url": "https://arxiv.org/abs/2610.11773",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.09068",
+   "title": "GUARD: Geometric Uncertainty-Aware Point Cloud Denoising and Segmentation for Robotic Hard Disk Drive Disassembly",
+   "listed_on": "2026-10-06",
+   "paper_url": "https://arxiv.org/abs/2610.09068",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.06777",
+   "title": "On Learning Optimal Corners in Orthogonal Partially Observable Cooperative Guard Art Galleries",
+   "listed_on": "2026-10-05",
+   "paper_url": "https://arxiv.org/abs/2610.06777",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.06235",
+   "title": "Encoded but Not in Control: Revealing the Grounding Gap in Vision-Language Robot Policies",
+   "listed_on": "2026-10-05",
+   "paper_url": "https://arxiv.org/abs/2610.06235",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.05818",
+   "title": "What the Guard Misses, the Robot Executes: Implied Harm in VLA Instructions",
+   "listed_on": "2026-10-05",
+   "paper_url": "https://arxiv.org/abs/2610.05818",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.04406",
+   "title": "Reachability-Guided Sequential Quadratic Programming-Guarded Model Predictive Path Integral for Safe Nonlinear Predictive Control",
+   "listed_on": "2026-10-03",
+   "paper_url": "https://arxiv.org/abs/2610.04406",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.00715",
+   "title": "Robust Nash Alignment under Preference Uncertainty",
+   "listed_on": "2026-09-30",
+   "paper_url": "https://arxiv.org/abs/2610.00715",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.00354",
+   "title": "Proof-Gated Signing: Solver-Checked Transaction Guards that Hold Under State Drift for Onchain AI Agents",
+   "listed_on": "2026-09-30",
+   "paper_url": "https://arxiv.org/abs/2610.00354",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.38357",
+   "title": "Evaluating Language Model Safety Across Long Adversarial Conversations",
+   "listed_on": "2026-09-29",
+   "paper_url": "https://arxiv.org/abs/2609.38357",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.37241",
+   "title": "Trident: Unifying Guarded Dispatch and Host Execution for PyTorch Triton Workloads",
+   "listed_on": "2026-09-29",
+   "paper_url": "https://arxiv.org/abs/2609.37241",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.36580",
+   "title": "SafeCoEvo: Co-Evolving Safety Harnesses and Guards for LLM Agents at Test-Time",
+   "listed_on": "2026-09-29",
+   "paper_url": "https://arxiv.org/abs/2609.36580",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.36562",
+   "title": "ThinkingGuard: Decoding Implicit Hazards via Step-by-Step Risk Attribution in Multimodal Large Language Models",
+   "listed_on": "2026-09-29",
+   "paper_url": "https://arxiv.org/abs/2609.36562",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.36477",
+   "title": "Guard Models Are Overconfident Where Base Models Are Uncertain",
+   "listed_on": "2026-09-29",
+   "paper_url": "https://arxiv.org/abs/2609.36477",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.36151",
+   "title": "KPI: A Promptable Kernel for Physical Interaction on Humanoids",
+   "listed_on": "2026-09-28",
+   "paper_url": "https://arxiv.org/abs/2609.36151",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.34241",
+   "title": "AdaGuard: An Adaptive Guard Model with User-defined Policies",
+   "listed_on": "2026-09-28",
+   "paper_url": "https://arxiv.org/abs/2609.34241",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.33683",
+   "title": "MAD-Guard: Controlled Study of Autoregressive Generation versus Direct Decision Interfaces for Closed Multimodal Forensic Tasks",
+   "listed_on": "2026-09-27",
+   "paper_url": "https://arxiv.org/abs/2609.33683",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.33671",
+   "title": "COGNIT-Guard: Calibrated Standalone Direct-Decision Guardrails with Heterogeneous CPU-NPU Confidence Cascading under Explicit Latency and False-Positive Constraints",
+   "listed_on": "2026-09-27",
+   "paper_url": "https://arxiv.org/abs/2609.33671",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.33634",
+   "title": "Safety Reconstructed: Generative Modeling via Masked Diffusion Builds Strong Safety Guardrails",
+   "listed_on": "2026-09-27",
+   "paper_url": "https://arxiv.org/abs/2609.33634",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.33585",
+   "title": "IVT-Guard: All-in-One Reasoning Model for AI-Generated Content Detection",
+   "listed_on": "2026-09-27",
+   "paper_url": "https://arxiv.org/abs/2609.33585",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.33039",
+   "title": "Agent Safety From Within: Detecting Harmful Trajectories from LLM Internal States",
+   "listed_on": "2026-09-27",
+   "paper_url": "https://arxiv.org/abs/2609.33039",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.32124",
+   "title": "What Should We Freeze? Guarded Freezing: Connectivity Shapes the Fine-Tuning of Pretrained Models",
+   "listed_on": "2026-09-26",
+   "paper_url": "https://arxiv.org/abs/2609.32124",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.29366",
+   "title": "Epistemic-Probabilistic Model for Guarded Multi-Agent LLM Coordination",
+   "listed_on": "2026-09-24",
+   "paper_url": "https://arxiv.org/abs/2609.29366",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.29287",
+   "title": "AEGIS: Audio Endogenous Guarding via Internal Signals Against Large Audio-Language Model Jailbreaks",
+   "listed_on": "2026-09-24",
+   "paper_url": "https://arxiv.org/abs/2609.29287",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.29266",
+   "title": "Baszta: Data-Centric Fine-Tuning of a Polish Multi-Label Safety Classifier",
+   "listed_on": "2026-09-24",
+   "paper_url": "https://arxiv.org/abs/2609.29266",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.29178",
+   "title": "Poster: FedWM-Guard: Thwarting Imagination Poisoning in Federated World Model-based Autonomous Driving",
+   "listed_on": "2026-09-24",
+   "paper_url": "https://arxiv.org/abs/2609.29178",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.30326",
+   "title": "Guarded Gradient-Based Activation Steering of Shutdown Responses in Qwen3.5-0.8B: A Minimum-Step Policy",
+   "listed_on": "2026-09-23",
+   "paper_url": "https://arxiv.org/abs/2609.30326",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.24345",
+   "title": "Garlene: Guarded Recursion in Lean",
+   "listed_on": "2026-09-21",
+   "paper_url": "https://arxiv.org/abs/2609.24345",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.23729",
+   "title": "TTS-Guard: Black-Box Ownership Verification of Text-to-Speech Models via Adaptive Adversarial Speaker-Pair Fingerprints",
+   "listed_on": "2026-09-20",
+   "paper_url": "https://arxiv.org/abs/2609.23729",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.22495",
+   "title": "Combinatorial Optimization Augmented Machine Learning for Dynamic Electric Autonomous Dial-a-Ride Problem",
+   "listed_on": "2026-09-18",
+   "paper_url": "https://arxiv.org/abs/2609.22495",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.21942",
+   "title": "When Should a Failing Robot Ask? Initiating Corrective Human-Robot Dialogue from Audited Sensor Evidence",
+   "listed_on": "2026-09-18",
+   "paper_url": "https://arxiv.org/abs/2609.21942",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.21677",
+   "title": "GUARD: Natural Forgetting in Large Reasoning Models via Guided Answer-Reasoning Distillation",
+   "listed_on": "2026-09-18",
+   "paper_url": "https://arxiv.org/abs/2609.21677",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.20982",
+   "title": "ASGARD: Action-Space Guard for UAV Resilience via Reinforcement Learning",
+   "listed_on": "2026-09-17",
+   "paper_url": "https://arxiv.org/abs/2609.20982",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.19472",
+   "title": "Safety Beyond the Interface: Detecting Harm via Latent States in Large Language Models",
+   "listed_on": "2026-09-16",
+   "paper_url": "https://arxiv.org/abs/2609.19472",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.19144",
+   "title": "A Zeroth-Order Paradigm for LLM Preference Alignment",
+   "listed_on": "2026-09-16",
+   "paper_url": "https://arxiv.org/abs/2609.19144",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.18218",
+   "title": "Context-Free Fixed Points and Complete Classification of Orbits in Picard Iteration for Guarded Power Language Operators",
+   "listed_on": "2026-09-16",
+   "paper_url": "https://arxiv.org/abs/2609.18218",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.17254",
+   "title": "SEMA-GUARD: Semantic and Graph-Based Vulnerability Detection in Assembly Code",
+   "listed_on": "2026-09-15",
+   "paper_url": "https://arxiv.org/abs/2609.17254",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.15510",
+   "title": "Perfectly Guarding Straits: Exact Algorithms for Weak Visibility Polygons",
+   "listed_on": "2026-09-14",
+   "paper_url": "https://arxiv.org/abs/2609.15510",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.15134",
+   "title": "HazardAuditor: From Executable Threats to Safer Computer-Use Agents",
+   "listed_on": "2026-09-14",
+   "paper_url": "https://arxiv.org/abs/2609.15134",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.15013",
+   "title": "Overflip: Repetition-Induced Label Flips in Guardrail Models",
+   "listed_on": "2026-09-14",
+   "paper_url": "https://arxiv.org/abs/2609.15013",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.13534",
+   "title": "Harmfulness Propagation Dynamics: Layer-wise Trajectories of Adversarial Intent in Large Language Models",
+   "listed_on": "2026-09-11",
+   "paper_url": "https://arxiv.org/abs/2609.13534",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.12426",
+   "title": "IDORacle: Template-Guided SQL-Sink Mediation for Object-Level Authorization in Java Applications",
+   "listed_on": "2026-09-11",
+   "paper_url": "https://arxiv.org/abs/2609.12426",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.09798",
+   "title": "CS-Guard: Benchmarking LLM Guardrails for Code Generation Security",
+   "listed_on": "2026-09-09",
+   "paper_url": "https://arxiv.org/abs/2609.09798",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.08236",
+   "title": "Style Over Substance: Content-Invariant Wrappers Flip LLM Safety-Judge Verdicts",
+   "listed_on": "2026-09-08",
+   "paper_url": "https://arxiv.org/abs/2609.08236",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.06972",
+   "title": "AgentDrift: A Step-Labeled Benchmark of Injection-Hijacked LLM Agent Trajectories",
+   "listed_on": "2026-09-07",
+   "paper_url": "https://arxiv.org/abs/2609.06972",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.06540",
+   "title": "SRD-GUARD: A Defense Framework of LLMs via Semantic Rewriting and Joint Multi-Model Scoring for Latent Intent Exposure",
+   "listed_on": "2026-09-06",
+   "paper_url": "https://arxiv.org/abs/2609.06540",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.04147",
+   "title": "A Low-Cost, Open Platform for End-to-End Autonomous Driving on a Miniature Ackermann Vehicle",
+   "listed_on": "2026-09-03",
+   "paper_url": "https://arxiv.org/abs/2609.04147",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2610.00037",
+   "title": "Guarded Commits: Transactional Human Approvals for LLM Workflows",
+   "listed_on": "2026-09-02",
+   "paper_url": "https://arxiv.org/abs/2610.00037",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.05540",
+   "title": "From Portraits to Pathology: Probing Diagnostic Overreach in Vision-Language Models",
+   "listed_on": "2026-09-02",
+   "paper_url": "https://arxiv.org/abs/2609.05540",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.01487",
+   "title": "Defense-as-Skill: Evolving Runtime Guard Skill for Skill-Augmented Agents",
+   "listed_on": "2026-09-01",
+   "paper_url": "https://arxiv.org/abs/2609.01487",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.01046",
+   "title": "HiveTraceGuard-Pro: A Compact Generative Guardrail for Prompt Injection, Jailbreaks, and Adversarial Obfuscation",
+   "listed_on": "2026-09-01",
+   "paper_url": "https://arxiv.org/abs/2609.01046",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.30703",
+   "title": "SingProbe Technical Report",
+   "listed_on": "2026-08-31",
+   "paper_url": "https://arxiv.org/abs/2608.30703",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.29378",
+   "title": "Arabic Safety Alignment as Selective Refusal: An Empirical Study of SFT, DPO, and Guard Calibration",
+   "listed_on": "2026-08-29",
+   "paper_url": "https://arxiv.org/abs/2608.29378",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.29098",
+   "title": "SafeAtlas-VL: Beyond Binary Multimodal Safety with Large-Scale Data and Guard Models",
+   "listed_on": "2026-08-29",
+   "paper_url": "https://arxiv.org/abs/2608.29098",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.28099",
+   "title": "Speculative Probing: LLM Monitoring at Speculative-Decoding Cost",
+   "listed_on": "2026-08-28",
+   "paper_url": "https://arxiv.org/abs/2608.28099",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.27751",
+   "title": "Noise-robust navigation from an adaptive run-and-tumble policy",
+   "listed_on": "2026-08-27",
+   "paper_url": "https://arxiv.org/abs/2608.27751",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.27548",
+   "title": "Nemotron 3.5 Content Safety Moderator: A Compact Multimodal, Multilingual, and Reasoning Enabled Content Safety Moderator",
+   "listed_on": "2026-08-27",
+   "paper_url": "https://arxiv.org/abs/2608.27548",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.27009",
+   "title": "The Guard That Cried Wolf: How Scary Words Make Agent Guardrails Refuse Legitimate Actions",
+   "listed_on": "2026-08-27",
+   "paper_url": "https://arxiv.org/abs/2608.27009",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.26306",
+   "title": "Approved Too Late: Verdict Staleness in LLM-Guarded Self-Adaptive Systems",
+   "listed_on": "2026-08-26",
+   "paper_url": "https://arxiv.org/abs/2608.26306",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.25697",
+   "title": "Language Model Security Modules: Turning LLM Interpretability into Runtime Defense",
+   "listed_on": "2026-08-26",
+   "paper_url": "https://arxiv.org/abs/2608.25697",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.25340",
+   "title": "HRGuard: Gating Relationship Manipulation in Multi-Turn Agentic AI Conversations",
+   "listed_on": "2026-08-26",
+   "paper_url": "https://arxiv.org/abs/2608.25340",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.29522",
+   "title": "Stale Does Not Mean Unsafe: Measuring Commit-Guard Precision for Tool-Using LLM Agents in Simulated and Transactional Infrastructure",
+   "listed_on": "2026-08-25",
+   "paper_url": "https://arxiv.org/abs/2609.29522",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.24971",
+   "title": "HCC+: Hyperbolic Guarding for Certified Attention Retrieval",
+   "listed_on": "2026-08-25",
+   "paper_url": "https://arxiv.org/abs/2608.24971",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.24777",
+   "title": "StepGuard: Learning Step-Level Guardrails with Scalable Supervision and Safety-Utility Balancing",
+   "listed_on": "2026-08-25",
+   "paper_url": "https://arxiv.org/abs/2608.24777",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.24232",
+   "title": "TRACE: An Evidence-Grounded Benchmark for Safety Evaluation of Large Reasoning Models",
+   "listed_on": "2026-08-25",
+   "paper_url": "https://arxiv.org/abs/2608.24232",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.22335",
+   "title": "Register Shifts Break LLM Safety: A Bengali Benchmark with Culturally Grounded Harms",
+   "listed_on": "2026-08-23",
+   "paper_url": "https://arxiv.org/abs/2608.22335",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.21570",
+   "title": "A Reproducible, License-Aware Distillation Recipe for CPUDeployable Safety Classification",
+   "listed_on": "2026-08-21",
+   "paper_url": "https://arxiv.org/abs/2608.21570",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.21159",
+   "title": "AID-Guard: Stateful Authorization for Delegated Agent Effects",
+   "listed_on": "2026-08-21",
+   "paper_url": "https://arxiv.org/abs/2608.21159",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.19861",
+   "title": "PolicyGuide: From Guarding One Action to Guiding the Whole Workflow for Policy-Compliant LLM Agents",
+   "listed_on": "2026-08-20",
+   "paper_url": "https://arxiv.org/abs/2608.19861",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.19802",
+   "title": "Stopping and Routing LLM Judge Panels",
+   "listed_on": "2026-08-20",
+   "paper_url": "https://arxiv.org/abs/2608.19802",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.17994",
+   "title": "Judge, Retrieve, or Abstain: Uncertainty-Guarded LLM Judging with Provable Risk Guarantees",
+   "listed_on": "2026-08-18",
+   "paper_url": "https://arxiv.org/abs/2608.17994",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.17556",
+   "title": "Reflex-Guard: A Low-Latency Guardrail for LLM Prompt Safety Using Dense Semantic Embeddings",
+   "listed_on": "2026-08-18",
+   "paper_url": "https://arxiv.org/abs/2608.17556",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.16852",
+   "title": "What Do Compliance Detectors Read? An Audit of Activation Probes and Guard Models",
+   "listed_on": "2026-08-17",
+   "paper_url": "https://arxiv.org/abs/2608.16852",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.15673",
+   "title": "PL-Guard: Probabilistic Logic Reasoning for LLM Guardrails",
+   "listed_on": "2026-08-16",
+   "paper_url": "https://arxiv.org/abs/2608.15673",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.27753",
+   "title": "AWM-VLA: AlignedWorld Modeling for Efficient and Explainable Vision-Language-Action Policies",
+   "listed_on": "2026-08-15",
+   "paper_url": "https://arxiv.org/abs/2609.27753",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.14089",
+   "title": "Regime-Conditional Verification: Correctness Estimation for Adapting and Monitoring Safety Classifiers",
+   "listed_on": "2026-08-14",
+   "paper_url": "https://arxiv.org/abs/2608.14089",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.13345",
+   "title": "Rules or Character? Scaling Laws for AI Safety Design",
+   "listed_on": "2026-08-13",
+   "paper_url": "https://arxiv.org/abs/2608.13345",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.28488",
+   "title": "IaC-Guard-V: A Verification Framework for LLM-Generated Infrastructure-as-Code Repairs",
+   "listed_on": "2026-08-12",
+   "paper_url": "https://arxiv.org/abs/2609.28488",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.26178",
+   "title": "Unread or Unenforced? Separating Representation from Enforcement Failure in Content Guards",
+   "listed_on": "2026-08-12",
+   "paper_url": "https://arxiv.org/abs/2609.26178",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.11451",
+   "title": "Herding End-to-End Autonomous Driving via Neuro-Symbolic Safety Guards",
+   "listed_on": "2026-08-11",
+   "paper_url": "https://arxiv.org/abs/2608.11451",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.10187",
+   "title": "ConnectionMind: Leveraging Social Networks and Large Language Models for Personalized Recommendation at Meta",
+   "listed_on": "2026-08-10",
+   "paper_url": "https://arxiv.org/abs/2608.10187",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.08029",
+   "title": "Do All LLMs Know When They're Being Harmful? A Reproducibility Study of Latent-Space Safety Probes Across Model Families",
+   "listed_on": "2026-08-08",
+   "paper_url": "https://arxiv.org/abs/2608.08029",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.07892",
+   "title": "Capability-Routed Guard: Defending Large Reasoning Models Against Reasoning-Centric Jailbreaks",
+   "listed_on": "2026-08-08",
+   "paper_url": "https://arxiv.org/abs/2608.07892",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.06651",
+   "title": "CyberLLM: A Multi-Agent LLM Framework for Autonomous Detection and Guarded Response in Automotive Cybersecurity",
+   "listed_on": "2026-08-06",
+   "paper_url": "https://arxiv.org/abs/2608.06651",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.04510",
+   "title": "GUARD: Grounding Uncertainty and Ablation-Based Risk Detection for Diffusion-Based VLAs",
+   "listed_on": "2026-08-05",
+   "paper_url": "https://arxiv.org/abs/2608.04510",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.04065",
+   "title": "An Inline Control Architecture for Language Models in Intelligent Transportation Systems",
+   "listed_on": "2026-08-04",
+   "paper_url": "https://arxiv.org/abs/2608.04065",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.03838",
+   "title": "$\\mathrm{R}{\\scriptstyle\\mathrm{EAL}}\\mathrm{G}{\\scriptstyle\\mathrm{UARD}}$: Reliable, Efficient, and Auditable LLM Safeguards via Latent Reasoning",
+   "listed_on": "2026-08-04",
+   "paper_url": "https://arxiv.org/abs/2608.03838",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.03201",
+   "title": "When Refusal Looks Safe: The Refusal-Cue Shortcut in Safety Guard Models",
+   "listed_on": "2026-08-04",
+   "paper_url": "https://arxiv.org/abs/2608.03201",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.01772",
+   "title": "ESCROW: Guarded and Dual-Objective Continual Maintenance for Agents in Policy-Governed Enterprise Workflows",
+   "listed_on": "2026-08-03",
+   "paper_url": "https://arxiv.org/abs/2608.01772",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.01373",
+   "title": "The Boy Who Cried Wolf: Adversarial Misclassification of Safe Inputs as Unsafe in Multimodal Guardrails",
+   "listed_on": "2026-08-02",
+   "paper_url": "https://arxiv.org/abs/2608.01373",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2608.00426",
+   "title": "MAPLE-Guard: Memory-Aware Link Enforcement Against Memory-Link Poisoning in Multi-Agent Systems",
+   "listed_on": "2026-08-01",
+   "paper_url": "https://arxiv.org/abs/2608.00426",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.28196",
+   "title": "Fidelity Is Not Safety: Gently-Compressed LLMs Pass Every Data-Free Quality Guard Yet Invent Procedure Steps in Agentic Execution",
+   "listed_on": "2026-07-30",
+   "paper_url": "https://arxiv.org/abs/2607.28196",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.26634",
+   "title": "Guarding Organizations Against Malware Risk: A Novel Graph-Based Malware Detection Method",
+   "listed_on": "2026-07-29",
+   "paper_url": "https://arxiv.org/abs/2607.26634",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.26574",
+   "title": "Blind, Not Weak: A Best-of-Suite Safety-Utility Frontier for Recover-and-Reguard Defenses Against Encoded VLM Jailbreaks",
+   "listed_on": "2026-07-29",
+   "paper_url": "https://arxiv.org/abs/2607.26574",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.26382",
+   "title": "When a positive SIMP density floor is not enough: solver admissibility and guarded floor selection in matrix-free 3D topology optimization",
+   "listed_on": "2026-07-29",
+   "paper_url": "https://arxiv.org/abs/2607.26382",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.25857",
+   "title": "Shieldstral",
+   "listed_on": "2026-07-28",
+   "paper_url": "https://arxiv.org/abs/2607.25857",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.23567",
+   "title": "Guarded Realization Semantics: Occurrence-Sensitive Certificates and Behavior-Dependent Lower Bounds",
+   "listed_on": "2026-07-26",
+   "paper_url": "https://arxiv.org/abs/2607.23567",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.21401",
+   "title": "When Are Reasoning-Based Guardrails Not Efficient? ResponseGuard: A Fast Vision-Language Guard for Real-Time Moderation",
+   "listed_on": "2026-07-23",
+   "paper_url": "https://arxiv.org/abs/2607.21401",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.20982",
+   "title": "GuardianAgentBench: Where Agents Fail and How to Guard Them",
+   "listed_on": "2026-07-23",
+   "paper_url": "https://arxiv.org/abs/2607.20982",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.20791",
+   "title": "Refusal-Gated Decoding: Preserving Refusal Behavior Under High-Temperature Sampling",
+   "listed_on": "2026-07-22",
+   "paper_url": "https://arxiv.org/abs/2607.20791",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.19913",
+   "title": "JANUS: Foreseeing Latent Risk for Long-Horizon Agent Safety",
+   "listed_on": "2026-07-22",
+   "paper_url": "https://arxiv.org/abs/2607.19913",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.19182",
+   "title": "ARBITER: Guarded Agentic Control for SLO-Oriented Kubernetes Remediation",
+   "listed_on": "2026-07-21",
+   "paper_url": "https://arxiv.org/abs/2607.19182",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.19065",
+   "title": "Ultrametric Convergence of Guarded Automata and Applications to Structural Input Validation",
+   "listed_on": "2026-07-21",
+   "paper_url": "https://arxiv.org/abs/2607.19065",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.17243",
+   "title": "LenGuard-GPC: Length Guarding with Guided-Prompt Consistency for Spatial Reasoning Reinforcement Learning",
+   "listed_on": "2026-07-19",
+   "paper_url": "https://arxiv.org/abs/2607.17243",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.16956",
+   "title": "G2-Nav: Grounded and Guarded Vision-Language Costmaps for Robot Social Navigation",
+   "listed_on": "2026-07-18",
+   "paper_url": "https://arxiv.org/abs/2607.16956",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.15589",
+   "title": "MemoGuard: An Adaptive Runtime for Guarding Against Memory Traps in Communication-Limited Robot Navigation",
+   "listed_on": "2026-07-17",
+   "paper_url": "https://arxiv.org/abs/2607.15589",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.13594",
+   "title": "SAFETY SENTRY: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing",
+   "listed_on": "2026-07-15",
+   "paper_url": "https://arxiv.org/abs/2607.13594",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.11475",
+   "title": "HyperSafe: Inference-Time Safety Recovery for Fine-Tuned Language Models",
+   "listed_on": "2026-07-13",
+   "paper_url": "https://arxiv.org/abs/2607.11475",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.20527",
+   "title": "Evaluating and Guarding Citation Faithfulness in Agentic Scientific Synthesis",
+   "listed_on": "2026-07-10",
+   "paper_url": "https://arxiv.org/abs/2607.20527",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.09992",
+   "title": "Trusted Floors Under Untrusted Learners: A Runtime Assured-SLO Guard for ML Serving",
+   "listed_on": "2026-07-10",
+   "paper_url": "https://arxiv.org/abs/2607.09992",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.09145",
+   "title": "Constraint-Preserving QAOA for Personnel Rostering: Coverage-Preserving and Guarded-XY Mixer Constructions",
+   "listed_on": "2026-07-10",
+   "paper_url": "https://arxiv.org/abs/2607.09145",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.06326",
+   "title": "DT-Guard: Intent-Driven Reasoning-Active Training for Reasoning-Free LLM Safety Guardrail",
+   "listed_on": "2026-07-07",
+   "paper_url": "https://arxiv.org/abs/2607.06326",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.24801",
+   "title": "Influence of Prompt Engineering on Small Language Models for Guarded Query Routing",
+   "listed_on": "2026-07-06",
+   "paper_url": "https://arxiv.org/abs/2607.24801",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.04996",
+   "title": "Version-Aware Communication in Multi-Hop IoT Networks with Feedback",
+   "listed_on": "2026-07-06",
+   "paper_url": "https://arxiv.org/abs/2607.04996",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.02210",
+   "title": "Criticality-Based Guard Rail Validation for AI Agent Decisions in Autonomous Telecom Networks",
+   "listed_on": "2026-07-02",
+   "paper_url": "https://arxiv.org/abs/2607.02210",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.02079",
+   "title": "HaloGuard 1.0: An Open Weights Constitutional Classifier for Multilingual AI Safety",
+   "listed_on": "2026-07-02",
+   "paper_url": "https://arxiv.org/abs/2607.02079",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.02072",
+   "title": "kNNGuard: Turning LLM Hidden Activations into a Training-Free Configurable Guardrail",
+   "listed_on": "2026-07-02",
+   "paper_url": "https://arxiv.org/abs/2607.02072",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.00395",
+   "title": "Child Safety in Generative AI: An Expert-Guided and Incident-Grounded Evaluation Framework",
+   "listed_on": "2026-07-01",
+   "paper_url": "https://arxiv.org/abs/2607.00395",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.00218",
+   "title": "EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards",
+   "listed_on": "2026-06-30",
+   "paper_url": "https://arxiv.org/abs/2607.00218",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.31045",
+   "title": "LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents",
+   "listed_on": "2026-06-30",
+   "paper_url": "https://arxiv.org/abs/2606.31045",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.30457",
+   "title": "What Enables In-Context Behavior Prompting for Manipulation?",
+   "listed_on": "2026-06-29",
+   "paper_url": "https://arxiv.org/abs/2606.30457",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.27210",
+   "title": "Paved with True Intents: Intent-Aware Training Improves LLM Safety Classification Across Training Regimes",
+   "listed_on": "2026-06-25",
+   "paper_url": "https://arxiv.org/abs/2606.27210",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.25782",
+   "title": "Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation",
+   "listed_on": "2026-06-24",
+   "paper_url": "https://arxiv.org/abs/2606.25782",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.25592",
+   "title": "VPA-Guard: Defending and Benchmarking Image-to-Video Generation Against Visual Prompt Attacks",
+   "listed_on": "2026-06-24",
+   "paper_url": "https://arxiv.org/abs/2606.25592",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.25487",
+   "title": "How Reliable Is Your Jailbreak Judge? Calibration and Adversarial Robustness of Automated ASR Scoring",
+   "listed_on": "2026-06-24",
+   "paper_url": "https://arxiv.org/abs/2606.25487",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.24848",
+   "title": "Complexity of Clique-Guarded First-Order Logic with Counting",
+   "listed_on": "2026-06-23",
+   "paper_url": "https://arxiv.org/abs/2606.24848",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.22636",
+   "title": "Answering Path Queries under Linear and Guarded Existential Rules",
+   "listed_on": "2026-06-22",
+   "paper_url": "https://arxiv.org/abs/2607.22636",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.22873",
+   "title": "SingGuard: A Policy-Adaptive Multimodal LLM Guardrail with Dynamic Reasoning",
+   "listed_on": "2026-06-22",
+   "paper_url": "https://arxiv.org/abs/2606.22873",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.22841",
+   "title": "IndicGuard: A Multilingual Safety Guard Model and Dataset for Indic Languages",
+   "listed_on": "2026-06-22",
+   "paper_url": "https://arxiv.org/abs/2606.22841",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.22063",
+   "title": "Guarded Equivalence Predicates for Scalable Formal Hardware Information-Flow Verification",
+   "listed_on": "2026-06-20",
+   "paper_url": "https://arxiv.org/abs/2606.22063",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.21791",
+   "title": "Single-Event Upsets in 3D Gaussian Splatting Rendering: Bit-Level Criticality, Spatial Extent, and a Parallel Support Guard",
+   "listed_on": "2026-06-19",
+   "paper_url": "https://arxiv.org/abs/2606.21791",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.21604",
+   "title": "Learning to Place Guards by Reinforcement: A Geo-Free Neural Policy for the Vertex-Guard Art Gallery Problem",
+   "listed_on": "2026-06-19",
+   "paper_url": "https://arxiv.org/abs/2606.21604",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.20303",
+   "title": "GEN-Guard: Correcting Generalization Failures for Deployable Federated Surgical AI",
+   "listed_on": "2026-06-18",
+   "paper_url": "https://arxiv.org/abs/2606.20303",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.19210",
+   "title": "Guarded Epoch Bloom Filters for Sliding-Window Membership",
+   "listed_on": "2026-06-17",
+   "paper_url": "https://arxiv.org/abs/2606.19210",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.17871",
+   "title": "StepGuard: Guarding Web Navigation via Single-Step Calibration",
+   "listed_on": "2026-06-16",
+   "paper_url": "https://arxiv.org/abs/2606.17871",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.17606",
+   "title": "Flux-Guard: Facial Identity Protection using diffusion models",
+   "listed_on": "2026-06-16",
+   "paper_url": "https://arxiv.org/abs/2606.17606",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.16000",
+   "title": "GRACE-DS: a Guarded Reward-guided Agent Correction Environment in Data Science",
+   "listed_on": "2026-06-14",
+   "paper_url": "https://arxiv.org/abs/2606.16000",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.15531",
+   "title": "Greedy Coordinate Diffusion: Effective and Semantically Coherent Adversarial Attacks via Diffusion Guidance",
+   "listed_on": "2026-06-14",
+   "paper_url": "https://arxiv.org/abs/2606.15531",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.14433",
+   "title": "Kine2Go: Kinematic dataset for the Unitree Go2 robot with diverse gaits and motions",
+   "listed_on": "2026-06-12",
+   "paper_url": "https://arxiv.org/abs/2606.14433",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2609.10544",
+   "title": "Revisiting the Rules-versus-Discretion Debate: Forecasting Evidence from the Bank of England, 1870-1913",
+   "listed_on": "2026-06-11",
+   "paper_url": "https://arxiv.org/abs/2609.10544",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.13737",
+   "title": "FreoStream:Enhancing Stream Guardrails via Future-Aware Reasoning and Safety-Aligned Optimization",
+   "listed_on": "2026-06-11",
+   "paper_url": "https://arxiv.org/abs/2606.13737",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.13012",
+   "title": "Flyby Distance Pursuit for Guarding a Target with an Inferior Guard",
+   "listed_on": "2026-06-11",
+   "paper_url": "https://arxiv.org/abs/2606.13012",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.12629",
+   "title": "The Signs Were Always There: Training-Free Detection and Control in Raw Transformer Dimensions",
+   "listed_on": "2026-06-10",
+   "paper_url": "https://arxiv.org/abs/2606.12629",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.11949",
+   "title": "Online Shift Detection and Conformal Adaptation for Deployed Safety Classifiers",
+   "listed_on": "2026-06-10",
+   "paper_url": "https://arxiv.org/abs/2606.11949",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.10487",
+   "title": "Stop Early, Spend Less: Hidden-State Probes as a Practical Recipe for Streaming Moderation of LLM Outputs",
+   "listed_on": "2026-06-09",
+   "paper_url": "https://arxiv.org/abs/2606.10487",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.09388",
+   "title": "Distilling Safe LLM Systems via Soft Prompts for On Device Settings",
+   "listed_on": "2026-06-08",
+   "paper_url": "https://arxiv.org/abs/2606.09388",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.09165",
+   "title": "Reliable to Expressive: A Curriculum for Rubric-Following Safety Judges",
+   "listed_on": "2026-06-08",
+   "paper_url": "https://arxiv.org/abs/2606.09165",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.08919",
+   "title": "Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human",
+   "listed_on": "2026-06-08",
+   "paper_url": "https://arxiv.org/abs/2606.08919",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.07968",
+   "title": "RecurGuard: Runtime Monitoring for Reasoning-Token Consumption Attacks",
+   "listed_on": "2026-06-06",
+   "paper_url": "https://arxiv.org/abs/2606.07968",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.06244",
+   "title": "Steering LLM Viewpoints through Fabricated Evidence Injection",
+   "listed_on": "2026-06-04",
+   "paper_url": "https://arxiv.org/abs/2606.06244",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.06140",
+   "title": "RedEdit: Agentic Red-Teaming of Image Safety Classifiers via MCTS-Guided Photo-Editing",
+   "listed_on": "2026-06-04",
+   "paper_url": "https://arxiv.org/abs/2606.06140",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.05743",
+   "title": "Membrane: A Self-Evolving Contrastive Safety Memory for LLM Agent Defense",
+   "listed_on": "2026-06-04",
+   "paper_url": "https://arxiv.org/abs/2606.05743",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.09890",
+   "title": "PreAct-Bench: Benchmarking Predictive Monitoring in LLMs",
+   "listed_on": "2026-06-03",
+   "paper_url": "https://arxiv.org/abs/2606.09890",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.05052",
+   "title": "Sibley's Guard-Point Convexity Measure: A Perimeter Counterexample and a Dominance Bound",
+   "listed_on": "2026-06-03",
+   "paper_url": "https://arxiv.org/abs/2606.05052",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.01166",
+   "title": "BraveGuard: From Open-World Threats to Safer Computer-Use Agents",
+   "listed_on": "2026-05-31",
+   "paper_url": "https://arxiv.org/abs/2606.01166",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.00328",
+   "title": "KG-Guard: Graph-Based Hallucination Detection for Knowledge Base Question Answering",
+   "listed_on": "2026-05-29",
+   "paper_url": "https://arxiv.org/abs/2606.00328",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.31140",
+   "title": "EvoDefense: Co-Evolving Black-Box Defense with Large Language Models",
+   "listed_on": "2026-05-29",
+   "paper_url": "https://arxiv.org/abs/2605.31140",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.30693",
+   "title": "Triaging Threats to Specialized Guardrails",
+   "listed_on": "2026-05-29",
+   "paper_url": "https://arxiv.org/abs/2605.30693",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.16215",
+   "title": "RAIL Guard: Closing the Evaluation-to-Remediation Gap in Responsible AI for LLM Agents",
+   "listed_on": "2026-05-28",
+   "paper_url": "https://arxiv.org/abs/2607.16215",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.30487",
+   "title": "Configurable Reward Model for Balanced Safety Alignment",
+   "listed_on": "2026-05-28",
+   "paper_url": "https://arxiv.org/abs/2605.30487",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.29659",
+   "title": "Opir: Efficient Multi-Task Safety Classification for Toxicity, Jailbreaks, Hate Speech, and Harmful Content",
+   "listed_on": "2026-05-28",
+   "paper_url": "https://arxiv.org/abs/2605.29659",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.29427",
+   "title": "FinGuard: Detecting Financial Regulatory Non-Compliance in LLM Interactions",
+   "listed_on": "2026-05-28",
+   "paper_url": "https://arxiv.org/abs/2605.29427",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.29068",
+   "title": "Robust and Efficient Guardrails with Latent Reasoning",
+   "listed_on": "2026-05-27",
+   "paper_url": "https://arxiv.org/abs/2605.29068",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.28914",
+   "title": "AIRGuard: Guarding Agent Actions with Runtime Authority Control",
+   "listed_on": "2026-05-27",
+   "paper_url": "https://arxiv.org/abs/2605.28914",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.28481",
+   "title": "Co-creation of AI technology, empowering curators of cultural heritage information and guarding research commons",
+   "listed_on": "2026-05-27",
+   "paper_url": "https://arxiv.org/abs/2605.28481",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.28137",
+   "title": "No Safe Dose: How Training Data Drives Unsafe Image Generation",
+   "listed_on": "2026-05-27",
+   "paper_url": "https://arxiv.org/abs/2605.28137",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.28332",
+   "title": "When Medical Safety Alignment Fails: A Benchmark for Evaluating LLMs on High-Risk Medical Queries",
+   "listed_on": "2026-05-26",
+   "paper_url": "https://arxiv.org/abs/2606.28332",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.27488",
+   "title": "Grimlock: Guarding High-Agency Systems with eBPF and Attested Channels",
+   "listed_on": "2026-05-26",
+   "paper_url": "https://arxiv.org/abs/2605.27488",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.27452",
+   "title": "Fine-Tuning Vision-Language Models for Understanding Current Damage and Scoring Priority with Quality Guard Agent",
+   "listed_on": "2026-05-24",
+   "paper_url": "https://arxiv.org/abs/2605.27452",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.24834",
+   "title": "Reflect-Guard: Enhancing LLM Safeguards against Adversarial Prompts via Logical Self-Reflection",
+   "listed_on": "2026-05-24",
+   "paper_url": "https://arxiv.org/abs/2605.24834",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.24613",
+   "title": "Guarded Repair for Harm-Aware Post-hoc Replacement of LLM Mathematical Reasoning",
+   "listed_on": "2026-05-23",
+   "paper_url": "https://arxiv.org/abs/2605.24613",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.23196",
+   "title": "Prompt Overflow: What the Guardrail Inspects Is Not What the Model Infers",
+   "listed_on": "2026-05-22",
+   "paper_url": "https://arxiv.org/abs/2605.23196",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.22786",
+   "title": "LCGuard: Latent Communication Guard for Safe KV Sharing in Multi-Agent Systems",
+   "listed_on": "2026-05-21",
+   "paper_url": "https://arxiv.org/abs/2605.22786",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.22373",
+   "title": "Boundary-targeted Membership Inference Attacks on Safety Classifiers",
+   "listed_on": "2026-05-21",
+   "paper_url": "https://arxiv.org/abs/2605.22373",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.22001",
+   "title": "Blind Spots in the Guard: How Domain-Camouflaged Injection Attacks Evade Detection in Multi-Agent LLM Systems",
+   "listed_on": "2026-05-21",
+   "paper_url": "https://arxiv.org/abs/2605.22001",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.21602",
+   "title": "Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs",
+   "listed_on": "2026-05-20",
+   "paper_url": "https://arxiv.org/abs/2605.21602",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.18918",
+   "title": "ESLD (External Surrogate Latent Defense): A Latent-Space Architecture for Faster, Stronger Prompt-Injection Defense",
+   "listed_on": "2026-05-18",
+   "paper_url": "https://arxiv.org/abs/2605.18918",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.17879",
+   "title": "Guard: Scalable Straggler Detection and Node Health Management for Large-Scale Training",
+   "listed_on": "2026-05-18",
+   "paper_url": "https://arxiv.org/abs/2605.17879",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.17601",
+   "title": "From a Single Demonstration to a General Policy for Contact-Rich Manipulation",
+   "listed_on": "2026-05-17",
+   "paper_url": "https://arxiv.org/abs/2605.17601",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.16962",
+   "title": "OmniVL-Guard Pro: A Tool-Augmented Agent for Omnibus Vision-Language Forensics",
+   "listed_on": "2026-05-16",
+   "paper_url": "https://arxiv.org/abs/2605.16962",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.15072",
+   "title": "The Guarded Fragment with Nested Equivalences",
+   "listed_on": "2026-05-14",
+   "paper_url": "https://arxiv.org/abs/2605.15072",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.15030",
+   "title": "WARD: Adversarially Robust Defense of Web Agents Against Prompt Injections",
+   "listed_on": "2026-05-14",
+   "paper_url": "https://arxiv.org/abs/2605.15030",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.14381",
+   "title": "NodeSyn: Socially Aligned Synthetic Data for AI Evaluation",
+   "listed_on": "2026-05-14",
+   "paper_url": "https://arxiv.org/abs/2605.14381",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.22842",
+   "title": "The Misattribution Gap: When Memory Poisoning Looks Like Model Failure in Agentic AI Systems",
+   "listed_on": "2026-05-12",
+   "paper_url": "https://arxiv.org/abs/2605.22842",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.12746",
+   "title": "CoT-Guard: Small Models for Strong Monitoring",
+   "listed_on": "2026-05-12",
+   "paper_url": "https://arxiv.org/abs/2605.12746",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.11440",
+   "title": "Quantitative comparison of heat flow, guarded-heater and AC Harman methods for thermoelectric module efficiency",
+   "listed_on": "2026-05-12",
+   "paper_url": "https://arxiv.org/abs/2605.11440",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.07982",
+   "title": "GLiGuard: Schema-Conditioned Classification for LLM Safeguard",
+   "listed_on": "2026-05-08",
+   "paper_url": "https://arxiv.org/abs/2605.07982",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.06327",
+   "title": "Measuring Evaluation-Context Divergence in Open-Weight LLMs: A Paired-Prompt Protocol with Pilot Evidence of Alignment-Pipeline-Specific Heterogeneity",
+   "listed_on": "2026-05-07",
+   "paper_url": "https://arxiv.org/abs/2605.06327",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2607.22545",
+   "title": "Semalith v1.4: A Calibrated 184M Safety Classifier Achieving State-of-the-Art Prompt-Injection Detection at 44x Fewer Parameters than Llama-Guard-3-8B",
+   "listed_on": "2026-05-06",
+   "paper_url": "https://arxiv.org/abs/2607.22545",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.05277",
+   "title": "GLiNER Guard: Unified Encoder Family for Production LLM Safety and Privacy",
+   "listed_on": "2026-05-06",
+   "paper_url": "https://arxiv.org/abs/2605.05277",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.00689",
+   "title": "BabelSafe: A Policy-Grounded Multilingual Safety Benchmark for LLMs",
+   "listed_on": "2026-05-01",
+   "paper_url": "https://arxiv.org/abs/2605.00689",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.27497",
+   "title": "SST-Guard: Detecting and Characterizing Server-Side Google Analytics in the Wild",
+   "listed_on": "2026-04-30",
+   "paper_url": "https://arxiv.org/abs/2604.27497",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.25596",
+   "title": "Volition-Guarded Multiagent Atomic Transactions: Describing People and their Machines",
+   "listed_on": "2026-04-28",
+   "paper_url": "https://arxiv.org/abs/2604.25596",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.25427",
+   "title": "A Systematic Post-Train Framework for Video Generation",
+   "listed_on": "2026-04-28",
+   "paper_url": "https://arxiv.org/abs/2604.25427",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.25203",
+   "title": "BARRED: Synthetic Training of Custom Policy Guardrails via Asymmetric Debate",
+   "listed_on": "2026-04-28",
+   "paper_url": "https://arxiv.org/abs/2604.25203",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.24955",
+   "title": "Who Guards the Benchmarks? Automated Auditing of LLM Agent Benchmarks",
+   "listed_on": "2026-04-27",
+   "paper_url": "https://arxiv.org/abs/2604.24955",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.21378",
+   "title": "Active Inference of Extended Finite State Machine Models with Registers and Guards",
+   "listed_on": "2026-04-23",
+   "paper_url": "https://arxiv.org/abs/2604.21378",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.19090",
+   "title": "Dual-Guard: Dual-Channel Latent Watermarking for Provenance and Tamper Localization in Diffusion Images",
+   "listed_on": "2026-04-21",
+   "paper_url": "https://arxiv.org/abs/2604.19090",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.18963",
+   "title": "Distillation Traps and Guards: A Calibration Knob for LLM Distillability",
+   "listed_on": "2026-04-21",
+   "paper_url": "https://arxiv.org/abs/2604.18963",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.18901",
+   "title": "Harmful Intent as a Geometrically Recoverable Feature of LLM Residual Streams",
+   "listed_on": "2026-04-20",
+   "paper_url": "https://arxiv.org/abs/2604.18901",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.18706",
+   "title": "Transfer Operators for Stochastic Hybrid Systems on Manifolds with Guard-Induced Resets",
+   "listed_on": "2026-04-20",
+   "paper_url": "https://arxiv.org/abs/2604.18706",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.18519",
+   "title": "LLM Safety From Within: Detecting Harmful Content with Internal Representations",
+   "listed_on": "2026-04-20",
+   "paper_url": "https://arxiv.org/abs/2604.18519",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2606.05183",
+   "title": "The Granularity Gap: A Multi-Dimensional Cross-Generational Audit of Sycophancy in Gemini Models",
+   "listed_on": "2026-04-19",
+   "paper_url": "https://arxiv.org/abs/2606.05183",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.17627",
+   "title": "SLO-Guard: Crash-Aware, Budget-Consistent Autotuning for SLO-Constrained LLM Serving",
+   "listed_on": "2026-04-19",
+   "paper_url": "https://arxiv.org/abs/2604.17627",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.17053",
+   "title": "Jailbreaking Large Language Models with Morality Attacks",
+   "listed_on": "2026-04-18",
+   "paper_url": "https://arxiv.org/abs/2604.17053",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.16542",
+   "title": "TWGuard: A Case Study of LLM Safety Guardrails for Localized Linguistic Contexts",
+   "listed_on": "2026-04-17",
+   "paper_url": "https://arxiv.org/abs/2604.16542",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.13954",
+   "title": "HINTBench: Horizon-agent Intrinsic Non-attack Trajectory Benchmark",
+   "listed_on": "2026-04-15",
+   "paper_url": "https://arxiv.org/abs/2604.13954",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.12284",
+   "title": "WebAgentGuard: A Reasoning-Driven Guard Model for Detecting Prompt Injection Attacks in Web Agents",
+   "listed_on": "2026-04-14",
+   "paper_url": "https://arxiv.org/abs/2604.12284",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.28830",
+   "title": "Benchmarking Open-Source Safety Guard Models: A Comprehensive Evaluation",
+   "listed_on": "2026-04-10",
+   "paper_url": "https://arxiv.org/abs/2605.28830",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2605.02914",
+   "title": "When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models",
+   "listed_on": "2026-04-08",
+   "paper_url": "https://arxiv.org/abs/2605.02914",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.07223",
+   "title": "TraceSafe: A Systematic Assessment of LLM Guardrails on Multi-Step Tool-Calling Trajectories",
+   "listed_on": "2026-04-08",
+   "paper_url": "https://arxiv.org/abs/2604.07223",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.06552",
+   "title": "To Lie or Not to Lie? Investigating The Biased Spread of Global Lies by LLMs",
+   "listed_on": "2026-04-08",
+   "paper_url": "https://arxiv.org/abs/2604.06552",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2604.05225",
+   "title": "fastml: Guarded Resampling Workflows for Safer Automated Machine Learning in R",
+   "listed_on": "2026-04-06",
+   "paper_url": "https://arxiv.org/abs/2604.05225",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.29071",
+   "title": "An Economic Framework for Generative Engines: Advertising or Subscription?",
+   "listed_on": "2026-03-30",
+   "paper_url": "https://arxiv.org/abs/2603.29071",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.28972",
+   "title": "Privacy Guard & Token Parsimony by Prompt and Context Handling and LLM Routing",
+   "listed_on": "2026-03-30",
+   "paper_url": "https://arxiv.org/abs/2603.28972",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.28817",
+   "title": "GUARD-SLM: Token Activation-Based Defense Against Jailbreak Attacks for Small Language Models",
+   "listed_on": "2026-03-28",
+   "paper_url": "https://arxiv.org/abs/2603.28817",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.25672",
+   "title": "Can Users Specify Driving Speed? Bench2Drive-Speed: Benchmark and Baselines for Desired-Speed Conditioned Autonomous Driving",
+   "listed_on": "2026-03-26",
+   "paper_url": "https://arxiv.org/abs/2603.25672",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.19501",
+   "title": "Stochastic Sequential Decision Making over Expanding Networks with Graph Filtering",
+   "listed_on": "2026-03-19",
+   "paper_url": "https://arxiv.org/abs/2603.19501",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.17301",
+   "title": "WINFlowNets: Warm-up Integrated Networks Training of Generative Flow Networks for Robotics and Machine Fault Adaptation",
+   "listed_on": "2026-03-18",
+   "paper_url": "https://arxiv.org/abs/2603.17301",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.12582",
+   "title": "RTD-Guard: A Black-Box Textual Adversarial Detection Framework via Replacement Token Detection",
+   "listed_on": "2026-03-13",
+   "paper_url": "https://arxiv.org/abs/2603.12582",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.07286",
+   "title": "Taiwan Safety Benchmark and Breeze Guard: Toward Trustworthy AI for Taiwanese Mandarin",
+   "listed_on": "2026-03-07",
+   "paper_url": "https://arxiv.org/abs/2603.07286",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.03205",
+   "title": "Learning When to Act or Refuse: Guarding Agentic Reasoning Models for Safe Multi-Step Tool Use",
+   "listed_on": "2026-03-03",
+   "paper_url": "https://arxiv.org/abs/2603.03205",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.02588",
+   "title": "ExpGuard: LLM Content Moderation in Specialized Domains",
+   "listed_on": "2026-03-03",
+   "paper_url": "https://arxiv.org/abs/2603.02588",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.02339",
+   "title": "A Computationally Efficient and Human Implementable Minimum-lap-time Control Policy for Energy-limited Race Cars",
+   "listed_on": "2026-03-02",
+   "paper_url": "https://arxiv.org/abs/2603.02339",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.01297",
+   "title": "I Can't Believe It's Not Robust: Catastrophic Collapse of Safety Classifiers under Embedding Drift",
+   "listed_on": "2026-03-01",
+   "paper_url": "https://arxiv.org/abs/2603.01297",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.24278",
+   "title": "Who Guards the Guardians? The Challenges of Evaluating Identifiability of Learned Representations",
+   "listed_on": "2026-02-27",
+   "paper_url": "https://arxiv.org/abs/2602.24278",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.23636",
+   "title": "FlexGuard: Continuous Risk Scoring for Strictness-Adaptive LLM Content Moderation",
+   "listed_on": "2026-02-27",
+   "paper_url": "https://arxiv.org/abs/2602.23636",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.22557",
+   "title": "CourtGuard: A Model-Agnostic Framework for Zero-Shot Policy Adaptation in LLM Safety",
+   "listed_on": "2026-02-26",
+   "paper_url": "https://arxiv.org/abs/2602.22557",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.20102",
+   "title": "BarrierSteer: LLM Safety via Learning Barrier Steering",
+   "listed_on": "2026-02-23",
+   "paper_url": "https://arxiv.org/abs/2602.20102",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.18193",
+   "title": "BLM-Guard: Explainable Multimodal Ad Moderation with Chain-of-Thought and Policy-Aligned Rewards",
+   "listed_on": "2026-02-20",
+   "paper_url": "https://arxiv.org/abs/2602.18193",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.17614",
+   "title": "Guarding the Middle: Protecting Intermediate Representations in Federated Split Learning",
+   "listed_on": "2026-02-19",
+   "paper_url": "https://arxiv.org/abs/2602.17614",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.17469",
+   "title": "Cross-Lingual Sentiment Misalignment: Auditing Multilingual Language Models for Inversion Risk, Dialectal Representation, and Affective Stability",
+   "listed_on": "2026-02-19",
+   "paper_url": "https://arxiv.org/abs/2602.17469",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.16327",
+   "title": "Guide-Guard: Off-Target Predicting in CRISPR Applications",
+   "listed_on": "2026-02-18",
+   "paper_url": "https://arxiv.org/abs/2602.16327",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.11023",
+   "title": "IU-GUARD: Privacy-Preserving Spectrum Coordination for Incumbent Users under Dynamic Spectrum Sharing",
+   "listed_on": "2026-02-11",
+   "paper_url": "https://arxiv.org/abs/2602.11023",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.10983",
+   "title": "Scaling World Model for Hierarchical Manipulation Policies",
+   "listed_on": "2026-02-11",
+   "paper_url": "https://arxiv.org/abs/2602.10983",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.10687",
+   "title": "OmniVL-Guard: Towards Unified Vision-Language Forgery Detection and Grounding via Balanced RL",
+   "listed_on": "2026-02-11",
+   "paper_url": "https://arxiv.org/abs/2602.10687",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2603.02219",
+   "title": "NExT-Guard: Training-Free Streaming Safeguard without Token-Level Labels",
+   "listed_on": "2026-02-10",
+   "paper_url": "https://arxiv.org/abs/2603.02219",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.10179",
+   "title": "When the Prompt Becomes Visual: Vision-Centric Jailbreak Attacks for Large Image Editing Models",
+   "listed_on": "2026-02-10",
+   "paper_url": "https://arxiv.org/abs/2602.10179",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.07954",
+   "title": "Bielik Guard: Efficient Polish Language Safety Classifiers for LLM Content Moderation",
+   "listed_on": "2026-02-08",
+   "paper_url": "https://arxiv.org/abs/2602.07954",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.03995",
+   "title": "Dynamic Matching Under Patience Imbalance",
+   "listed_on": "2026-02-03",
+   "paper_url": "https://arxiv.org/abs/2602.03995",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.03328",
+   "title": "GuardReasoner-Omni: A Reasoning-based Multi-modal Guardrail for Text, Image, Video, and Audio",
+   "listed_on": "2026-02-03",
+   "paper_url": "https://arxiv.org/abs/2602.03328",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.01618",
+   "title": "SEA-Guard: Culturally Grounded Multilingual Safeguard for Southeast Asia",
+   "listed_on": "2026-02-02",
+   "paper_url": "https://arxiv.org/abs/2602.01618",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.00950",
+   "title": "MindGuard: Guardrail Classifiers for Multi-Turn Mental Health Support",
+   "listed_on": "2026-02-01",
+   "paper_url": "https://arxiv.org/abs/2602.00950",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2602.00707",
+   "title": "Self-Guard: Defending Large Reasoning Models via enhanced self-reflection",
+   "listed_on": "2026-01-31",
+   "paper_url": "https://arxiv.org/abs/2602.00707",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.21969",
+   "title": "Token-Guard: Towards Token-Level Hallucination Control via Self-Checking Decoding",
+   "listed_on": "2026-01-29",
+   "paper_url": "https://arxiv.org/abs/2601.21969",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.21211",
+   "title": "SPOILER-GUARD: Gating Latency Effects of Memory Accesses through Randomized Dependency Prediction",
+   "listed_on": "2026-01-29",
+   "paper_url": "https://arxiv.org/abs/2601.21211",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.19488",
+   "title": "Entropy-Guided k-Guard Sampling for Long-Horizon Autoregressive Video Generation",
+   "listed_on": "2026-01-27",
+   "paper_url": "https://arxiv.org/abs/2601.19488",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.18491",
+   "title": "AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security",
+   "listed_on": "2026-01-26",
+   "paper_url": "https://arxiv.org/abs/2601.18491",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.16298",
+   "title": "FC-GUARD: Enabling Anonymous yet Compliant Fiat-to-Cryptocurrency Exchanges",
+   "listed_on": "2026-01-22",
+   "paper_url": "https://arxiv.org/abs/2601.16298",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.15588",
+   "title": "YuFeng-XGuard: A Reasoning-Centric, Interpretable, and Flexible Guardrail Model for Large Language Models",
+   "listed_on": "2026-01-22",
+   "paper_url": "https://arxiv.org/abs/2601.15588",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.14667",
+   "title": "INFA-Guard: Mitigating Malicious Propagation via Infection-Aware Safeguarding in LLM-Based Multi-Agent Systems",
+   "listed_on": "2026-01-21",
+   "paper_url": "https://arxiv.org/abs/2601.14667",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.13323",
+   "title": "The ESA Meerkat Asteroid Guard: a monitoring service for imminent impactors",
+   "listed_on": "2026-01-19",
+   "paper_url": "https://arxiv.org/abs/2601.13323",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.13288",
+   "title": "A BERTology View of LLM Orchestrations: Token- and Layer-Selective Probes for Efficient Single-Pass Classification",
+   "listed_on": "2026-01-19",
+   "paper_url": "https://arxiv.org/abs/2601.13288",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.10156",
+   "title": "ToolSafe: Enhancing Tool Invocation Safety of LLM-based agents via Proactive Step-level Guardrail and Feedback",
+   "listed_on": "2026-01-15",
+   "paper_url": "https://arxiv.org/abs/2601.10156",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.08623",
+   "title": "SafeRedir: Prompt Embedding Redirection for Robust Unlearning in Image Generation Models",
+   "listed_on": "2026-01-13",
+   "paper_url": "https://arxiv.org/abs/2601.08623",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.05247",
+   "title": "Random Models and the Guarded Fragment",
+   "listed_on": "2026-01-08",
+   "paper_url": "https://arxiv.org/abs/2601.05247",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.00516",
+   "title": "Trajectory Guard -- A Lightweight, Sequence-Aware Model for Real-Time Anomaly Detection in Agentic AI",
+   "listed_on": "2026-01-02",
+   "paper_url": "https://arxiv.org/abs/2601.00516",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2601.00454",
+   "title": "Defensive M2S: Training Guardrail Models on Compressed Multi-turn Conversations",
+   "listed_on": "2026-01-01",
+   "paper_url": "https://arxiv.org/abs/2601.00454",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.23573",
+   "title": "ProGuard: Towards Proactive Multimodal Safeguard",
+   "listed_on": "2025-12-29",
+   "paper_url": "https://arxiv.org/abs/2512.23573",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.23366",
+   "title": "AGRO-SQL: Agentic Group-Relative Optimization with High-Fidelity Data Synthesis",
+   "listed_on": "2025-12-29",
+   "paper_url": "https://arxiv.org/abs/2512.23366",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.22894",
+   "title": "DECEPTICON: How Dark Patterns Manipulate Web Agents",
+   "listed_on": "2025-12-28",
+   "paper_url": "https://arxiv.org/abs/2512.22894",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.21107",
+   "title": "Semi-Supervised Learning for Large Language Models Safety and Content Moderation",
+   "listed_on": "2025-12-24",
+   "paper_url": "https://arxiv.org/abs/2512.21107",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.19238",
+   "title": "Identifying Features Associated with Bias Against 93 Stigmatized Groups in Language Models and Guardrail Model Safety Mitigation",
+   "listed_on": "2025-12-22",
+   "paper_url": "https://arxiv.org/abs/2512.19238",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.19011",
+   "title": "Do You Really Need a GPU to Guard Your LLM? CPU-Class Classifiers and Multi-Stage Pipelines for Safety Enforcement at Scale",
+   "listed_on": "2025-12-22",
+   "paper_url": "https://arxiv.org/abs/2512.19011",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.18177",
+   "title": "NEURO-GUARD: Neuro-Symbolic Generalization and Unbiased Adaptive Routing for Diagnostics -- Explainable Medical AI",
+   "listed_on": "2025-12-20",
+   "paper_url": "https://arxiv.org/abs/2512.18177",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.11783",
+   "title": "Super Suffixes: Bypassing Text Generation Alignment and Guard Models Simultaneously",
+   "listed_on": "2025-12-12",
+   "paper_url": "https://arxiv.org/abs/2512.11783",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.11577",
+   "title": "Context-Dependent Effects and Concurrency in Guarded Interaction Trees",
+   "listed_on": "2025-12-12",
+   "paper_url": "https://arxiv.org/abs/2512.11577",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.11361",
+   "title": "Multi-clocked Guarded Recursion Beyond ω",
+   "listed_on": "2025-12-12",
+   "paper_url": "https://arxiv.org/abs/2512.11361",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.07059",
+   "title": "Replicating TEMPEST at Scale: Multi-Turn Adversarial Attacks Against Trillion-Parameter Frontier Models",
+   "listed_on": "2025-12-08",
+   "paper_url": "https://arxiv.org/abs/2512.07059",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.03694",
+   "title": "SRPG: Semantically Reconstructed Privacy Guard for Zero-Trust Privacy in Educational Multi-Agent Systems",
+   "listed_on": "2025-12-03",
+   "paper_url": "https://arxiv.org/abs/2512.03694",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2512.00098",
+   "title": "Guarding Against Malicious Biased Threats (GAMBiT): Experimental Design of Cognitive Sensors and Triggers with Behavioral Impact Analysis",
+   "listed_on": "2025-11-27",
+   "paper_url": "https://arxiv.org/abs/2512.00098",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.22047",
+   "title": "Evaluating the Robustness of Large Language Model Safety Guardrails Against Adversarial Attacks",
+   "listed_on": "2025-11-27",
+   "paper_url": "https://arxiv.org/abs/2511.22047",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.16278",
+   "title": "\"To Survive, I Must Defect\": Jailbreaking LLMs via the Game-Theory Scenarios",
+   "listed_on": "2025-11-20",
+   "paper_url": "https://arxiv.org/abs/2511.16278",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.12846",
+   "title": "RoS-Guard: Robust and Scalable Online Change Detection with Delay-Optimal Guarantees",
+   "listed_on": "2025-11-17",
+   "paper_url": "https://arxiv.org/abs/2511.12846",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.12217",
+   "title": "AlignTree: Efficient Defense Against LLM Jailbreak Attacks",
+   "listed_on": "2025-11-15",
+   "paper_url": "https://arxiv.org/abs/2511.12217",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.11014",
+   "title": "SP-Guard: Selective Prompt-adaptive Guidance for Safe Text-to-Image Generation",
+   "listed_on": "2025-11-14",
+   "paper_url": "https://arxiv.org/abs/2511.11014",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.10222",
+   "title": "Speech-Audio Compositional Attacks on Multimodal LLMs and Their Mitigation with SALMONN-Guard",
+   "listed_on": "2025-11-13",
+   "paper_url": "https://arxiv.org/abs/2511.10222",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.08842",
+   "title": "3D Guard-Layer: An Integrated Agentic AI Safety System for Edge Artificial Intelligence",
+   "listed_on": "2025-11-11",
+   "paper_url": "https://arxiv.org/abs/2511.08842",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.05784",
+   "title": "DRAGON: Guard LLM Unlearning in Context via Negative Detection and Reasoning",
+   "listed_on": "2025-11-08",
+   "paper_url": "https://arxiv.org/abs/2511.05784",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.10665",
+   "title": "Guarding the Meaning: Self-Supervised Training for Semantic Robustness in Guard Models",
+   "listed_on": "2025-11-06",
+   "paper_url": "https://arxiv.org/abs/2511.10665",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2511.03138",
+   "title": "DeepKnown-Guard: A Proprietary Model-Based Safety Response Framework for AI Agents",
+   "listed_on": "2025-11-05",
+   "paper_url": "https://arxiv.org/abs/2511.03138",
+   "review_level": "title",
+   "decision": "pending"
+  },
+  {
+   "arxiv_id": "2510.25567",
+   "title": "M-Guarding in K-Visibility",
+   "listed_on": "2025-10-29",
+   "paper_url": "https://arxiv.org/abs/2510.25567",
+   "review_level": "title",
+   "decision": "pending"
+  }
+ ],
+ "source_row_count": 344,
+ "eligible_row_count": 344
+}
