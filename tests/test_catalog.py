@@ -72,15 +72,31 @@ class SchemaTest(unittest.TestCase):
         self.assertEqual(catalog.DAILY.name, "safeguard-arxiv-daily.json")
 
 
-    def test_readme_credits(self):
+    FIGS = {"demo": {"kind": "io-diagram", "path": "assets/architectures/demo.svg", "source_url": "https://huggingface.co/demo/demo", "origin_url": None, "locator": "Input/output diagram", "sha256": None}}
+
+    def test_readme(self):
+        out = catalog.render_readme(make(), self.FIGS, {"eligible_row_count": 0})
+        self.assertTrue(out.startswith("# Awesome Safeguard Architectures"))
+        for url in ("https://github.com/kadirnar/awesome-tts-architectures", "https://github.com/gorkemgul/awesome-text-to-image-architectures", "https://github.com/gorkemgul/awesome-decision-architectures", "docs/safeguard-arxiv-daily.md"):
+            self.assertIn(url, out)
+        self.assertIn("| Model | Group | Input · target → output | Policy |", out)
+        self.assertIn("| [Demo](#demo) | Generative label | T · prompt, response → binary, category | hybrid |", out)
+        self.assertIn("October 29, 2025", out)
+        head = out.split("## Acknowledgements")[0]
+        for word in ("Jev", "System One", "noul"):
+            self.assertNotIn(word, head)
+
+    def test_category_page(self):
         cat = make()
-        figs = {"demo": {"kind": "io-diagram", "path": "assets/architectures/demo.svg", "source_url": "https://huggingface.co/demo/demo", "origin_url": None, "locator": "Input/output diagram", "sha256": None}}
-        out = catalog.render_readme(cat, figs, {"eligible_row_count": 0})
-        self.assertTrue(out.startswith("# Awesome Decision Architectures"))
-        self.assertIn("https://github.com/kadirnar/awesome-tts-architectures", out)
-        self.assertIn("https://github.com/gorkemgul/awesome-text-to-image-architectures", out)
-        self.assertIn("docs/decision-arxiv-daily.md", out)
-        self.assertNotIn("text-to-image models", out.split("## Acknowledgements")[0])
+        out = catalog.render_category("generative-label", cat["models"], cat["as_of"], self.FIGS)
+        self.assertTrue(out.startswith("# Generative label guards"))
+        self.assertIn("| Model | Source date | Input · target → output | Policy |", out)
+        self.assertIn("**Input · target → output:** T · prompt, response → binary, category · **Policy:** hybrid", out)
+        self.assertNotIn("Interaction", out)
+
+    def test_descriptions_title(self):
+        out = catalog.render_descriptions(make(description="A demo guard."), self.FIGS)
+        self.assertTrue(out.startswith("# Safeguard model descriptions"))
 
 
 if __name__ == "__main__":

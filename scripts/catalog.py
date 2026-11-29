@@ -14,7 +14,7 @@ import sys
 from urllib.parse import urlsplit
 
 from figures import render_credits, render_interface, render_architecture, validate_figures
-from daily import render_daily, validate_daily
+from daily import render_daily, threshold_text, validate_daily
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "models.json"
@@ -161,9 +161,9 @@ def validate(catalog):
 
 def render_category(key, models, cutoff, figures):
     title = CATEGORIES[key][0]
-    lines = [f"# {title}", "", GENERATED, "", "[← All models](../README.md#models)", "", f"**{len(models)} {'model' if len(models) == 1 else 'models'} · Reviewed {cutoff}**", "", "Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).", "", '<details>', '<summary>Model index and input/output key</summary>', "", LEGEND, "", "Dates refer to papers or announcements, not necessarily model releases.", "", "| Model | Source date | Input → output | Interaction |", "| --- | --- | --- | --- |"]
+    lines = [f"# {title}", "", GENERATED, "", "[← All models](../README.md#models)", "", f"**{len(models)} {'model' if len(models) == 1 else 'models'} · Reviewed {cutoff}**", "", "Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).", "", '<details>', '<summary>Model index and input/output key</summary>', "", LEGEND, "", "Dates refer to papers or announcements, not necessarily model releases.", "", "| Model | Source date | Input · target → output | Policy |", "| --- | --- | --- | --- |"]
     for m in models:
-        lines.append(f'| [{cell(m["name"])}](#{m["id"]}) | {m["source_date"] or "—"} | {io(m)} | {m["interaction"]} |')
+        lines.append(f'| [{cell(m["name"])}](#{m["id"]}) | {m["source_date"] or "—"} | {io(m)} | {m["policy"]} |')
     lines += ["", "</details>", "", "## Architectures", ""]
     if not models:
         lines += ["No entries yet.", ""]
@@ -181,7 +181,7 @@ def render_category(key, models, cutoff, figures):
             f'![{cell(m["name"])} — {visual_type}](../{figure["path"]})', "",
             f'*{visual_type} · [Source]({figure["source_url"]})*', "",
             "<details>", "<summary>Details</summary>", "",
-            f'**Input → output:** {io(m)} · **Interaction:** {m["interaction"]}', "", m["notes"], "",
+            f'**Input · target → output:** {io(m)} · **Policy:** {m["policy"]}', "", m["notes"], "",
         ]
         if license_text(m):
             lines += [f"**License:** {license_text(m)}.", ""]
@@ -197,24 +197,24 @@ def render_readme(catalog, figures, daily):
     models = sorted_models(catalog["models"])
     counts = Counter(m["category"] for m in models)
     lines = [
-        "# Awesome Decision Architectures [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", "", GENERATED, "",
-        "A visual catalog of System One decision models: models that answer typed questions about a state with calibrated probabilities in a single forward pass instead of generating text. The catalog is organized by how the answer is read out of the model. Diagrams, primary sources and short notes for every entry.", "",
-        "> Built on the structure of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), itself adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).", "",
+        "# Awesome Safeguard Architectures [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", "", GENERATED, "",
+        "A visual catalog of safeguard models: models whose primary task is classifying a prompt, a response or a conversation against a safety or content policy. It covers reasoning guards that take a developer-written policy at runtime and guard models with a fixed hazard taxonomy, organized by how the verdict is read out of the model. Diagrams, primary sources and short notes for every entry.", "",
+        "> Built on the structure of [Awesome Decision Architectures](https://github.com/gorkemgul/awesome-decision-architectures) and [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).", "",
         f'**{len(models)} models and families · Reviewed {catalog["as_of"]}**', "",
-        "[Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/decision-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)", "",
-        f'The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returned by a pinned arXiv query for System One and typed-decision terms, first submitted on or after **September 15, 2026**, the Jev announcement ({daily["eligible_row_count"]} papers in the pinned snapshot). Every included family has an image, a description, paper links and an explicit GitHub availability status. The complete screening record is available as [JSON](data/decision-arxiv-daily.json).', "",
+        "[Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/safeguard-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)", "",
+        f'The [arXiv collection](docs/safeguard-arxiv-daily.md) screens every paper returned by a pinned arXiv query for guard-model and content-moderation terms, first submitted on or after **{threshold_text()}**, the gpt-oss-safeguard announcement ({daily["eligible_row_count"]} papers in the pinned snapshot). Foundational guard families from before that date are included editorially. Every included family has an image, a description, paper links and an explicit GitHub availability status. The complete screening record is available as [JSON](data/safeguard-arxiv-daily.json).', "",
         "| Collection | Models |", "| --- | ---: |",
     ]
     for key, (title, filename, _) in CATEGORIES.items():
         lines.append(f"| [{title}](models/{filename}) | {counts[key]} |")
     lines += [
         "", "## Models", "",
-        "Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice · score. [Scope and labels](docs/methodology.md#inputs-outputs-and-interaction).", "",
+        "Inputs: T text · I image · A audio · V video. Targets: prompt · response · conversation. Outputs: binary · category · severity · rationale. Policy: runtime · fixed · hybrid. [Scope and labels](docs/methodology.md#inputs-targets-outputs-and-policy).", "",
         "<details>", f"<summary>Alphabetical model list · {len(models)} entries</summary>", "",
-        "| Model | Group | Input → output |", "| --- | --- | --- |",
+        "| Model | Group | Input · target → output | Policy |", "| --- | --- | --- | --- |",
     ]
     for m in models:
-        lines.append(f'| [{cell(m["name"])}](#{m["id"]}) | {CATEGORIES[m["category"]][2]} | {io(m)} |')
+        lines.append(f'| [{cell(m["name"])}](#{m["id"]}) | {CATEGORIES[m["category"]][2]} | {io(m)} | {m["policy"]} |')
     lines += [
         "", "</details>", "", '<a id="architectures"></a>', "", "## Model figures", "",
         "Figures are credited to their sources. Editorial input/output diagrams are labeled. [Credits](assets/architectures/CREDITS.md).", "",
@@ -232,7 +232,7 @@ def render_readme(catalog, figures, daily):
         ]
     lines += [
         "", "## Acknowledgements", "",
-        "This catalog reuses the structure and scripts of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), which is adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar) (Apache-2.0). The approach — JSON sources of truth, generated Markdown views, primary-source figures with credits, and a screened arXiv collection — follows that project. Model-level claims cite their own primary sources.", "",
+        "This catalog reuses the structure and scripts of [Awesome Decision Architectures](https://github.com/gorkemgul/awesome-decision-architectures), which descends from [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures) and [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar) (Apache-2.0). The approach — JSON sources of truth, generated Markdown views, primary-source figures with credits, and a screened arXiv collection — follows that project. Model-level claims cite their own primary sources.", "",
         "If you use this catalog, please also credit the original project:", "",
         "```bibtex",
         "@misc{nar_awesome_tts_architectures,",
@@ -250,10 +250,10 @@ def render_readme(catalog, figures, daily):
 def render_descriptions(catalog, figures):
     models = sorted_models([m for m in catalog["models"] if m.get("description")])
     lines = [
-        "# Decision model descriptions", "", GENERATED, "",
+        "# Safeguard model descriptions", "", GENERATED, "",
         "[← All models](../README.md#models)", "",
         f'**{len(models)} model families and releases · Reviewed {catalog["as_of"]}**', "",
-        "Short explanations of the catalog's described models: readout mechanism, question types, conditioning and intended use. Each entry includes an image and links to primary sources. Editorial input/output diagrams are labeled. Verified source dates are listed in the [timeline](timeline.md); undated records remain undated.", "",
+        "Short explanations of the catalog's described models: readout mechanism, how the policy is supplied, what is classified and intended use. Each entry includes an image and links to primary sources. Editorial input/output diagrams are labeled. Verified source dates are listed in the [timeline](timeline.md); undated records remain undated.", "",
         "<details>", "<summary>Model index</summary>", "",
     ]
     lines += [f'- [{m["name"]}](#{m["id"]})' for m in models]
@@ -332,7 +332,7 @@ def main():
             ROOT / "README.md": render_readme(catalog, figures, daily),
             ROOT / "docs/model-descriptions.md": render_descriptions(catalog, figures),
             ROOT / "docs/timeline.md": render_timeline(catalog),
-            ROOT / "docs/decision-arxiv-daily.md": render_daily(daily, catalog, figures, link, sources),
+            ROOT / "docs/safeguard-arxiv-daily.md": render_daily(daily, catalog, figures, link, sources),
             ROOT / "assets/architectures/CREDITS.md": render_credits(models, manifest),
         }
         for model in models:
