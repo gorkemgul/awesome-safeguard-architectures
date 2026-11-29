@@ -52,11 +52,11 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2026-06-11 | [FreoStream](../models/classifier-head.md#freostream) | paper | [Paper](https://arxiv.org/abs/2606.13737) · GitHub: no author-linked repository found |
 | 2026-06-01 | [SentGuard](../models/generative-label.md#sentguard) | paper | [Paper](https://arxiv.org/abs/2606.02041) · GitHub: no author-linked repository found |
 | 2026-05-28 | [Opir](../models/compact.md#opir) | paper | [Paper](https://arxiv.org/abs/2605.29659) · [GitHub](https://github.com/Knowledgator/Opir) · [Model card](https://huggingface.co/knowledgator/opir-multitask-large-v1.0) |
-| 2026-05-28 | [FinGuard](../models/generative-label.md#finguard) | paper | [Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard) |
-| 2026-05-27 | [CoLaGuard](../models/generative-label.md#colaguard) | paper | [Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard) |
+| 2026-05-28 | [FinGuard](../models/generative-label.md#finguard) | paper | [Paper](https://arxiv.org/abs/2605.29427) · GitHub: no author-linked repository found |
+| 2026-05-27 | [CoLaGuard](../models/generative-label.md#colaguard) | paper | [Paper](https://arxiv.org/abs/2605.29068) · GitHub: no author-linked repository found |
 | 2026-05-17 | [SafeLens](../models/policy-reasoning.md#safelens) | paper | [Paper](https://arxiv.org/abs/2605.17610) · GitHub: no author-linked repository found |
 | 2026-05-17 | [Latent Policy Guardrail (LPG)](../models/policy-reasoning.md#lpg) | paper | [Paper](https://arxiv.org/abs/2605.17329) · [GitHub](https://github.com/SaFo-Lab/Latent_Policy_Guard) |
-| 2026-05-08 | [GLiGuard](../models/classifier-head.md#gliguard) | paper | [Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard) |
+| 2026-05-08 | [GLiGuard](../models/classifier-head.md#gliguard) | paper | [Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/fastino-ai/GLiGuard) |
 | 2026-05-06 | [GLiNER Guard](../models/classifier-head.md#gliner-guard) | paper | [Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found |
 | 2026-04-20 | [SIREN](../models/classifier-head.md#siren) | paper | [Paper](https://arxiv.org/abs/2604.18519) · [GitHub](https://github.com/CSSLab/SIREN) |
 | 2026-03-03 | [ExpGuard](../models/generative-label.md#expguard) | paper | [Paper](https://arxiv.org/abs/2603.02588) · [GitHub](https://github.com/brightjade/ExpGuard) |

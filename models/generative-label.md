@@ -225,7 +225,7 @@ A decoder-only guardrail performs recurrent latent-state reasoning over prompt a
 
 CoLaGuard is a latent-reasoning safeguard for prompt and response moderation. Its staged training progressively replaces explicit rationale tokens with recurrent latent states, and at inference it processes a fixed latent span before generating the final safety labels. The paper evaluates it across ten prompt and response moderation settings spanning eight benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard)
+[Paper](https://arxiv.org/abs/2605.29068) · GitHub: no author-linked repository found
 
 ![CoLaGuard — Figure 1](../assets/architectures/colaguard.png)
 
@@ -286,6 +286,8 @@ ExpGuard is a family of LLM content moderators trained for harmful prompts and r
 
 The paper reports model sizes from 1.5B through 14B and evaluates its Qwen2.5-7B main model. Policy: the model is instructed to judge against a fixed risk taxonomy; the paper describes no free-text runtime policy input. Calibration: not described in the sources.
 
+**License:** code: Apache-2.0.
+
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** Qwen2.5 1.5B; Qwen2.5 3B; Qwen2.5 7B; Qwen2.5 14B.
@@ -300,7 +302,7 @@ A Qwen3-8B decoder fine-tuned for financial compliance detection generates query
 
 FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.
 
-[Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard)
+[Paper](https://arxiv.org/abs/2605.29427) · GitHub: no author-linked repository found
 
 ![FinGuard — Figure 1](../assets/architectures/finguard.png)
 
@@ -335,6 +337,8 @@ FlexGuard is an LLM-based content moderator designed to adapt decisions to diffe
 **Input · target → output:** T · prompt, response → binary, category, severity, rationale · **Policy:** hybrid
 
 The source describes risk-alignment training and adaptive threshold selection. Policy: the model uses its risk taxonomy, while strictness is set through a deployment threshold. Calibration: rubric-guided score distillation and label-consistent score calibration are described.
+
+**License:** code: Apache-2.0.
 
 </details>
 
@@ -697,6 +701,8 @@ PolicyShiftGuard is a policy-adaptive image guardrail that can change its decisi
 **Input · target → output:** T, I · prompt → binary, category, rationale · **Policy:** runtime
 
 The family includes PolicyShiftGuard-3B and PolicyShiftGuard-7B. Its two-stage training uses Randomized Policy SFT followed by Boundary-Pair Policy Adaptation, which trains same-image pairs to flip decisions when the active policy changes. Policy: policy bundles are supplied in context at inference, so the policy is runtime. Calibration: no score calibration method is described in the sources; the model emits structured labels.
+
+**License:** code: MIT.
 
 **Variants:** PolicyShiftGuard-3B; PolicyShiftGuard-7B.
 
