@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">YuFeng-XGuard architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="380" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">YuFeng-XGuard</text>
+<polyline points="225.0,217.5 385.0,217.5 385.0,217.5 545.0,217.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="505.0,152.5 525.0,152.5 525.0,217.5 545.0,217.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="735.0,217.5 755.0,217.5 755.0,217.5 775.0,217.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="985.0,217.5 1005.0,217.5 1005.0,160.0 1025.0,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1107.5,200.0 1107.5,240.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="25" y="175" width="200" height="85" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="125.0" y="213.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt, response,</text>
+<text x="125.0" y="231.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">or prompt-response pair</text>
+<rect x="270" y="105" width="235" height="95" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="387.5" y="148.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Built-in categories</text>
+<text x="387.5" y="166.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ optional dynamic policy</text>
+<rect x="545" y="175" width="190" height="85" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="640.0" y="213.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Composite instruction</text>
+<text x="640.0" y="231.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">input</text>
+<rect x="775" y="175" width="210" height="85" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="880.0" y="213.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Instruction-tuned</text>
+<text x="880.0" y="231.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">language-model decoder</text>
+<rect x="1025" y="120" width="165" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1107.5" y="156.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">First token:</text>
+<text x="1107.5" y="174.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">risk category</text>
+<rect x="1025" y="240" width="165" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1107.5" y="276.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Subsequent tokens:</text>
+<text x="1107.5" y="294.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">optional rationale</text>
+</g></svg>

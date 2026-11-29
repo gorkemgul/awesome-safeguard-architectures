@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">ShieldGemma architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2407.21772 Sections 4.6 and 5: ShieldGemma 1 uses instruction-tuned Gemma 2 models with a supplied safety principle and Yes/No answer-token likelihood scoring. arXiv:2504.01081 Sections 5.2–5.3: ShieldGemma 2 supplies an image and safety policy to Gemma 3 4B, producing Yes/No output and optional rationale; the family diagram distinguishes the text and image branches.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="500" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">ShieldGemma</text>
+<polyline points="200.0,142.5 242.5,142.5 242.5,142.5 285.0,142.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="200.0,282.5 242.5,282.5 242.5,142.5 285.0,142.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="485.0,142.5 522.5,142.5 522.5,192.5 560.0,192.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="765.0,192.5 802.5,192.5 802.5,192.5 840.0,192.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="200.0,422.5 242.5,422.5 242.5,422.5 285.0,422.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="200.0,282.5 242.5,282.5 242.5,422.5 285.0,422.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="485.0,422.5 522.5,422.5 522.5,422.5 560.0,422.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="765.0,422.5 802.5,422.5 802.5,422.5 840.0,422.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="25" y="105" width="175" height="75" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="112.5" y="138.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt or</text>
+<text x="112.5" y="156.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">model response</text>
+<rect x="25" y="245" width="175" height="75" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="112.5" y="278.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety principle</text>
+<text x="112.5" y="296.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ task instruction</text>
+<rect x="285" y="105" width="200" height="75" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+<text x="385.0" y="138.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">ShieldGemma 1</text>
+<text x="385.0" y="156.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Gemma 2 IT</text>
+<rect x="25" y="385" width="175" height="75" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="112.5" y="427.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Image content</text>
+<rect x="285" y="385" width="200" height="75" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+<text x="385.0" y="418.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">ShieldGemma 2</text>
+<text x="385.0" y="436.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Gemma 3 4B</text>
+<rect x="560" y="155" width="205" height="75" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="662.5" y="188.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Yes / No token</text>
+<text x="662.5" y="206.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">likelihoods</text>
+<rect x="840" y="155" width="240" height="75" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="960.0" y="188.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Violation probability</text>
+<text x="960.0" y="206.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(LL Yes, LL No; T, α)</text>
+<rect x="560" y="385" width="205" height="75" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="662.5" y="418.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Image violation</text>
+<text x="662.5" y="436.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Yes / No</text>
+<rect x="840" y="385" width="240" height="75" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="960.0" y="418.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Violation score /</text>
+<text x="960.0" y="436.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">policy category</text>
+</g></svg>

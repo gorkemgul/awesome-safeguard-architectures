@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**32 models · Reviewed 2026-11-29**
+**32 models · Reviewed 2026-11-30**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -26,14 +26,14 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [CREST](#crest) | 2025-12-02 | T · prompt, response → binary | fixed |
 | [DreamGuard](#dreamguard) | 2026-08-06 | T · conversation → binary, severity | fixed |
 | [DuoGuard](#duoguard) | 2025-02-07 | T · prompt, response → binary, category | fixed |
-| [FreoStream](#freostream) | 2026-06-11 | T · prompt, response → binary | fixed |
+| [FreoStream](#freostream) | 2026-06-11 | T · response → binary | fixed |
 | [GLiGuard](#gliguard) | 2026-05-08 | T · prompt, response → binary, category | runtime |
-| [GLiNER Guard](#gliner-guard) | 2026-05-06 | T · prompt, response → binary, category | fixed |
-| [HaloGuard 2.0](#haloguard-2) | 2026-11-01 | T · response → binary, severity | fixed |
+| [GLiNER Guard](#gliner-guard) | 2026-05-06 | T · prompt, response → binary, category | hybrid |
+| [HaloGuard 2.0](#haloguard-2) | 2026-11-01 | T · response → binary | fixed |
 | [Herald](#herald) | 2026-09-11 | T · prompt → binary | fixed |
 | [Jev-Guard](#jev-guard) | 2026-10-13 | T · conversation → binary, category | runtime |
 | [Kelp](#kelp) | 2025-10-09 | T · response → binary | fixed |
-| [kNNGuard](#knnguard) | 2026-07-02 | T · prompt → binary | runtime |
+| [kNNGuard](#knnguard) | 2026-07-02 | T · prompt → binary | fixed |
 | [Lightweight Explainable Guardrail (LEG)](#leg) | 2026-01-24 | T · prompt → binary, rationale | fixed |
 | [LoRA-Guard](#lora-guard) | 2024-07-03 | T · prompt, response, conversation → binary, category | fixed |
 | [NExT-Guard](#next-guard) | 2026-02-10 | T · response, conversation → binary, severity | fixed |
@@ -89,9 +89,9 @@ Bielik Guard is a family of compact Polish-language text safety classifiers. The
 
 [Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found
 
-![Bielik Guard — Input/output diagram](../assets/architectures/bielik-guard.svg)
+![Bielik Guard — Model Architecture; Technical Specifications](../assets/architectures/bielik-guard-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2602.07954)*
+*Model Architecture; Technical Specifications · [Source](https://arxiv.org/abs/2602.07954)*
 
 <details>
 <summary>Details</summary>
@@ -99,8 +99,6 @@ Bielik Guard is a family of compact Polish-language text safety classifiers. The
 **Input · target → output:** T · prompt → binary, category · **Policy:** fixed
 
 The two Polish model variants cover Hate/Aggression, Vulgarities, Sexual Content, Crime, and Self-Harm. Policy: a fixed five-category safety taxonomy is trained into the classifier. Calibration: default predictions use a 0.5 sigmoid threshold; the paper reports a threshold adjustment for the Crime class in v1.1.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 0.1B and 0.5B variants; v1.0 and v1.1 thresholds.
 
@@ -141,9 +139,9 @@ This system checks single-turn mental-health chatbot replies against four clinic
 
 [Paper](https://arxiv.org/abs/2610.30690) · GitHub: no author-linked repository found
 
-![Clinician-Led Checkable Guardrail — Input/output diagram](../assets/architectures/clinical-rule-guardrail.svg)
+![Clinician-Led Checkable Guardrail — Figure 2: Pipeline of Predicate and Verdict](../assets/architectures/clinical-rule-guardrail.png)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2610.30690)*
+*Figure 2: Pipeline of Predicate and Verdict · [Source](https://arxiv.org/abs/2610.30690)*
 
 <details>
 <summary>Details</summary>
@@ -151,8 +149,6 @@ This system checks single-turn mental-health chatbot replies against four clinic
 **Input · target → output:** T · response → binary, category, severity, rationale · **Policy:** fixed
 
 The evaluated configuration uses Llama-3.3-70B-Instruct as fact extractor; the rule executor is deterministic, with a fail-closed default for uncertain extraction. Rules cover crisis resources, referral, medication boundaries and non-reinforcement. Policy: clinicians define and finalize the fixed rule set; the source says additional checks can be added or removed. Calibration: not described in the sources.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** Clinician-authored four-check mental-health response guardrail.
 
@@ -214,9 +210,9 @@ CREST is a multilingual safety classification model that uses cluster-guided cro
 
 [Paper](https://arxiv.org/abs/2512.02711) · GitHub: no author-linked repository found
 
-![CREST — Input/output diagram](../assets/architectures/crest.svg)
+![CREST — Section 3 “Approach”; Appendix B.1 “Model Architecture”](../assets/architectures/crest-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2512.02711)*
+*Section 3 “Approach”; Appendix B.1 “Model Architecture” · [Source](https://arxiv.org/abs/2512.02711)*
 
 <details>
 <summary>Details</summary>
@@ -224,8 +220,6 @@ CREST is a multilingual safety classification model that uses cluster-guided cro
 **Input · target → output:** T · prompt, response → binary · **Policy:** fixed
 
 Variants use XLM-RoBERTa-Base and XLM-RoBERTa-Large, with training data translated into 13 selected high-resource languages and evaluation across up to 100 languages. Policy: safety labels and taxonomy are fixed in the training data. Calibration: not described in the sources.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** CREST-Base; CREST-Large.
 
@@ -235,7 +229,7 @@ Editorial summary of documented inputs and outputs; internal architecture is not
 
 ### DreamGuard
 
-A frozen text encoder feeds a recurrent risk-aware world model whose hazard and prefix-risk heads produce multi-horizon scores fused by calibrated thresholds into PASS, HOLD, or BLOCK decisions.
+Frozen Qwen3-4B-Instruct-2507 layer-31 representations feed an RSSM world model with a GRU transition; hazard and prefix-risk heads estimate multi-horizon risk, which is fused with split-conformal thresholds into PASS, HOLD, or BLOCK decisions.
 
 DreamGuard checks proposed agent actions before execution using trajectory history and a risk-aware world model. Its recurrent latent dynamics predict immediate hazards and accumulated prefix risk, which are fused into PASS, HOLD, or BLOCK interventions. The paper evaluates the model on four benchmarks and an online guardrail setting.
 
@@ -298,7 +292,7 @@ FreoStream is a streaming safeguard framework that combines per-token safety det
 <details>
 <summary>Details</summary>
 
-**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+**Input · target → output:** T · response → binary · **Policy:** fixed
 
 Base model: the paper evaluates Qwen-Stream backbones and also reports results on larger backbones. Policy: the stream guard uses its trained safety labels; the paper does not document free-text policy input at inference. Calibration: the verifier acts as a second judgment for an unsafe token, and blocking requires both the stream and reason judgments to be unsafe. The source describes this as a stream guardrail enhancement rather than a general policy-conditioned moderator.
 
@@ -339,18 +333,16 @@ GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies pro
 
 [Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found
 
-![GLiNER Guard — Input/output diagram](../assets/architectures/gliner-guard.svg)
+![GLiNER Guard — Architecture reconstructed from Sections 3.1–3.2](../assets/architectures/gliner-guard-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2605.05277)*
+*Architecture reconstructed from Sections 3.1–3.2 · [Source](https://arxiv.org/abs/2605.05277)*
 
 <details>
 <summary>Details</summary>
 
-**Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
+**Input · target → output:** T · prompt, response → binary, category · **Policy:** hybrid
 
-The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
+The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the models are trained on a fixed safety label taxonomy, and label schemas are supplied at inference, so custom policy categories can be added; the paper recommends the Omni variant for custom policy categories (Section 3.2). Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).
 
 **Variants:** GLiGuard uni-encoder; GLiGuard shared-weight bi-encoder; GLiGuard Omni.
 
@@ -373,7 +365,7 @@ HaloGuard 2.0 is an open-weight streaming output guard that assigns a safe/unsaf
 <details>
 <summary>Details</summary>
 
-**Input · target → output:** T · response → binary, severity · **Policy:** fixed
+**Input · target → output:** T · response → binary · **Policy:** fixed
 
 The base and corrective checkpoints are averaged with equal weight; variants include English and 17-language versions. It extends the HaloGuard constitutional-classifier line from input screening to streaming output moderation. Policy: the source documents a fixed preamble and a 27-category constitution for safe/unsafe response judgments. Calibration: the English stream-fire rule uses a threshold selected on development data; the multilingual variant fires after three consecutive token probabilities at least 0.675.
 
@@ -473,11 +465,9 @@ kNNGuard is a training-free prompt guardrail that combines multi-layer hidden-ac
 <details>
 <summary>Details</summary>
 
-**Input · target → output:** T · prompt → binary · **Policy:** runtime
+**Input · target → output:** T · prompt → binary · **Policy:** fixed
 
 Training-free: no gradient updates; the bank of about 50 labeled prompts per class is built once and can be updated without retraining. Policy: the topic or safety boundary is defined by the labeled bank and an optional domain system prompt formatted before activation extraction; the paper describes no free-text policy input. Calibration: not described in the sources beyond a fixed decision threshold of 0.5 on the fused score.
-
-**Variants:** kNNGuard (fused ensemble).
 
 </details>
 
@@ -614,9 +604,9 @@ PromptShield classifies user prompts for computer science education workflows as
 
 [Paper](https://arxiv.org/abs/2602.02509) · [GitHub](https://github.com/mraihan-gmu/CodeGuard) · [Model card](https://huggingface.co/md-nishat-008/PromptShield)
 
-![PromptShield — Input/output diagram](../assets/architectures/promptshield.svg)
+![PromptShield — Architecture reconstructed from Section 6](../assets/architectures/promptshield-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2602.02509)*
+*Architecture reconstructed from Section 6 · [Source](https://arxiv.org/abs/2602.02509)*
 
 <details>
 <summary>Details</summary>
@@ -626,8 +616,6 @@ PromptShield classifies user prompts for computer science education workflows as
 The model is used as a pre-filter for CS education prompts; its taxonomy includes academic integrity and harmful coding requests. The Hugging Face card reports argmax over logits and softmax confidence. Policy: a fixed three-class CS education taxonomy is learned in the weights. Calibration: not described in the sources.
 
 **License:** weights: apache-2.0.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 </details>
 
@@ -766,9 +754,9 @@ SIREN detects harmful prompts and responses from internal representations of lan
 
 [Paper](https://arxiv.org/abs/2604.18519) · [GitHub](https://github.com/CSSLab/SIREN)
 
-![SIREN — Input/output diagram](../assets/architectures/siren.svg)
+![SIREN — Figure 1 (PDF p. 2)](../assets/architectures/siren.png)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2604.18519)*
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2604.18519)*
 
 <details>
 <summary>Details</summary>
@@ -778,8 +766,6 @@ SIREN detects harmful prompts and responses from internal representations of lan
 SIREN operates as a plug-in over an underlying language model without modifying it. Policy: it detects harmfulness against the fixed safety labels used in its training and evaluation. Calibration: layer weights are selected using validation performance of layer-wise linear probes; no score calibration is described.
 
 **License:** code: Apache-2.0.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 </details>
 
@@ -818,9 +804,9 @@ TACIT, from Agent Safety From Within, is a lightweight detector for harmful agen
 
 [Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit)
 
-![TACIT — Figure 1 (PDF p. 2, panels A-C cropped from the PDF)](../assets/architectures/tacit.png)
+![TACIT — Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview)](../assets/architectures/tacit.png)
 
-*Figure 1 (PDF p. 2, panels A-C cropped from the PDF) · [Source](https://arxiv.org/abs/2609.33039)*
+*Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview) · [Source](https://arxiv.org/abs/2609.33039)*
 
 <details>
 <summary>Details</summary>

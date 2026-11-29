@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="360" viewBox="0 0 1370 360" role="img" aria-labelledby="title desc">
+<title id="title">Kanana Safeguard architecture</title>
+<desc id="desc">Source-based reconstruction. Official Kakao Kanana Safeguard model card: Kanana 8B-based harmful-content detector for utterances by user or assistant; classification is returned as a single token, &lt;SAFE&gt; or &lt;UNSAFE-S4&gt;, where S4 is a risk-category code. Kakao announcement identifies its purpose as classifying harmful user prompts and AI responses.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1370" height="360" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Kanana Safeguard</text>
+<polyline points="265.0,194.0 317.5,194.0 317.5,194.0 370.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="600.0,194.0 660.0,194.0 660.0,194.0 720.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="970.0,194.0 1025.0,194.0 1025.0,194.0 1080.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="150" width="230" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="150.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Conversation utterance</text>
+<text x="150.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(user or assistant)</text>
+<polygon points="434.4,156 535.6,156 592,186 378,186" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="485.0" y="209" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Kanana 8B</text>
+<text x="485.0" y="227" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">causal decoder</text>
+<rect x="720" y="150" width="250" height="88" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="845.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Generated single-token</text>
+<text x="845.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">classification</text>
+<rect x="1080" y="150" width="230" height="88" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1195.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">&lt;SAFE&gt; or</text>
+<text x="1195.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">&lt;UNSAFE-S4&gt;</text>
+</g></svg>

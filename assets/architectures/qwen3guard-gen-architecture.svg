@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1570" height="360" viewBox="0 0 1570 360" role="img" aria-labelledby="title desc">
+<title id="title">Qwen3Guard-Gen architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2510.14276, Section 3.1 and Figure 2: instruction-tuned Qwen3 foundation models are supervised-fine-tuned for generative moderation; instructions include task definition, safety policies/categories, dialogue context and output formatting, with refusal criteria for response assessment; output includes a safety assessment and category (plus refusal indicator for response assessment).</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1570" height="360" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Qwen3Guard-Gen</text>
+<polyline points="260.0,194.0 455.0,194.0 455.0,194.0 650.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="570.0,194.0 610.0,194.0 610.0,194.0 650.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="900.0,194.0 950.0,194.0 950.0,194.0 1000.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1210.0,194.0 1245.0,194.0 1245.0,194.0 1280.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="150" width="230" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="145.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt or response</text>
+<text x="145.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ dialogue context</text>
+<rect x="320" y="150" width="250" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="445.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Task + policy + categories</text>
+<text x="445.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ format requirements</text>
+<polygon points="720.0,156 830.0,156 892,186 658,186" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="775.0" y="209" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Instruction-tuned Qwen3</text>
+<text x="775.0" y="227" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ moderation SFT</text>
+<rect x="1000" y="150" width="210" height="88" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="1105.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Generative safety</text>
+<text x="1105.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">assessment</text>
+<rect x="1280" y="150" width="225" height="88" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1392.5" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safe / controversial / unsafe</text>
+<text x="1392.5" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ category</text>
+</g></svg>

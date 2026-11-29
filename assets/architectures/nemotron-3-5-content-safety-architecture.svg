@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="410" viewBox="0 0 1460 410" role="img" aria-labelledby="title desc">
+<title id="title">Nemotron 3.5 Content Safety Moderator architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2608.27548, Sections 1 and 3 describe a 4B vision-language moderator jointly classifying prompts, images, and responses, taking custom policies at inference, returning direct labels or optional concise reasoning traces with violated categories. Figure 1 is a capability overview, not an internal architecture; the diagram therefore shows only the documented model-level path.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1460" height="410" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Nemotron 3.5 Content Safety Moderator</text>
+<polyline points="255.0,194.0 422.5,194.0 422.5,194.0 590.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="500.0,194.0 545.0,194.0 545.0,194.0 590.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="835.0,194.0 882.5,194.0 882.5,194.0 930.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1135.0,194.0 1172.5,194.0 1172.5,194.0 1210.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1135.0,194.0 1172.5,194.0 1172.5,294.0 1210.0,294.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="150" width="225" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="142.5" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt / response</text>
+<text x="142.5" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ optional image</text>
+<rect x="300" y="150" width="200" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="400.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Optional custom</text>
+<text x="400.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">policy</text>
+<polygon points="598,156 827,156 766.4,186 658.6,186" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="712.5" y="209" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">4B vision-language</text>
+<text x="712.5" y="227" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">moderator</text>
+<rect x="930" y="150" width="205" height="88" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1032.5" y="199.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety assessment</text>
+<rect x="1210" y="150" width="155" height="88" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1287.5" y="199.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety label</text>
+<rect x="1210" y="250" width="205" height="88" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1312.5" y="290.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Optional reasoning</text>
+<text x="1312.5" y="308.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">trace + categories</text>
+</g></svg>

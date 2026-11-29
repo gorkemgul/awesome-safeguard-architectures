@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+<title id="title">NVIDIA Nemotron Safety Guard architecture</title>
+<desc id="desc">Source-based reconstruction. Official NVIDIA model card, Model Architecture, Input, Output, and Prompt Format sections: Llama-3.1-8B-Instruct, policy-instruction input, generated JSON with safe/unsafe and violated categories.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="410" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">NVIDIA Nemotron Safety Guard</text>
+<polyline points="245.0,226.0 265.0,226.0 265.0,226.0 285.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="505.0,226.0 525.0,226.0 525.0,226.0 545.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="765.0,226.0 785.0,226.0 785.0,226.0 805.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="25" y="185" width="220" height="82" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="135.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt / response</text>
+<text x="135.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ policy instruction</text>
+<rect x="285" y="185" width="220" height="82" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="395.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Llama-3.1-8B-Instruct</text>
+<text x="395.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">LoRA-tuned decoder</text>
+<rect x="545" y="185" width="220" height="82" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="655.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">JSON text</text>
+<text x="655.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">generative readout</text>
+<rect x="805" y="185" width="220" height="82" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="915.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safe / unsafe</text>
+<text x="915.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ policy categories</text>
+</g></svg>

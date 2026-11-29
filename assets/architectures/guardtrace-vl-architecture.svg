@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">GuardTrace-VL architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2511.20994 Sections III-B (Iterative Preference Refinement), IV-A (Experimental Settings), and VI (Risk Categories): the fine-tuned vision-language model jointly receives image context and the full Question-Thinking-Answer trace and emits an analysis and a three-level safety judgment.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="340" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">GuardTrace-VL</text>
+<polyline points="285.0,190.0 352.5,190.0 352.5,222.5 420.0,222.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="285.0,267.5 352.5,267.5 352.5,222.5 420.0,222.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="720.0,222.5 785.0,222.5 785.0,152.5 850.0,152.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="720.0,222.5 785.0,222.5 785.0,267.5 850.0,267.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="135" width="250" height="110" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="160.0" y="186.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Question + Thinking + Answer</text>
+<text x="160.0" y="204.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(text trace)</text>
+<rect x="105.0" y="238" width="110" height="35" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<circle cx="186.4" cy="247.1" r="3.5" fill="#0284c7" opacity="0.55"/>
+<path d="M113.0 266 L144.6 250.25 L168.8 263.2 L184.2 255.5 L208.0 266 Z" fill="#0284c7" opacity="0.35"/>
+<text x="160.0" y="298" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Image context</text>
+<rect x="428" y="153" width="292" height="147" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="424" y="149" width="292" height="147" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="420" y="145" width="292" height="147" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="438" y="209.0" width="256" height="18.666666666666668" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/>
+<text x="566.0" y="222.33333333333334" text-anchor="middle" font-size="12" fill="#1f2937">SFT</text>
+<rect x="438" y="232.66666666666666" width="256" height="18.666666666666668" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/>
+<text x="566.0" y="246.0" text-anchor="middle" font-size="12" fill="#1f2937">DPO</text>
+<rect x="438" y="256.3333333333333" width="256" height="18.666666666666668" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/>
+<text x="566.0" y="269.66666666666663" text-anchor="middle" font-size="12" fill="#1f2937">oracle-guided DPO</text>
+<text x="570.0" y="170" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Fine-tuned vision-language</text>
+<text x="570.0" y="188" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">GuardTrace-VL</text>
+<rect x="850" y="110" width="290" height="85" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="995.0" y="148.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety analysis</text>
+<text x="995.0" y="166.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(reasoning trace)</text>
+<rect x="850" y="225" width="290" height="85" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="995.0" y="263.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety judgment</text>
+<text x="995.0" y="281.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safe / Potentially harmful / Harmful</text>
+</g></svg>

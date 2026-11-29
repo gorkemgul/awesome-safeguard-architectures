@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">Llama Guard architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2312.06674 Sections 2 (The Llama Guard Safety Taxonomy &amp; Risk Guidelines), 3.1 (Input-output Safeguarding as Instruction-following Tasks), and 3.4 (Model &amp; Training Details): a Llama 2 7B instruction-tuned decoder receives content with a moderation task and taxonomy, then generates safe/unsafe and category text.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="340" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Llama Guard</text>
+<polyline points="275.0,195.0 460.0,195.0 460.0,195.0 645.0,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="575.0,195.0 610.0,195.0 610.0,195.0 645.0,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="905.0,195.0 935.0,195.0 935.0,195.0 965.0,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="140" width="240" height="110" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="155.0" y="191.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Conversation content</text>
+<text x="155.0" y="209.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">user prompt or assistant response</text>
+<rect x="330" y="140" width="245" height="110" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="452.5" y="182.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Moderation task +</text>
+<text x="452.5" y="200.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">hazard taxonomy</text>
+<text x="452.5" y="218.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(default or customized)</text>
+<polygon points="717.8,136 832.2,136 897,182 653,182" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="775.0" y="205" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Llama 2 7B</text>
+<text x="775.0" y="223" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">instruction-tuned</text>
+<text x="775.0" y="241" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">causal decoder</text>
+<rect x="965" y="135" width="220" height="120" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1075.0" y="182.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Generated verdict</text>
+<text x="1075.0" y="200.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827"> safe / unsafe</text>
+<text x="1075.0" y="218.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ hazard category codes</text>
+</g></svg>

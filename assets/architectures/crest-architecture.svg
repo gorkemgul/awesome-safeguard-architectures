@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="360" viewBox="0 0 1300 360" role="img" aria-labelledby="title desc">
+<title id="title">CREST architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2512.02711, Section 3: translated safety data is used to fine-tune pretrained multilingual XLM-R with a binary classification head; Appendix B.1 documents XLM-RoBERTa Base and Large variants.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1300" height="360" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">CREST</text>
+<polyline points="215.0,194.0 252.5,194.0 252.5,194.0 290.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="525.0,194.0 587.5,194.0 587.5,194.0 650.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="880.0,194.0 955.0,194.0 955.0,194.0 1030.0,194.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="150" width="180" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="125.0" y="199.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Text to classify</text>
+<polygon points="298,156 517,156 459.2,186 355.8,186" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="407.5" y="209" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">XLM-RoBERTa</text>
+<text x="407.5" y="227" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">encoder</text>
+<rect x="650" y="150" width="230" height="88" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="765.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Binary classification</text>
+<text x="765.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">head</text>
+<rect x="1030" y="150" width="220" height="88" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1140.0" y="190.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safe / unsafe</text>
+<text x="1140.0" y="208.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">verdict</text>
+</g></svg>

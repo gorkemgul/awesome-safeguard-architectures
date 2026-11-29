@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**8 models · Reviewed 2026-11-29**
+**8 models · Reviewed 2026-11-30**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 

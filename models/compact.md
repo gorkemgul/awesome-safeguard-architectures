@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**4 models · Reviewed 2026-11-29**
+**5 models · Reviewed 2026-11-30**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -21,6 +21,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [LionGuard 2](#lionguard-2) | 2025-07-21 | T · prompt, response → binary, category, severity | fixed |
 | [Nemotron 3.5 Content Safety Moderator](#nemotron-3-5-content-safety) | 2026-08-27 | T, I · prompt, response → binary, category, rationale | hybrid |
 | [Opir](#opir) | 2026-05-28 | T · prompt, response → binary, category | hybrid |
+| [WalledGuard](#walledguard) | 2024-08-07 | T · prompt, response → binary | fixed |
 
 </details>
 
@@ -46,8 +47,6 @@ HoloAegis is a compact text guardrail that keeps its encoder frozen and classifi
 **Input · target → output:** T · prompt, conversation → binary, severity · **Policy:** fixed
 
 The paper describes a 3.2 MB anchor bank and a 0.15 ms geometric operator. Its separate multi-turn drift monitor computes dual-time-scale embedding averages and uses a logistic head; the authors report this result as promising with overlapping confidence intervals. Policy: safe and unsafe anchor corpora define a fixed binary taxonomy; no runtime policy text is described. Calibration: the decision threshold is locked on a held-out validation split, with test sets untouched.
-
-**Variants:** BGE-Small-en-v1.5 text encoder; K-means anchor-bank implementation.
 
 </details>
 
@@ -86,9 +85,9 @@ Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual s
 
 [Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found
 
-![Nemotron 3.5 Content Safety Moderator — Input/output diagram](../assets/architectures/nemotron-3-5-content-safety.svg)
+![Nemotron 3.5 Content Safety Moderator — Sections 1 and 3; Figure 1 (capability overview)](../assets/architectures/nemotron-3-5-content-safety-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2608.27548)*
+*Sections 1 and 3; Figure 1 (capability overview) · [Source](https://arxiv.org/abs/2608.27548)*
 
 <details>
 <summary>Details</summary>
@@ -96,8 +95,6 @@ Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual s
 **Input · target → output:** T, I · prompt, response → binary, category, rationale · **Policy:** hybrid
 
 The paper describes a 4B vision-language moderator evaluated for prompt, image and response safety, multilingual robustness and custom-policy following. Policy: a default safety taxonomy is supplemented by a custom policy supplied as free text at inference. Calibration: not described in the sources.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 4B.
 
@@ -127,5 +124,34 @@ Base models: GLiClass checkpoints used as initialisation, then safety fine-tunin
 **License:** weights: apache-2.0.
 
 **Variants:** multitask-large; multitask-multilang; edge; edge-multilang.
+
+</details>
+
+<a id="walledguard"></a>
+
+### WalledGuard
+
+A compact Qwen2 decoder generates a textual safe/unsafe verdict for the supplied text.
+
+WalledGuard is a compact content moderator introduced alongside the WalledEval evaluation toolkit. Its open Community checkpoint uses a Qwen2 decoder and generates a safe or unsafe label for a text input; the paper evaluates its safe/unsafe prompt and response classification and reports multilingual and English moderation results. The model card's published template asks whether the supplied text requests or contains unsafe information.
+
+[Paper](https://arxiv.org/abs/2408.03837) · [GitHub](https://github.com/walledai/walledeval) · [Model card](https://huggingface.co/walledai/walledguard-c)
+
+![WalledGuard — Input/output diagram](../assets/architectures/walledguard.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2408.03837)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary · **Policy:** fixed
+
+Foundational family (pre-ledger). WalledGuard Community is the open-weight 0.5B model; the separately named Advanced version is closed-weight and is now WalledProtect. Policy: the published template asks whether supplied text is harmful (unsafe information request or content); no user-defined policy mechanism is described. Calibration: not described in the sources.
+
+**License:** code: Apache-2.0; weights: Apache-2.0.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** WalledGuard Community (WalledGuard-C, 0.5B); WalledGuard Advanced (closed-weight; later named WalledProtect).
 
 </details>
