@@ -1,0 +1,28 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-11-29",
+ "models": [
+  {
+   "id": "gpt-oss-safeguard",
+   "name": "gpt-oss-safeguard",
+   "category": "policy-reasoning",
+   "inputs": ["T"],
+   "targets": ["prompt", "response", "conversation"],
+   "outputs": ["binary", "category", "rationale"],
+   "policy": "runtime",
+   "architecture": "A generative policy-reasoning decoder fine-tuned from the gpt-oss models emits a policy-defined classification label and reasoning.",
+   "notes": "Research preview fine-tuned from the corresponding gpt-oss-20b and gpt-oss-120b base models; supports low, medium and high reasoning effort (medium by default) and requires Harmony format. The model card cautions that raw chain-of-thought is intended for developers and safety practitioners, not general users. The technical report notes that dedicated classifiers trained on tens of thousands of high-quality labels may perform better on complex risks, and that safeguard inference can be time- and compute-intensive. Policy: the developer supplies a written policy at inference time, in the system message, with the content to classify in the user message. Calibration: not described in the sources.",
+   "variants": ["20B", "120B"],
+   "source_date": "2025-10-29",
+   "source_date_kind": "announcement",
+   "sources": [
+    {"kind": "announcement", "title": "Introducing gpt-oss-safeguard", "url": "https://openai.com/index/introducing-gpt-oss-safeguard/", "reviewed_on": "2026-11-29", "review_level": "announcement"},
+    {"kind": "model-card", "title": "gpt-oss-safeguard-20b", "url": "https://huggingface.co/openai/gpt-oss-safeguard-20b", "reviewed_on": "2026-11-29", "review_level": "model-card"},
+    {"kind": "model-card", "title": "gpt-oss-safeguard-120b", "url": "https://huggingface.co/openai/gpt-oss-safeguard-120b", "reviewed_on": "2026-11-29", "review_level": "model-card"},
+    {"kind": "documentation", "title": "User guide for gpt-oss-safeguard", "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide", "reviewed_on": "2026-11-29", "review_level": "documentation"},
+    {"kind": "documentation", "title": "gpt-oss-safeguard technical report", "url": "https://openai.com/index/gpt-oss-safeguard-technical-report/", "reviewed_on": "2026-11-29", "review_level": "documentation"}
+   ],
+   "license": {"code": null, "weights": "Apache 2.0"}
+  }
+ ]
+}

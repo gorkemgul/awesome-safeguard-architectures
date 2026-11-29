@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+work/
+
+# Local agent/tooling artifacts
+.superpowers/
+docs/superpowers/
+.claude/
+CLAUDE.md
