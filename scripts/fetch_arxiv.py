@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the pinned arXiv decision-model snapshot into data/decision-arxiv-daily.json.
+"""Fetch the pinned arXiv safeguard-model snapshot into data/safeguard-arxiv-daily.json.
 
 New papers are added as `pending` rows; existing screening decisions are kept. Rows that no
 longer appear in the query are kept too, so a refresh never silently drops reviewed papers.
@@ -20,10 +20,10 @@ from daily import API, MIN_DATE, snapshot_digest
 from net import get
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "data" / "decision-arxiv-daily.json"
+LEDGER = ROOT / "data" / "safeguard-arxiv-daily.json"
 ATOM = {"a": "http://www.w3.org/2005/Atom", "os": "http://a9.com/-/spec/opensearch/1.1/"}
 PAGE = 200
-TERMS = 'abs:"Jev" OR abs:"System One" OR abs:"typed decision" OR abs:"decision model" OR ti:"calibrated decision" OR abs:"systemone"'
+TERMS = 'abs:"guard model" OR abs:"safeguard" OR abs:"guardrail model" OR abs:"safety classifier" OR abs:"content moderation" OR abs:"policy-following" OR ti:"Guard"'
 
 
 def query_for(until):
