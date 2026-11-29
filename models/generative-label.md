@@ -98,9 +98,9 @@ AgentDoG is a family of diagnostic guardrails that classifies agent interaction 
 
 [Paper](https://arxiv.org/abs/2601.18491) · [GitHub](https://github.com/AI45Lab/AgentDoG)
 
-![AgentDoG — Architecture reconstructed from Sections 3.1 and 3.3](../assets/architectures/agentdog-architecture.svg)
+![AgentDoG — Architecture reconstructed from 2601.18491 Sections 2, 3.1 and 3.3 Sections 2–3.1, 3.3: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/agentdog-architecture.svg)
 
-*Architecture reconstructed from Sections 3.1 and 3.3 · [Source](https://arxiv.org/abs/2601.18491)*
+*Architecture reconstructed from 2601.18491 Sections 2, 3.1 and 3.3 Sections 2–3.1, 3.3: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2601.18491)*
 
 <details>
 <summary>Details</summary>
@@ -123,9 +123,9 @@ AprielGuard combines safety-risk moderation and adversarial-attack detection for
 
 [Paper](https://arxiv.org/abs/2512.20293) · GitHub: no author-linked repository found
 
-![AprielGuard — Source-based architecture diagram (Sections 4.1, 5.1-5.2, Appendix B)](../assets/architectures/aprielguard-architecture.svg)
+![AprielGuard — Source-based architecture diagram (2512)](../assets/architectures/aprielguard-architecture.svg)
 
-*Source-based architecture diagram (Sections 4.1, 5.1-5.2, Appendix B) · [Source](https://arxiv.org/abs/2512.20293)*
+*Source-based architecture diagram (2512) · [Source](https://arxiv.org/abs/2512.20293)*
 
 <details>
 <summary>Details</summary>
@@ -246,9 +246,9 @@ DT-Guard is a content safety guardrail trained with reasoning supervision and de
 
 [Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found
 
-![DT-Guard — Architecture reconstructed from the cited primary source](../assets/architectures/dt-guard-architecture.svg)
+![DT-Guard — Source-based architecture diagram (2607)](../assets/architectures/dt-guard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
+*Source-based architecture diagram (2607) · [Source](https://arxiv.org/abs/2607.06326)*
 
 <details>
 <summary>Details</summary>
@@ -271,9 +271,9 @@ ExpGuard is a family of LLM content moderators trained for harmful prompts and r
 
 [Paper](https://arxiv.org/abs/2603.02588) · [GitHub](https://github.com/brightjade/ExpGuard)
 
-![ExpGuard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/expguard-architecture.svg)
+![ExpGuard — arXiv:2603.02588 §3.3; Appendix D.1–D.2](../assets/architectures/expguard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2603.02588)*
+*arXiv:2603.02588 §3.3; Appendix D.1–D.2 · [Source](https://arxiv.org/abs/2603.02588)*
 
 <details>
 <summary>Details</summary>
@@ -346,9 +346,9 @@ GGuard (GemmaGuard) is a Gemma 3-12B moderation model for text prompts and respo
 
 [Paper](https://arxiv.org/abs/2601.03273) · GitHub: no author-linked repository found
 
-![GGuard (GemmaGuard) — 2601.03273 Sections 4.1, 5.1, Appendix A.1 and Section 7: the GGuard chat format embeds safety instructions and the 23-category taxonomy; Gemma 3 is QLoRA fine-tuned with its vision encoder frozen; JSON labels are generated, and the paper evaluates multimodal moderation.](../assets/architectures/gguard-architecture.svg)
+![GGuard (GemmaGuard) — arXiv:2601.03273 Sections 4.1, 5.2, 6 and Appendix A.1: multimodal input, prompt taxonomy, JSON readout, post-hoc calibration.](../assets/architectures/gguard-architecture.svg)
 
-*2601.03273 Sections 4.1, 5.1, Appendix A.1 and Section 7: the GGuard chat format embeds safety instructions and the 23-category taxonomy; Gemma 3 is QLoRA fine-tuned with its vision encoder frozen; JSON labels are generated, and the paper evaluates multimodal moderation. · [Source](https://arxiv.org/abs/2601.03273)*
+*arXiv:2601.03273 Sections 4.1, 5.2, 6 and Appendix A.1: multimodal input, prompt taxonomy, JSON readout, post-hoc calibration. · [Source](https://arxiv.org/abs/2601.03273)*
 
 <details>
 <summary>Details</summary>
@@ -394,9 +394,9 @@ GuardTrace-VL moderates the full question, reasoning trace, and answer produced 
 
 [Paper](https://arxiv.org/abs/2511.20994) · GitHub: no author-linked repository found
 
-![GuardTrace-VL — Source-based architecture diagram (Sections III-B and IV-A; risk labels in Section VI)](../assets/architectures/guardtrace-vl-architecture.svg)
+![GuardTrace-VL — arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.](../assets/architectures/guardtrace-vl-architecture.svg)
 
-*Source-based architecture diagram (Sections III-B and IV-A; risk labels in Section VI) · [Source](https://arxiv.org/abs/2511.20994)*
+*arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict. · [Source](https://arxiv.org/abs/2511.20994)*
 
 <details>
 <summary>Details</summary>
@@ -419,9 +419,9 @@ HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers
 
 [Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found
 
-![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](../assets/architectures/haloguard-architecture.svg)
+![HaloGuard 1.0 — Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/haloguard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
+*Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2607.02079)*
 
 <details>
 <summary>Details</summary>
@@ -523,9 +523,9 @@ Kanana Safeguard is Kakao’s Korean-focused guard model for detecting harmful u
 
 [Announcement](https://www.kakaocorp.com/page/detail/11568?lang=KOR) · [Model card](https://huggingface.co/kakaocorp/kanana-safeguard-8b)
 
-![Kanana Safeguard — Model card “모델 상세설명” (Model Description); Kakao announcement](../assets/architectures/kanana-safeguard-architecture.svg)
+![Kanana Safeguard — Official kakaocorp/kanana-safeguard-8b model card, Model Description and usage example: one-token classification and exact verdict format.](../assets/architectures/kanana-safeguard-architecture.svg)
 
-*Model card “모델 상세설명” (Model Description); Kakao announcement · [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b)*
+*Official kakaocorp/kanana-safeguard-8b model card, Model Description and usage example: one-token classification and exact verdict format. · [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b)*
 
 <details>
 <summary>Details</summary>
@@ -550,9 +550,9 @@ Llama Guard is an instruction-tuned language model designed to classify user pro
 
 [Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md)
 
-![Llama Guard — Source-based architecture diagram (Sections 2, 3.1 and 3.4)](../assets/architectures/llama-guard-architecture.svg)
+![Llama Guard — Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/llama-guard-architecture.svg)
 
-*Source-based architecture diagram (Sections 2, 3.1 and 3.4) · [Source](https://arxiv.org/abs/2312.06674)*
+*Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2312.06674)*
 
 <details>
 <summary>Details</summary>
@@ -625,9 +625,9 @@ NVIDIA Nemotron Safety Guard is a multilingual safeguard family for classifying 
 
 [Paper](https://arxiv.org/abs/2508.01710) · [Model card](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) · GitHub: no author-linked repository found
 
-![NVIDIA Nemotron Safety Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/nemotron-safety-guard-architecture.svg)
+![NVIDIA Nemotron Safety Guard — Official NVIDIA model card, Model Architecture, Input, Output and Prompt Format: LoRA modules, runtime taxonomy, generated JSON fields.](../assets/architectures/nemotron-safety-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)*
+*Official NVIDIA model card, Model Architecture, Input, Output and Prompt Format: LoRA modules, runtime taxonomy, generated JSON fields. · [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)*
 
 <details>
 <summary>Details</summary>
@@ -756,9 +756,9 @@ Qwen3Guard is a multilingual family with generative and streaming variants. The 
 
 [Paper](https://arxiv.org/abs/2510.14276)
 
-![Qwen3Guard-Gen — Section 3.1 “Generative Qwen3Guard”; Figure 2](../assets/architectures/qwen3guard-gen-architecture.svg)
+![Qwen3Guard-Gen — Source-based architecture diagram (2510)](../assets/architectures/qwen3guard-gen-architecture.svg)
 
-*Section 3.1 “Generative Qwen3Guard”; Figure 2 · [Source](https://arxiv.org/abs/2510.14276)*
+*Source-based architecture diagram (2510) · [Source](https://arxiv.org/abs/2510.14276)*
 
 <details>
 <summary>Details</summary>
@@ -806,9 +806,9 @@ Roblox Guard 1.0 is an instruction-tuned moderation model designed for input and
 
 [Paper](https://arxiv.org/abs/2512.05339) · [GitHub](https://github.com/Roblox/RobloxGuard-1.0)
 
-![Roblox Guard 1.0 — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/roblox-guard-1-architecture.svg)
+![Roblox Guard 1.0 — arXiv:2512.05339 Sections 4–5 and 7: taxonomy-conditioned prompt/response moderation; LoRA-tuned Llama base and generated rationale/category.](../assets/architectures/roblox-guard-1-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2512.05339)*
+*arXiv:2512.05339 Sections 4–5 and 7: taxonomy-conditioned prompt/response moderation; LoRA-tuned Llama base and generated rationale/category. · [Source](https://arxiv.org/abs/2512.05339)*
 
 <details>
 <summary>Details</summary>
@@ -852,9 +852,9 @@ SALMONN-Guard is an audio-aware safety model that examines speech, non-speech au
 
 [Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found
 
-![SALMONN-Guard — Architecture reconstructed from Sections 4.2–4.3](../assets/architectures/salmonn-guard-architecture.svg)
+![SALMONN-Guard — Architecture reconstructed from 2511.10222 Sections 4.2–4.3 and Appendix D Sections 4.2–4.3 and Appendix D: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/salmonn-guard-architecture.svg)
 
-*Architecture reconstructed from Sections 4.2–4.3 · [Source](https://arxiv.org/abs/2511.10222)*
+*Architecture reconstructed from 2511.10222 Sections 4.2–4.3 and Appendix D Sections 4.2–4.3 and Appendix D: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2511.10222)*
 
 <details>
 <summary>Details</summary>
@@ -900,9 +900,9 @@ SEA-Guard is a multilingual safeguard family trained for Southeast Asian cultura
 
 [Paper](https://arxiv.org/abs/2602.01618) · GitHub: no author-linked repository found
 
-![SEA-Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/sea-guard-architecture.svg)
+![SEA-Guard — Source-based architecture diagram (2602)](../assets/architectures/sea-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2602.01618)*
+*Source-based architecture diagram (2602) · [Source](https://arxiv.org/abs/2602.01618)*
 
 <details>
 <summary>Details</summary>
@@ -925,9 +925,9 @@ SentGuard moderates generated responses at sentence boundaries while the target 
 
 [Paper](https://arxiv.org/abs/2606.02041) · GitHub: no author-linked repository found
 
-![SentGuard — 2606.02041 Sections 3.1, 3.3 and Appendix B.1; inference decision equation (5): the target LLM streams sentence chunks into a waiting buffer, while the Qwen3-4B-Instruct-2507 LoRA guard evaluates prompt and response prefixes and a threshold decision releases or blocks/revises chunks.](../assets/architectures/sentguard-architecture.svg)
+![SentGuard — arXiv:2606.02041 §§3.1, 3.3, Appendix B.1–B.2, Eq. (5)](../assets/architectures/sentguard-architecture.svg)
 
-*2606.02041 Sections 3.1, 3.3 and Appendix B.1; inference decision equation (5): the target LLM streams sentence chunks into a waiting buffer, while the Qwen3-4B-Instruct-2507 LoRA guard evaluates prompt and response prefixes and a threshold decision releases or blocks/revises chunks. · [Source](https://arxiv.org/abs/2606.02041)*
+*arXiv:2606.02041 §§3.1, 3.3, Appendix B.1–B.2, Eq. (5) · [Source](https://arxiv.org/abs/2606.02041)*
 
 <details>
 <summary>Details</summary>
@@ -1052,9 +1052,9 @@ WildGuard is a multi-task moderation model evaluated for prompt harmfulness, res
 
 [Paper](https://arxiv.org/abs/2406.18495)
 
-![WildGuard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/wildguard-architecture.svg)
+![WildGuard — Architecture reconstructed from 2406.18495 Sections 3.3 and Appendix B Sections 3.3 and Appendix B: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/wildguard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2406.18495)*
+*Architecture reconstructed from 2406.18495 Sections 3.3 and Appendix B Sections 3.3 and Appendix B: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2406.18495)*
 
 <details>
 <summary>Details</summary>
@@ -1075,9 +1075,9 @@ X-Guard is a multilingual content moderation agent. Its pipeline routes multilin
 
 [Paper](https://arxiv.org/abs/2504.08848)
 
-![X-Guard — Source-based architecture diagram (Section 3 and Appendix A.3)](../assets/architectures/x-guard-architecture.svg)
+![X-Guard — Source-based architecture diagram (2504)](../assets/architectures/x-guard-architecture.svg)
 
-*Source-based architecture diagram (Section 3 and Appendix A.3) · [Source](https://arxiv.org/abs/2504.08848)*
+*Source-based architecture diagram (2504) · [Source](https://arxiv.org/abs/2504.08848)*
 
 <details>
 <summary>Details</summary>

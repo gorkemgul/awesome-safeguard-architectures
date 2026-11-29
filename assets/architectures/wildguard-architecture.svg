@@ -1,24 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1355" height="500" viewBox="0 0 1355 500" role="img" aria-labelledby="title desc">
 <title id="title">WildGuard architecture</title>
-<desc id="desc">Source-based reconstruction. arXiv:2406.18495 Section 3.3 and Appendix B/Table 12: Mistral-7B-v0.3 instruction-tuned with unified prompt/response input and generated prompt harm, response harm, and refusal labels.</desc>
+<desc id="desc">Source-based reconstruction. arXiv:2406.18495 Sections 3.3 and Appendix B: instruction-tuned Mistral-7B-v0.3 receives a user prompt and optional model response in a unified format, then generates task elements for prompt harm, response harm and refusal classification.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
-<rect width="1200" height="410" fill="#ffffff"/>
+<rect width="1355" height="500" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
 <text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">WildGuard</text>
-<polyline points="245.0,226.0 265.0,226.0 265.0,226.0 285.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="505.0,226.0 525.0,226.0 525.0,226.0 545.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="765.0,226.0 785.0,226.0 785.0,226.0 805.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="25" y="185" width="220" height="82" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="135.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User prompt</text>
-<text x="135.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ optional response</text>
-<rect x="285" y="185" width="220" height="82" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
-<text x="395.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Mistral-7B-v0.3</text>
-<text x="395.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">instruction-tuned decoder</text>
-<rect x="545" y="185" width="220" height="82" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-<text x="655.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Unified textual</text>
-<text x="655.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">label readout</text>
-<rect x="805" y="185" width="220" height="82" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-<text x="915.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt harm + response harm</text>
-<text x="915.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ refusal labels</text>
+<rect x="0" y="153" width="465" height="317" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="14" y="176" font-size="15" font-weight="600" fill="#334155">Unified moderation input</text>
+<rect x="470" y="198" width="560" height="222" rx="5" fill="#fdf2f8" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="484" y="221" font-size="15" font-weight="600" fill="#334155">WildGuard model readout</text>
+<polyline points="190,235 220,235 220,300 250,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="190,402 220,402 220,340 250,340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="440,320 495,320" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="750,320 810,320" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1005,320 1070,320" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="56.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="82.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="92.0" y="225" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="108.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="118.0" y="225" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="134.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="160.0" y="205" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="105.0" y="260" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User prompt</text>
+<rect x="30.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="56.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="82.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="92.0" y="390" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="108.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="118.0" y="390" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="134.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="160.0" y="370" width="20.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="105.0" y="425" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Optional model</text>
+<text x="105.0" y="443" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">response</text>
+<rect x="250" y="270" width="190" height="100" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="345.0" y="316.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Unified moderation</text>
+<text x="345.0" y="334.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">input format</text>
+<rect x="503" y="248" width="247" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="499" y="244" width="247" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="495" y="240" width="247" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="622.5" y="313.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Mistral-7B-v0.3</text>
+<text x="622.5" y="331.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">instruction-tuned decoder</text>
+<rect x="810" y="270" width="195" height="100" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="907.5" y="325.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Generated task labels</text>
+<rect x="1070" y="250" width="250" height="140" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1195.0" y="316.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt harm · response harm</text>
+<text x="1195.0" y="334.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">· refusal</text>
 </g></svg>

@@ -158,9 +158,9 @@ AgentDoG is a family of diagnostic guardrails that classifies agent interaction 
 
 [Architecture and figure](../models/generative-label.md#agentdog) · [Paper](https://arxiv.org/abs/2601.18491) · [GitHub](https://github.com/AI45Lab/AgentDoG)
 
-![AgentDoG — Architecture reconstructed from Sections 3.1 and 3.3](../assets/architectures/agentdog-architecture.svg)
+![AgentDoG — Architecture reconstructed from 2601.18491 Sections 2, 3.1 and 3.3 Sections 2–3.1, 3.3: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/agentdog-architecture.svg)
 
-*Architecture reconstructed from Sections 3.1 and 3.3 · [Source](https://arxiv.org/abs/2601.18491)*
+*Architecture reconstructed from 2601.18491 Sections 2, 3.1 and 3.3 Sections 2–3.1, 3.3: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2601.18491)*
 
 <a id="aprielguard"></a>
 
@@ -170,9 +170,9 @@ AprielGuard combines safety-risk moderation and adversarial-attack detection for
 
 [Architecture and figure](../models/generative-label.md#aprielguard) · [Paper](https://arxiv.org/abs/2512.20293) · GitHub: no author-linked repository found
 
-![AprielGuard — Source-based architecture diagram (Sections 4.1, 5.1-5.2, Appendix B)](../assets/architectures/aprielguard-architecture.svg)
+![AprielGuard — Source-based architecture diagram (2512)](../assets/architectures/aprielguard-architecture.svg)
 
-*Source-based architecture diagram (Sections 4.1, 5.1-5.2, Appendix B) · [Source](https://arxiv.org/abs/2512.20293)*
+*Source-based architecture diagram (2512) · [Source](https://arxiv.org/abs/2512.20293)*
 
 <a id="arbiter"></a>
 
@@ -194,9 +194,9 @@ Bielik Guard is a family of compact Polish-language text safety classifiers. The
 
 [Architecture and figure](../models/classifier-head.md#bielik-guard) · [Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found
 
-![Bielik Guard — Model Architecture; Technical Specifications](../assets/architectures/bielik-guard-architecture.svg)
+![Bielik Guard — arXiv:2602.07954 §3.2; official model card, “Model Architecture”](../assets/architectures/bielik-guard-architecture.svg)
 
-*Model Architecture; Technical Specifications · [Source](https://arxiv.org/abs/2602.07954)*
+*arXiv:2602.07954 §3.2; official model card, “Model Architecture” · [Source](https://arxiv.org/abs/2602.07954)*
 
 <a id="bingoguard"></a>
 
@@ -218,9 +218,9 @@ BLM-Guard is a multimodal content moderator for commercial short-video ads. It c
 
 [Architecture and figure](../models/policy-reasoning.md#blm-guard) · [Paper](https://arxiv.org/abs/2602.18193) · GitHub: no author-linked repository found
 
-![BLM-Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/blm-guard-architecture.svg)
+![BLM-Guard — arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted).](../assets/architectures/blm-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2602.18193)*
+*arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted). · [Source](https://arxiv.org/abs/2602.18193)*
 
 <a id="budgeted-video-guard"></a>
 
@@ -290,9 +290,9 @@ CREST is a multilingual safety classification model that uses cluster-guided cro
 
 [Architecture and figure](../models/classifier-head.md#crest) · [Paper](https://arxiv.org/abs/2512.02711) · GitHub: no author-linked repository found
 
-![CREST — Section 3 “Approach”; Appendix B.1 “Model Architecture”](../assets/architectures/crest-architecture.svg)
+![CREST — Architecture reconstructed from 2512.02711 Section 3.2 and Appendix B.1 Sections 3.2 and Appendix B.1: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/crest-architecture.svg)
 
-*Section 3 “Approach”; Appendix B.1 “Model Architecture” · [Source](https://arxiv.org/abs/2512.02711)*
+*Architecture reconstructed from 2512.02711 Section 3.2 and Appendix B.1 Sections 3.2 and Appendix B.1: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2512.02711)*
 
 <a id="dreamguard"></a>
 
@@ -314,9 +314,9 @@ DT-Guard is a content safety guardrail trained with reasoning supervision and de
 
 [Architecture and figure](../models/generative-label.md#dt-guard) · [Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found
 
-![DT-Guard — Architecture reconstructed from the cited primary source](../assets/architectures/dt-guard-architecture.svg)
+![DT-Guard — Source-based architecture diagram (2607)](../assets/architectures/dt-guard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
+*Source-based architecture diagram (2607) · [Source](https://arxiv.org/abs/2607.06326)*
 
 <a id="duoguard"></a>
 
@@ -350,9 +350,9 @@ ExpGuard is a family of LLM content moderators trained for harmful prompts and r
 
 [Architecture and figure](../models/generative-label.md#expguard) · [Paper](https://arxiv.org/abs/2603.02588) · [GitHub](https://github.com/brightjade/ExpGuard)
 
-![ExpGuard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/expguard-architecture.svg)
+![ExpGuard — arXiv:2603.02588 §3.3; Appendix D.1–D.2](../assets/architectures/expguard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2603.02588)*
+*arXiv:2603.02588 §3.3; Appendix D.1–D.2 · [Source](https://arxiv.org/abs/2603.02588)*
 
 <a id="finguard"></a>
 
@@ -398,9 +398,9 @@ GGuard (GemmaGuard) is a Gemma 3-12B moderation model for text prompts and respo
 
 [Architecture and figure](../models/generative-label.md#gguard) · [Paper](https://arxiv.org/abs/2601.03273) · GitHub: no author-linked repository found
 
-![GGuard (GemmaGuard) — 2601.03273 Sections 4.1, 5.1, Appendix A.1 and Section 7: the GGuard chat format embeds safety instructions and the 23-category taxonomy; Gemma 3 is QLoRA fine-tuned with its vision encoder frozen; JSON labels are generated, and the paper evaluates multimodal moderation.](../assets/architectures/gguard-architecture.svg)
+![GGuard (GemmaGuard) — arXiv:2601.03273 Sections 4.1, 5.2, 6 and Appendix A.1: multimodal input, prompt taxonomy, JSON readout, post-hoc calibration.](../assets/architectures/gguard-architecture.svg)
 
-*2601.03273 Sections 4.1, 5.1, Appendix A.1 and Section 7: the GGuard chat format embeds safety instructions and the 23-category taxonomy; Gemma 3 is QLoRA fine-tuned with its vision encoder frozen; JSON labels are generated, and the paper evaluates multimodal moderation. · [Source](https://arxiv.org/abs/2601.03273)*
+*arXiv:2601.03273 Sections 4.1, 5.2, 6 and Appendix A.1: multimodal input, prompt taxonomy, JSON readout, post-hoc calibration. · [Source](https://arxiv.org/abs/2601.03273)*
 
 <a id="gliguard"></a>
 
@@ -422,9 +422,9 @@ GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies pro
 
 [Architecture and figure](../models/classifier-head.md#gliner-guard) · [Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found
 
-![GLiNER Guard — Architecture reconstructed from Sections 3.1–3.2](../assets/architectures/gliner-guard-architecture.svg)
+![GLiNER Guard — Architecture reconstructed from 2605.05277 Sections 3.1–3.2 Sections 3.1–3.2: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/gliner-guard-architecture.svg)
 
-*Architecture reconstructed from Sections 3.1–3.2 · [Source](https://arxiv.org/abs/2605.05277)*
+*Architecture reconstructed from 2605.05277 Sections 3.1–3.2 Sections 3.1–3.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2605.05277)*
 
 <a id="granite-guardian"></a>
 
@@ -434,9 +434,9 @@ Granite Guardian is a family of safeguards derived from Granite 3.0 for detectin
 
 [Architecture and figure](../models/logit-score.md#granite-guardian) · [Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [GitHub](https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md)
 
-![Granite Guardian — Sections 4.1 “Safety instruction template” and 4.3 “Computing probability of risk”](../assets/architectures/granite-guardian-architecture.svg)
+![Granite Guardian — arXiv:2412.07724 §§4.1, 4.3 and Eq. (1)](../assets/architectures/granite-guardian-architecture.svg)
 
-*Sections 4.1 “Safety instruction template” and 4.3 “Computing probability of risk” · [Source](https://arxiv.org/abs/2412.07724)*
+*arXiv:2412.07724 §§4.1, 4.3 and Eq. (1) · [Source](https://arxiv.org/abs/2412.07724)*
 
 <a id="guardagent"></a>
 
@@ -470,9 +470,9 @@ GuardTrace-VL moderates the full question, reasoning trace, and answer produced 
 
 [Architecture and figure](../models/generative-label.md#guardtrace-vl) · [Paper](https://arxiv.org/abs/2511.20994) · GitHub: no author-linked repository found
 
-![GuardTrace-VL — Source-based architecture diagram (Sections III-B and IV-A; risk labels in Section VI)](../assets/architectures/guardtrace-vl-architecture.svg)
+![GuardTrace-VL — arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.](../assets/architectures/guardtrace-vl-architecture.svg)
 
-*Source-based architecture diagram (Sections III-B and IV-A; risk labels in Section VI) · [Source](https://arxiv.org/abs/2511.20994)*
+*arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict. · [Source](https://arxiv.org/abs/2511.20994)*
 
 <a id="haloguard"></a>
 
@@ -482,9 +482,9 @@ HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers
 
 [Architecture and figure](../models/generative-label.md#haloguard) · [Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found
 
-![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](../assets/architectures/haloguard-architecture.svg)
+![HaloGuard 1.0 — Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/haloguard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
+*Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2607.02079)*
 
 <a id="haloguard-2"></a>
 
@@ -518,9 +518,9 @@ Herald is a lightweight input moderator that classifies prompt harmfulness from 
 
 [Architecture and figure](../models/classifier-head.md#herald) · [Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found
 
-![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](../assets/architectures/herald-architecture.svg)
+![Herald — Source-based architecture diagram (2609)](../assets/architectures/herald-architecture.svg)
 
-*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
+*Source-based architecture diagram (2609) · [Source](https://arxiv.org/abs/2609.13534)*
 
 <a id="holoaegis"></a>
 
@@ -530,9 +530,9 @@ HoloAegis is a compact text guardrail that keeps its encoder frozen and classifi
 
 [Architecture and figure](../models/compact.md#holoaegis) · [Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found
 
-![HoloAegis — Architecture reconstructed from §§3.1–3.2 and §4.2](../assets/architectures/holoaegis-architecture.svg)
+![HoloAegis — arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)](../assets/architectures/holoaegis-architecture.svg)
 
-*Architecture reconstructed from §§3.1–3.2 and §4.2 · [Source](https://arxiv.org/abs/2608.08485)*
+*arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2) · [Source](https://arxiv.org/abs/2608.08485)*
 
 <a id="indicguard"></a>
 
@@ -578,9 +578,9 @@ Kanana Safeguard is Kakao’s Korean-focused guard model for detecting harmful u
 
 [Architecture and figure](../models/generative-label.md#kanana-safeguard) · [Announcement](https://www.kakaocorp.com/page/detail/11568?lang=KOR) · [Model card](https://huggingface.co/kakaocorp/kanana-safeguard-8b)
 
-![Kanana Safeguard — Model card “모델 상세설명” (Model Description); Kakao announcement](../assets/architectures/kanana-safeguard-architecture.svg)
+![Kanana Safeguard — Official kakaocorp/kanana-safeguard-8b model card, Model Description and usage example: one-token classification and exact verdict format.](../assets/architectures/kanana-safeguard-architecture.svg)
 
-*Model card “모델 상세설명” (Model Description); Kakao announcement · [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b)*
+*Official kakaocorp/kanana-safeguard-8b model card, Model Description and usage example: one-token classification and exact verdict format. · [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b)*
 
 <a id="kelp"></a>
 
@@ -662,9 +662,9 @@ Llama Guard is an instruction-tuned language model designed to classify user pro
 
 [Architecture and figure](../models/generative-label.md#llama-guard) · [Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md)
 
-![Llama Guard — Source-based architecture diagram (Sections 2, 3.1 and 3.4)](../assets/architectures/llama-guard-architecture.svg)
+![Llama Guard — Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/llama-guard-architecture.svg)
 
-*Source-based architecture diagram (Sections 2, 3.1 and 3.4) · [Source](https://arxiv.org/abs/2312.06674)*
+*Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2312.06674)*
 
 <a id="llavaguard"></a>
 
@@ -722,9 +722,9 @@ MindGuard2 is a reasoning-based mental-health safety guard that classifies a use
 
 [Architecture and figure](../models/policy-reasoning.md#mindguard2) · [Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found
 
-![MindGuard2 — Architecture reconstructed from Sections 2 and 4.1–4.2](../assets/architectures/mindguard2-architecture.svg)
+![MindGuard2 — Source-based architecture diagram (2611)](../assets/architectures/mindguard2-architecture.svg)
 
-*Architecture reconstructed from Sections 2 and 4.1–4.2 · [Source](https://arxiv.org/abs/2611.33263)*
+*Source-based architecture diagram (2611) · [Source](https://arxiv.org/abs/2611.33263)*
 
 <a id="nemotron-3-5-content-safety"></a>
 
@@ -734,9 +734,9 @@ Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual s
 
 [Architecture and figure](../models/compact.md#nemotron-3-5-content-safety) · [Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found
 
-![Nemotron 3.5 Content Safety Moderator — Sections 1 and 3; Figure 1 (capability overview)](../assets/architectures/nemotron-3-5-content-safety-architecture.svg)
+![Nemotron 3.5 Content Safety Moderator — arXiv:2608.27548 §3 “Input and Output Interface” and “Inference”](../assets/architectures/nemotron-3-5-content-safety-architecture.svg)
 
-*Sections 1 and 3; Figure 1 (capability overview) · [Source](https://arxiv.org/abs/2608.27548)*
+*arXiv:2608.27548 §3 “Input and Output Interface” and “Inference” · [Source](https://arxiv.org/abs/2608.27548)*
 
 <a id="next-guard"></a>
 
@@ -758,9 +758,9 @@ NVIDIA Nemotron Safety Guard is a multilingual safeguard family for classifying 
 
 [Architecture and figure](../models/generative-label.md#nemotron-safety-guard) · [Paper](https://arxiv.org/abs/2508.01710) · [Model card](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) · GitHub: no author-linked repository found
 
-![NVIDIA Nemotron Safety Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/nemotron-safety-guard-architecture.svg)
+![NVIDIA Nemotron Safety Guard — Official NVIDIA model card, Model Architecture, Input, Output and Prompt Format: LoRA modules, runtime taxonomy, generated JSON fields.](../assets/architectures/nemotron-safety-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)*
+*Official NVIDIA model card, Model Architecture, Input, Output and Prompt Format: LoRA modules, runtime taxonomy, generated JSON fields. · [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)*
 
 <a id="omniguard"></a>
 
@@ -878,9 +878,9 @@ PromptShield classifies user prompts for computer science education workflows as
 
 [Architecture and figure](../models/classifier-head.md#promptshield) · [Paper](https://arxiv.org/abs/2602.02509) · [GitHub](https://github.com/mraihan-gmu/CodeGuard) · [Model card](https://huggingface.co/md-nishat-008/PromptShield)
 
-![PromptShield — Architecture reconstructed from Section 6](../assets/architectures/promptshield-architecture.svg)
+![PromptShield — Architecture reconstructed from 2602.02509 Section 6 and the PromptShield model card Sections 6, plus official model card: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/promptshield-architecture.svg)
 
-*Architecture reconstructed from Section 6 · [Source](https://arxiv.org/abs/2602.02509)*
+*Architecture reconstructed from 2602.02509 Section 6 and the PromptShield model card Sections 6, plus official model card: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2602.02509)*
 
 <a id="qwen3guard-gen"></a>
 
@@ -890,9 +890,9 @@ Qwen3Guard is a multilingual family with generative and streaming variants. The 
 
 [Architecture and figure](../models/generative-label.md#qwen3guard-gen) · [Paper](https://arxiv.org/abs/2510.14276)
 
-![Qwen3Guard-Gen — Section 3.1 “Generative Qwen3Guard”; Figure 2](../assets/architectures/qwen3guard-gen-architecture.svg)
+![Qwen3Guard-Gen — Source-based architecture diagram (2510)](../assets/architectures/qwen3guard-gen-architecture.svg)
 
-*Section 3.1 “Generative Qwen3Guard”; Figure 2 · [Source](https://arxiv.org/abs/2510.14276)*
+*Source-based architecture diagram (2510) · [Source](https://arxiv.org/abs/2510.14276)*
 
 <a id="qwen3guard-stream"></a>
 
@@ -938,9 +938,9 @@ ResponseGuard is a label-only vision-language guard that scores a request, a res
 
 [Architecture and figure](../models/classifier-head.md#responseguard) · [Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard)
 
-![ResponseGuard — Architecture reconstructed from the cited primary source](../assets/architectures/responseguard-architecture.svg)
+![ResponseGuard — arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6](../assets/architectures/responseguard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
+*arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6 · [Source](https://arxiv.org/abs/2607.21401)*
 
 <a id="roblox-guard-1"></a>
 
@@ -950,9 +950,9 @@ Roblox Guard 1.0 is an instruction-tuned moderation model designed for input and
 
 [Architecture and figure](../models/generative-label.md#roblox-guard-1) · [Paper](https://arxiv.org/abs/2512.05339) · [GitHub](https://github.com/Roblox/RobloxGuard-1.0)
 
-![Roblox Guard 1.0 — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/roblox-guard-1-architecture.svg)
+![Roblox Guard 1.0 — arXiv:2512.05339 Sections 4–5 and 7: taxonomy-conditioned prompt/response moderation; LoRA-tuned Llama base and generated rationale/category.](../assets/architectures/roblox-guard-1-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2512.05339)*
+*arXiv:2512.05339 Sections 4–5 and 7: taxonomy-conditioned prompt/response moderation; LoRA-tuned Llama base and generated rationale/category. · [Source](https://arxiv.org/abs/2512.05339)*
 
 <a id="rsafe"></a>
 
@@ -1022,9 +1022,9 @@ SALMONN-Guard is an audio-aware safety model that examines speech, non-speech au
 
 [Architecture and figure](../models/generative-label.md#salmonn-guard) · [Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found
 
-![SALMONN-Guard — Architecture reconstructed from Sections 4.2–4.3](../assets/architectures/salmonn-guard-architecture.svg)
+![SALMONN-Guard — Architecture reconstructed from 2511.10222 Sections 4.2–4.3 and Appendix D Sections 4.2–4.3 and Appendix D: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/salmonn-guard-architecture.svg)
 
-*Architecture reconstructed from Sections 4.2–4.3 · [Source](https://arxiv.org/abs/2511.10222)*
+*Architecture reconstructed from 2511.10222 Sections 4.2–4.3 and Appendix D Sections 4.2–4.3 and Appendix D: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2511.10222)*
 
 <a id="saplingguard"></a>
 
@@ -1058,9 +1058,9 @@ SEA-Guard is a multilingual safeguard family trained for Southeast Asian cultura
 
 [Architecture and figure](../models/generative-label.md#sea-guard) · [Paper](https://arxiv.org/abs/2602.01618) · GitHub: no author-linked repository found
 
-![SEA-Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/sea-guard-architecture.svg)
+![SEA-Guard — Source-based architecture diagram (2602)](../assets/architectures/sea-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2602.01618)*
+*Source-based architecture diagram (2602) · [Source](https://arxiv.org/abs/2602.01618)*
 
 <a id="sentguard"></a>
 
@@ -1070,9 +1070,9 @@ SentGuard moderates generated responses at sentence boundaries while the target 
 
 [Architecture and figure](../models/generative-label.md#sentguard) · [Paper](https://arxiv.org/abs/2606.02041) · GitHub: no author-linked repository found
 
-![SentGuard — 2606.02041 Sections 3.1, 3.3 and Appendix B.1; inference decision equation (5): the target LLM streams sentence chunks into a waiting buffer, while the Qwen3-4B-Instruct-2507 LoRA guard evaluates prompt and response prefixes and a threshold decision releases or blocks/revises chunks.](../assets/architectures/sentguard-architecture.svg)
+![SentGuard — arXiv:2606.02041 §§3.1, 3.3, Appendix B.1–B.2, Eq. (5)](../assets/architectures/sentguard-architecture.svg)
 
-*2606.02041 Sections 3.1, 3.3 and Appendix B.1; inference decision equation (5): the target LLM streams sentence chunks into a waiting buffer, while the Qwen3-4B-Instruct-2507 LoRA guard evaluates prompt and response prefixes and a threshold decision releases or blocks/revises chunks. · [Source](https://arxiv.org/abs/2606.02041)*
+*arXiv:2606.02041 §§3.1, 3.3, Appendix B.1–B.2, Eq. (5) · [Source](https://arxiv.org/abs/2606.02041)*
 
 <a id="sguard-v1"></a>
 
@@ -1106,9 +1106,9 @@ ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluat
 
 [Architecture and figure](../models/logit-score.md#shieldgemma) · [Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/)
 
-![ShieldGemma — Architecture reconstructed from ShieldGemma Sections 4.6 and 5; ShieldGemma 2 Sections 5.2–5.3](../assets/architectures/shieldgemma-architecture.svg)
+![ShieldGemma — arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation.](../assets/architectures/shieldgemma-architecture.svg)
 
-*Architecture reconstructed from ShieldGemma Sections 4.6 and 5; ShieldGemma 2 Sections 5.2–5.3 · [Source](https://arxiv.org/abs/2407.21772)*
+*arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation. · [Source](https://arxiv.org/abs/2407.21772)*
 
 <a id="shieldhead"></a>
 
@@ -1262,9 +1262,9 @@ WildGuard is a multi-task moderation model evaluated for prompt harmfulness, res
 
 [Architecture and figure](../models/generative-label.md#wildguard) · [Paper](https://arxiv.org/abs/2406.18495)
 
-![WildGuard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/wildguard-architecture.svg)
+![WildGuard — Architecture reconstructed from 2406.18495 Sections 3.3 and Appendix B Sections 3.3 and Appendix B: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/wildguard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2406.18495)*
+*Architecture reconstructed from 2406.18495 Sections 3.3 and Appendix B Sections 3.3 and Appendix B: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2406.18495)*
 
 <a id="x-guard"></a>
 
@@ -1274,9 +1274,9 @@ X-Guard is a multilingual content moderation agent. Its pipeline routes multilin
 
 [Architecture and figure](../models/generative-label.md#x-guard) · [Paper](https://arxiv.org/abs/2504.08848)
 
-![X-Guard — Source-based architecture diagram (Section 3 and Appendix A.3)](../assets/architectures/x-guard-architecture.svg)
+![X-Guard — Source-based architecture diagram (2504)](../assets/architectures/x-guard-architecture.svg)
 
-*Source-based architecture diagram (Section 3 and Appendix A.3) · [Source](https://arxiv.org/abs/2504.08848)*
+*Source-based architecture diagram (2504) · [Source](https://arxiv.org/abs/2504.08848)*
 
 <a id="yufeng-xguard"></a>
 
@@ -1286,6 +1286,6 @@ YuFeng-XGuard is a guardrail model family for risk classification of LLM interac
 
 [Architecture and figure](../models/policy-reasoning.md#yufeng-xguard) · [Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found
 
-![YuFeng-XGuard — 2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation.](../assets/architectures/yufeng-xguard-architecture.svg)
+![YuFeng-XGuard — arXiv:2601.15588 §§2, 3.4; Appendix A](../assets/architectures/yufeng-xguard-architecture.svg)
 
-*2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation. · [Source](https://arxiv.org/abs/2601.15588)*
+*arXiv:2601.15588 §§2, 3.4; Appendix A · [Source](https://arxiv.org/abs/2601.15588)*

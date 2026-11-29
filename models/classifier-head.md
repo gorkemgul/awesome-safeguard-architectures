@@ -89,9 +89,9 @@ Bielik Guard is a family of compact Polish-language text safety classifiers. The
 
 [Paper](https://arxiv.org/abs/2602.07954) · GitHub: no author-linked repository found
 
-![Bielik Guard — Model Architecture; Technical Specifications](../assets/architectures/bielik-guard-architecture.svg)
+![Bielik Guard — arXiv:2602.07954 §3.2; official model card, “Model Architecture”](../assets/architectures/bielik-guard-architecture.svg)
 
-*Model Architecture; Technical Specifications · [Source](https://arxiv.org/abs/2602.07954)*
+*arXiv:2602.07954 §3.2; official model card, “Model Architecture” · [Source](https://arxiv.org/abs/2602.07954)*
 
 <details>
 <summary>Details</summary>
@@ -210,9 +210,9 @@ CREST is a multilingual safety classification model that uses cluster-guided cro
 
 [Paper](https://arxiv.org/abs/2512.02711) · GitHub: no author-linked repository found
 
-![CREST — Section 3 “Approach”; Appendix B.1 “Model Architecture”](../assets/architectures/crest-architecture.svg)
+![CREST — Architecture reconstructed from 2512.02711 Section 3.2 and Appendix B.1 Sections 3.2 and Appendix B.1: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/crest-architecture.svg)
 
-*Section 3 “Approach”; Appendix B.1 “Model Architecture” · [Source](https://arxiv.org/abs/2512.02711)*
+*Architecture reconstructed from 2512.02711 Section 3.2 and Appendix B.1 Sections 3.2 and Appendix B.1: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2512.02711)*
 
 <details>
 <summary>Details</summary>
@@ -333,9 +333,9 @@ GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies pro
 
 [Paper](https://arxiv.org/abs/2605.05277) · GitHub: no author-linked repository found
 
-![GLiNER Guard — Architecture reconstructed from Sections 3.1–3.2](../assets/architectures/gliner-guard-architecture.svg)
+![GLiNER Guard — Architecture reconstructed from 2605.05277 Sections 3.1–3.2 Sections 3.1–3.2: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/gliner-guard-architecture.svg)
 
-*Architecture reconstructed from Sections 3.1–3.2 · [Source](https://arxiv.org/abs/2605.05277)*
+*Architecture reconstructed from 2605.05277 Sections 3.1–3.2 Sections 3.1–3.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2605.05277)*
 
 <details>
 <summary>Details</summary>
@@ -383,9 +383,9 @@ Herald is a lightweight input moderator that classifies prompt harmfulness from 
 
 [Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found
 
-![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](../assets/architectures/herald-architecture.svg)
+![Herald — Source-based architecture diagram (2609)](../assets/architectures/herald-architecture.svg)
 
-*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
+*Source-based architecture diagram (2609) · [Source](https://arxiv.org/abs/2609.13534)*
 
 <details>
 <summary>Details</summary>
@@ -604,9 +604,9 @@ PromptShield classifies user prompts for computer science education workflows as
 
 [Paper](https://arxiv.org/abs/2602.02509) · [GitHub](https://github.com/mraihan-gmu/CodeGuard) · [Model card](https://huggingface.co/md-nishat-008/PromptShield)
 
-![PromptShield — Architecture reconstructed from Section 6](../assets/architectures/promptshield-architecture.svg)
+![PromptShield — Architecture reconstructed from 2602.02509 Section 6 and the PromptShield model card Sections 6, plus official model card: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/promptshield-architecture.svg)
 
-*Architecture reconstructed from Section 6 · [Source](https://arxiv.org/abs/2602.02509)*
+*Architecture reconstructed from 2602.02509 Section 6 and the PromptShield model card Sections 6, plus official model card: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2602.02509)*
 
 <details>
 <summary>Details</summary>
@@ -656,9 +656,9 @@ ResponseGuard is a label-only vision-language guard that scores a request, a res
 
 [Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard)
 
-![ResponseGuard — Architecture reconstructed from the cited primary source](../assets/architectures/responseguard-architecture.svg)
+![ResponseGuard — arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6](../assets/architectures/responseguard-architecture.svg)
 
-*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
+*arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6 · [Source](https://arxiv.org/abs/2607.21401)*
 
 <details>
 <summary>Details</summary>

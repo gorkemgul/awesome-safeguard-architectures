@@ -37,9 +37,9 @@ HoloAegis is a compact text guardrail that keeps its encoder frozen and classifi
 
 [Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found
 
-![HoloAegis — Architecture reconstructed from §§3.1–3.2 and §4.2](../assets/architectures/holoaegis-architecture.svg)
+![HoloAegis — arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)](../assets/architectures/holoaegis-architecture.svg)
 
-*Architecture reconstructed from §§3.1–3.2 and §4.2 · [Source](https://arxiv.org/abs/2608.08485)*
+*arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2) · [Source](https://arxiv.org/abs/2608.08485)*
 
 <details>
 <summary>Details</summary>
@@ -85,9 +85,9 @@ Nemotron 3.5 Content Safety Moderator is a compact multimodal and multilingual s
 
 [Paper](https://arxiv.org/abs/2608.27548) · GitHub: no author-linked repository found
 
-![Nemotron 3.5 Content Safety Moderator — Sections 1 and 3; Figure 1 (capability overview)](../assets/architectures/nemotron-3-5-content-safety-architecture.svg)
+![Nemotron 3.5 Content Safety Moderator — arXiv:2608.27548 §3 “Input and Output Interface” and “Inference”](../assets/architectures/nemotron-3-5-content-safety-architecture.svg)
 
-*Sections 1 and 3; Figure 1 (capability overview) · [Source](https://arxiv.org/abs/2608.27548)*
+*arXiv:2608.27548 §3 “Input and Output Interface” and “Inference” · [Source](https://arxiv.org/abs/2608.27548)*
 
 <details>
 <summary>Details</summary>

@@ -11,14 +11,14 @@ Source figures belong to their authors or publishers; see the [figure notice](FI
 | AdaGuard | [Figure 2 (overview of AdaGuard)](adaguard.png) | [Source](https://arxiv.org/abs/2609.34241) | [Original](https://arxiv.org/html/2609.34241v2/framework.png) |
 | ADTGuard | [Figure 1 (Overview of ADTGuard)](adtguard.png) | [Source](https://arxiv.org/abs/2610.36574) | [Original](https://arxiv.org/html/2610.36574v1/adtguard_architecture_paper.png) |
 | Aegis Guard | [Figure 1 (Aegis overview)](aegis-guard.png) | [Source](https://arxiv.org/abs/2404.05993) | [Original](https://arxiv.org/html/2404.05993v2/Figures/Aegis.png) |
-| AgentDoG | [Architecture reconstructed from Sections 3.1 and 3.3](agentdog-architecture.svg) | [Source](https://arxiv.org/abs/2601.18491) | Reconstructed from primary source |
+| AgentDoG | [Architecture reconstructed from 2601.18491 Sections 2, 3.1 and 3.3 Sections 2–3.1, 3.3: inference flow redrawn; training-only details and explanatory notes omitted.](agentdog-architecture.svg) | [Source](https://arxiv.org/abs/2601.18491) | Reconstructed from primary source |
 | Amazon Bedrock Guardrails | [Input/output diagram](amazon-bedrock-guardrails.svg) | [Source](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | Generated from catalog |
-| AprielGuard | [Source-based architecture diagram (Sections 4.1, 5.1-5.2, Appendix B)](aprielguard-architecture.svg) | [Source](https://arxiv.org/abs/2512.20293) | Reconstructed from primary source |
+| AprielGuard | [Source-based architecture diagram (2512)](aprielguard-architecture.svg) | [Source](https://arxiv.org/abs/2512.20293) | Reconstructed from primary source |
 | ARBITER | [Figure 2 (overview of dual-hypothesis reasoning guardrail)](arbiter.png) | [Source](https://arxiv.org/abs/2607.17575) | [Original](https://arxiv.org/html/2607.17575v3/method.png) |
 | Azure AI Content Safety | [Input/output diagram](azure-ai-content-safety.svg) | [Source](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview) | Generated from catalog |
-| Bielik Guard | [Model Architecture; Technical Specifications](bielik-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.07954) | Reconstructed from primary source |
+| Bielik Guard | [arXiv:2602.07954 §3.2; official model card, “Model Architecture”](bielik-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.07954) | Reconstructed from primary source |
 | BingoGuard | [Figure 1 (overview, PDF p. 2)](bingoguard.png) | [Source](https://arxiv.org/abs/2503.06550) | [Original](https://arxiv.org/pdf/2503.06550v1) |
-| BLM-Guard | [Source-based inference architecture reconstructed from the cited sections](blm-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.18193) | Reconstructed from primary source |
+| BLM-Guard | [arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted).](blm-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.18193) | Reconstructed from primary source |
 | Budgeted Safety Verification | [Figure 1 (PDF p. 2)](budgeted-video-guard.png) | [Source](https://arxiv.org/abs/2611.27268) | [Original](https://arxiv.org/pdf/2611.27268v1) |
 | Check Point AI Guardrails (Lakera Guard API) | [Input/output diagram](lakera-guard.svg) | [Source](https://docs.lakera.ai/docs/content-moderation) | Generated from catalog |
 | CHILLGuard | [Figure 2](chillguard.png) | [Source](https://arxiv.org/abs/2606.15396) | [Original](https://arxiv.org/html/2606.15396v2/Training_Framework.png) |
@@ -26,51 +26,51 @@ Source figures belong to their authors or publishers; see the [figure notice](FI
 | CoLaGuard | [Figure 1](colaguard.png) | [Source](https://arxiv.org/abs/2605.29068) | [Original](https://arxiv.org/html/2605.29068v2/colaguard_emnlp_figure_5-23.png) |
 | Conditional Semantic Trajectory Interception (CSTI) | [Figure 2](csti.png) | [Source](https://arxiv.org/abs/2610.26452) | [Original](https://arxiv.org/html/2610.26452v1/fig2.png) |
 | Constitutional Classifiers | [Figure 1 (system overview)](constitutional-classifiers.png) | [Source](https://arxiv.org/abs/2501.18837) | [Original](https://arxiv.org/html/2501.18837v1/figures/cc-chart01h-paper.jpg) |
-| CREST | [Section 3 “Approach”; Appendix B.1 “Model Architecture”](crest-architecture.svg) | [Source](https://arxiv.org/abs/2512.02711) | Reconstructed from primary source |
+| CREST | [Architecture reconstructed from 2512.02711 Section 3.2 and Appendix B.1 Sections 3.2 and Appendix B.1: inference flow redrawn; training-only details and explanatory notes omitted.](crest-architecture.svg) | [Source](https://arxiv.org/abs/2512.02711) | Reconstructed from primary source |
 | DreamGuard | [Figure 1 (DreamGuard overview)](dreamguard.png) | [Source](https://arxiv.org/abs/2608.05695) | [Original](https://arxiv.org/html/2608.05695v1/overview.png) |
-| DT-Guard | [Architecture reconstructed from the cited primary source](dt-guard-architecture.svg) | [Source](https://arxiv.org/abs/2607.06326) | Reconstructed from primary source |
+| DT-Guard | [Source-based architecture diagram (2607)](dt-guard-architecture.svg) | [Source](https://arxiv.org/abs/2607.06326) | Reconstructed from primary source |
 | DuoGuard | [Figure 3 (two-player training pipeline)](duoguard.png) | [Source](https://arxiv.org/abs/2502.05163v1) | [Original](https://arxiv.org/html/2502.05163v1/gen-guard-demo.png) |
 | DynaGuard | [Figure 1](dynaguard.png) | [Source](https://arxiv.org/abs/2509.02563) | [Original](https://arxiv.org/html/2509.02563v3/dynaguard_fig_wide.png) |
-| ExpGuard | [Source-based inference architecture reconstructed from the cited sections](expguard-architecture.svg) | [Source](https://arxiv.org/abs/2603.02588) | Reconstructed from primary source |
+| ExpGuard | [arXiv:2603.02588 §3.3; Appendix D.1–D.2](expguard-architecture.svg) | [Source](https://arxiv.org/abs/2603.02588) | Reconstructed from primary source |
 | FinGuard | [Figure 1](finguard.png) | [Source](https://arxiv.org/abs/2605.29427) | [Original](https://arxiv.org/html/2605.29427v1/main.png) |
 | FlexGuard | [Figure 3](flexguard.png) | [Source](https://arxiv.org/abs/2602.23636) | [Original](https://arxiv.org/html/2602.23636v3/framework.png) |
 | FreoStream | [Figure 2](freostream.png) | [Source](https://arxiv.org/abs/2606.13737) | [Original](https://arxiv.org/html/2606.13737v1/mainfigure.png) |
-| GGuard (GemmaGuard) | [2601.03273 Sections 4.1, 5.1, Appendix A.1 and Section 7: the GGuard chat format embeds safety instructions and the 23-category taxonomy; Gemma 3 is QLoRA fine-tuned with its vision encoder frozen; JSON labels are generated, and the paper evaluates multimodal moderation.](gguard-architecture.svg) | [Source](https://arxiv.org/abs/2601.03273) | Reconstructed from primary source |
+| GGuard (GemmaGuard) | [arXiv:2601.03273 Sections 4.1, 5.2, 6 and Appendix A.1: multimodal input, prompt taxonomy, JSON readout, post-hoc calibration.](gguard-architecture.svg) | [Source](https://arxiv.org/abs/2601.03273) | Reconstructed from primary source |
 | GLiGuard | [Figure 1](gliguard.png) | [Source](https://arxiv.org/abs/2605.07982) | [Original](https://arxiv.org/html/2605.07982v1/task_spec.png) |
-| GLiNER Guard | [Architecture reconstructed from Sections 3.1–3.2](gliner-guard-architecture.svg) | [Source](https://arxiv.org/abs/2605.05277) | Reconstructed from primary source |
+| GLiNER Guard | [Architecture reconstructed from 2605.05277 Sections 3.1–3.2 Sections 3.1–3.2: inference flow redrawn; training-only details and explanatory notes omitted.](gliner-guard-architecture.svg) | [Source](https://arxiv.org/abs/2605.05277) | Reconstructed from primary source |
 | Google Cloud Model Armor | [Input/output diagram](google-model-armor.svg) | [Source](https://docs.cloud.google.com/model-armor/overview) | Generated from catalog |
 | Google Cloud Natural Language moderateText | [Input/output diagram](google-cloud-natural-language-moderate-text.svg) | [Source](https://docs.cloud.google.com/natural-language/docs/moderating-text) | Generated from catalog |
-| gpt-oss-safeguard | [Architecture reconstructed from technical report Introduction and user guide](gpt-oss-safeguard-architecture.svg) | [Source](https://openai.com/index/gpt-oss-safeguard-technical-report/) | Reconstructed from primary source |
-| Granite Guardian | [Sections 4.1 “Safety instruction template” and 4.3 “Computing probability of risk”](granite-guardian-architecture.svg) | [Source](https://arxiv.org/abs/2412.07724) | Reconstructed from primary source |
+| gpt-oss-safeguard | [Source-based architecture diagram ( the post-trained gpt-oss model receives a developer-provided policy and content together, reasons under that policy, and returns a conclusion plus reasoning; developers decide how to use the result)](gpt-oss-safeguard-architecture.svg) | [Source](https://openai.com/index/gpt-oss-safeguard-technical-report/) | Reconstructed from primary source |
+| Granite Guardian | [arXiv:2412.07724 §§4.1, 4.3 and Eq. (1)](granite-guardian-architecture.svg) | [Source](https://arxiv.org/abs/2412.07724) | Reconstructed from primary source |
 | GuardAgent | [Figure 1 (system overview)](guardagent.png) | [Source](https://arxiv.org/abs/2406.09187) | [Original](https://arxiv.org/html/2406.09187v3/figures/figure1_v5.png) |
 | GuardReasoner | [Figure 2 (GuardReasoner-VL training pipeline overview)](guardreasoner.png) | [Source](https://arxiv.org/abs/2505.11049) | [Original](https://arxiv.org/html/2505.11049v1/1_over_view_2.png) |
-| GuardTrace-VL | [Source-based architecture diagram (Sections III-B and IV-A; risk labels in Section VI)](guardtrace-vl-architecture.svg) | [Source](https://arxiv.org/abs/2511.20994) | Reconstructed from primary source |
-| HaloGuard 1.0 | [Architecture reconstructed from the cited primary source](haloguard-architecture.svg) | [Source](https://arxiv.org/abs/2607.02079) | Reconstructed from primary source |
+| GuardTrace-VL | [arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.](guardtrace-vl-architecture.svg) | [Source](https://arxiv.org/abs/2511.20994) | Reconstructed from primary source |
+| HaloGuard 1.0 | [Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.](haloguard-architecture.svg) | [Source](https://arxiv.org/abs/2607.02079) | Reconstructed from primary source |
 | HaloGuard 2.0 | [Figure 1 (PDF p. 5)](haloguard-2.png) | [Source](https://arxiv.org/abs/2611.02134) | [Original](https://arxiv.org/pdf/2611.02134v1) |
 | HazardAuditor | [Figure 1](hazard-auditor.png) | [Source](https://arxiv.org/abs/2609.15134) | [Original](https://arxiv.org/html/2609.15134v1/fig1.png) |
-| Herald | [Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](herald-architecture.svg) | [Source](https://arxiv.org/abs/2609.13534) | Reconstructed from primary source |
+| Herald | [Source-based architecture diagram (2609)](herald-architecture.svg) | [Source](https://arxiv.org/abs/2609.13534) | Reconstructed from primary source |
 | Hive Text Moderation API | [Input/output diagram](hive-text-moderation.svg) | [Source](https://docs.thehive.ai/docs/classification-text) | Generated from catalog |
-| HoloAegis | [Architecture reconstructed from §§3.1–3.2 and §4.2](holoaegis-architecture.svg) | [Source](https://arxiv.org/abs/2608.08485) | Reconstructed from primary source |
+| HoloAegis | [arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)](holoaegis-architecture.svg) | [Source](https://arxiv.org/abs/2608.08485) | Reconstructed from primary source |
 | IndicGuard | [Figure 2: Fine-tuning architecture for IndicGuard](indicguard.png) | [Source](https://arxiv.org/abs/2606.22841) | [Original](https://arxiv.org/html/2606.22841v1/fine_tune.png) |
 | Jev-Guard | [Figure 1 (PDF p. 2, cropped from the PDF)](jev-guard.png) | [Source](https://arxiv.org/abs/2610.18326) | [Original](https://arxiv.org/pdf/2610.18326v1) |
 | JudiAct | [Figure 4](judiact.png) | [Source](https://arxiv.org/abs/2611.28849) | [Original](https://arxiv.org/html/2611.28849v1/method_shared_audit.png) |
-| Kanana Safeguard | [Model card “모델 상세설명” (Model Description); Kakao announcement](kanana-safeguard-architecture.svg) | [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b) | Reconstructed from primary source |
+| Kanana Safeguard | [Official kakaocorp/kanana-safeguard-8b model card, Model Description and usage example: one-token classification and exact verdict format.](kanana-safeguard-architecture.svg) | [Source](https://huggingface.co/kakaocorp/kanana-safeguard-8b) | Reconstructed from primary source |
 | Kelp | [Figure 2 (arXiv HTML v1, streaming latent dynamics head)](kelp.png) | [Source](https://arxiv.org/abs/2510.09694) | [Original](https://arxiv.org/html/2510.09694v1/SLD_new.png) |
 | kNNGuard | [Figure 1 (PDF p. 3): Architecture of kNNGuard](knnguard.png) | [Source](https://arxiv.org/abs/2607.02072) | [Original](https://arxiv.org/pdf/2607.02072v2) |
 | Latent Policy Guardrail (LPG) | [Figure 2 (PDF p. 6)](lpg.png) | [Source](https://arxiv.org/abs/2605.17329) | [Original](https://arxiv.org/pdf/2605.17329v1) |
 | Lightweight Explainable Guardrail (LEG) | [Figure 1](leg.png) | [Source](https://arxiv.org/abs/2602.15853) | [Original](https://arxiv.org/html/2602.15853v2/Joint_Classifier_LLM_Gurdrail_v1.png) |
 | LionGuard 2 | [Figure 8 (arXiv v2 HTML, model architecture)](lionguard-2.png) | [Source](https://arxiv.org/abs/2507.15339) | [Original](https://arxiv.org/html/2507.15339v2/assets/model_architecture.png) |
 | LLaDA-Guard | [Figure 1 (verdict-token moderation vs class-conditional reconstruction)](llada-guard.png) | [Source](https://arxiv.org/abs/2609.33634) | [Original](https://arxiv.org/html/2609.33634v1/introfigpdf_cropped.png) |
-| Llama Guard | [Source-based architecture diagram (Sections 2, 3.1 and 3.4)](llama-guard-architecture.svg) | [Source](https://arxiv.org/abs/2312.06674) | Reconstructed from primary source |
+| Llama Guard | [Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.](llama-guard-architecture.svg) | [Source](https://arxiv.org/abs/2312.06674) | Reconstructed from primary source |
 | LlavaGuard | [Figure 1 (system overview)](llavaguard.png) | [Source](https://arxiv.org/abs/2406.05113) | [Original](https://arxiv.org/html/2406.05113v3/figs/pipe.png) |
 | LoRA-Guard | [Figure 1 (PDF p. 1, v2)](lora-guard.png) | [Source](https://arxiv.org/abs/2407.02987) | [Original](https://arxiv.org/pdf/2407.02987v2) |
 | LR-Guard (Latent Reasoning Guardrail) | [Figure 1 (PDF p. 2)](lr-guard.png) | [Source](https://arxiv.org/abs/2610.18304) | [Original](https://arxiv.org/pdf/2610.18304v1) |
 | MAS-Guard | [Figure 1 (PDF p. 2)](mas-guard.png) | [Source](https://arxiv.org/abs/2610.28397) | [Original](https://arxiv.org/pdf/2610.28397v1) |
-| MindGuard2 | [Architecture reconstructed from Sections 2 and 4.1–4.2](mindguard2-architecture.svg) | [Source](https://arxiv.org/abs/2611.33263) | Reconstructed from primary source |
+| MindGuard2 | [Source-based architecture diagram (2611)](mindguard2-architecture.svg) | [Source](https://arxiv.org/abs/2611.33263) | Reconstructed from primary source |
 | Mistral Moderation | [Input/output diagram](mistral-moderation.svg) | [Source](https://docs.mistral.ai/studio/safety-moderation) | Generated from catalog |
-| Nemotron 3.5 Content Safety Moderator | [Sections 1 and 3; Figure 1 (capability overview)](nemotron-3-5-content-safety-architecture.svg) | [Source](https://arxiv.org/abs/2608.27548) | Reconstructed from primary source |
+| Nemotron 3.5 Content Safety Moderator | [arXiv:2608.27548 §3 “Input and Output Interface” and “Inference”](nemotron-3-5-content-safety-architecture.svg) | [Source](https://arxiv.org/abs/2608.27548) | Reconstructed from primary source |
 | NExT-Guard | [Figure 2](next-guard.png) | [Source](https://arxiv.org/abs/2603.02219) | [Original](https://arxiv.org/html/2603.02219v1/method.png) |
-| NVIDIA Nemotron Safety Guard | [Source-based inference architecture reconstructed from the cited sections](nemotron-safety-guard-architecture.svg) | [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) | Reconstructed from primary source |
+| NVIDIA Nemotron Safety Guard | [Official NVIDIA model card, Model Architecture, Input, Output and Prompt Format: LoRA modules, runtime taxonomy, generated JSON fields.](nemotron-safety-guard-architecture.svg) | [Source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) | Reconstructed from primary source |
 | OmniGuard | [Figure 1](omniguard.png) | [Source](https://arxiv.org/abs/2505.23856) | [Original](https://arxiv.org/html/2505.23856v2/omniguard_figure1.png) |
 | OmniGuard (Omni-Modal) | [Figure 1](omniguard-omni-modal.png) | [Source](https://arxiv.org/abs/2512.02306) | [Original](https://arxiv.org/html/2512.02306v1/Figure1-20251110201145.png) |
 | OpenAI Moderation | [Input/output diagram](openai-moderation.svg) | [Source](https://platform.openai.com/docs/guides/moderation) | Generated from catalog |
@@ -81,26 +81,26 @@ Source figures belong to their authors or publishers; see the [figure notice](FI
 | PolicyShiftGuard | [Figure 2 (PolicyShiftGuard pipeline overview)](policyshiftguard.png) | [Source](https://arxiv.org/abs/2607.05910) | [Original](https://arxiv.org/html/2607.05910v1/main_fig.png) |
 | PolyGuard | [Figure 1](polyguard.png) | [Source](https://arxiv.org/abs/2504.04377) | [Original](https://arxiv.org/html/2504.04377v2/PolyGuardFig-v2.png) |
 | ProGuard | [Figure 2 (Overview of ProGuard)](proguard.png) | [Source](https://arxiv.org/abs/2512.23573) | [Original](https://arxiv.org/html/2512.23573v1/framework.png) |
-| PromptShield | [Architecture reconstructed from Section 6](promptshield-architecture.svg) | [Source](https://arxiv.org/abs/2602.02509) | Reconstructed from primary source |
-| Qwen3Guard-Gen | [Section 3.1 “Generative Qwen3Guard”; Figure 2](qwen3guard-gen-architecture.svg) | [Source](https://arxiv.org/abs/2510.14276) | Reconstructed from primary source |
+| PromptShield | [Architecture reconstructed from 2602.02509 Section 6 and the PromptShield model card Sections 6, plus official model card: inference flow redrawn; training-only details and explanatory notes omitted.](promptshield-architecture.svg) | [Source](https://arxiv.org/abs/2602.02509) | Reconstructed from primary source |
+| Qwen3Guard-Gen | [Source-based architecture diagram (2510)](qwen3guard-gen-architecture.svg) | [Source](https://arxiv.org/abs/2510.14276) | Reconstructed from primary source |
 | Qwen3Guard-Stream | [Figure 7 (arXiv HTML v1, overview of Stream Qwen3Guard)](qwen3guard-stream.png) | [Source](https://arxiv.org/abs/2510.14276) | [Original](https://arxiv.org/html/2510.14276v1/streamguard.png) |
 | RealGuard | [Figure 2](realguard.png) | [Source](https://arxiv.org/abs/2608.03838) | [Original](https://arxiv.org/html/2608.03838v2/method.png) |
 | RePolicy | [Figure 2: PolicyTraj-20K construction and RePolicy training](repolicy.png) | [Source](https://arxiv.org/abs/2608.24275) | [Original](https://arxiv.org/html/2608.24275v3/method.png) |
-| ResponseGuard | [Architecture reconstructed from the cited primary source](responseguard-architecture.svg) | [Source](https://arxiv.org/abs/2607.21401) | Reconstructed from primary source |
-| Roblox Guard 1.0 | [Source-based inference architecture reconstructed from the cited sections](roblox-guard-1-architecture.svg) | [Source](https://arxiv.org/abs/2512.05339) | Reconstructed from primary source |
+| ResponseGuard | [arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6](responseguard-architecture.svg) | [Source](https://arxiv.org/abs/2607.21401) | Reconstructed from primary source |
+| Roblox Guard 1.0 | [arXiv:2512.05339 Sections 4–5 and 7: taxonomy-conditioned prompt/response moderation; LoRA-tuned Llama base and generated rationale/category.](roblox-guard-1-architecture.svg) | [Source](https://arxiv.org/abs/2512.05339) | Reconstructed from primary source |
 | RSafe | [Figure 1](rsafe.png) | [Source](https://arxiv.org/abs/2506.07736) | [Original](https://arxiv.org/html/2506.07736v3/materials/intro.png) |
 | R²-Guard | [Figure 1](r2-guard.png) | [Source](https://arxiv.org/abs/2407.05557) | [Original](https://arxiv.org/html/2407.05557v1/framework.png) |
 | SafeAtlas Guard | [Figure 1](safeatlas-guard.png) | [Source](https://arxiv.org/abs/2608.29098) | [Original](https://arxiv.org/html/2608.29098v1/overview.png) |
 | SafeLens | [Figure 2](safelens.png) | [Source](https://arxiv.org/abs/2605.17610) | [Original](https://arxiv.org/html/2605.17610v3/SafeLens_Pipeline.png) |
 | SafeWatch | [Figure 1 (overview)](safewatch.png) | [Source](https://arxiv.org/abs/2412.06878) | [Original](https://arxiv.org/html/2412.06878v1/pipelines_v3.png) |
-| SALMONN-Guard | [Architecture reconstructed from Sections 4.2–4.3](salmonn-guard-architecture.svg) | [Source](https://arxiv.org/abs/2511.10222) | Reconstructed from primary source |
+| SALMONN-Guard | [Architecture reconstructed from 2511.10222 Sections 4.2–4.3 and Appendix D Sections 4.2–4.3 and Appendix D: inference flow redrawn; training-only details and explanatory notes omitted.](salmonn-guard-architecture.svg) | [Source](https://arxiv.org/abs/2511.10222) | Reconstructed from primary source |
 | SaplingGuard | [Figure 1 (PDF p. 2)](saplingguard.png) | [Source](https://arxiv.org/abs/2609.35892) | [Original](https://arxiv.org/pdf/2609.35892v1) |
 | SCOPE | [Figure 1](scope.png) | [Source](https://arxiv.org/abs/2610.31062) | [Original](https://arxiv.org/html/2610.31062v1/overview_figure.png) |
-| SEA-Guard | [Source-based inference architecture reconstructed from the cited sections](sea-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.01618) | Reconstructed from primary source |
-| SentGuard | [2606.02041 Sections 3.1, 3.3 and Appendix B.1; inference decision equation (5): the target LLM streams sentence chunks into a waiting buffer, while the Qwen3-4B-Instruct-2507 LoRA guard evaluates prompt and response prefixes and a threshold decision releases or blocks/revises chunks.](sentguard-architecture.svg) | [Source](https://arxiv.org/abs/2606.02041) | Reconstructed from primary source |
+| SEA-Guard | [Source-based architecture diagram (2602)](sea-guard-architecture.svg) | [Source](https://arxiv.org/abs/2602.01618) | Reconstructed from primary source |
+| SentGuard | [arXiv:2606.02041 §§3.1, 3.3, Appendix B.1–B.2, Eq. (5)](sentguard-architecture.svg) | [Source](https://arxiv.org/abs/2606.02041) | Reconstructed from primary source |
 | SGuard-v1 | [Figure 1](sguard-v1.png) | [Source](https://arxiv.org/abs/2511.12497) | [Original](https://arxiv.org/html/2511.12497v1/Figure/concept.png) |
 | ShieldAgent | [Figure 1 (system overview)](shieldagent.png) | [Source](https://arxiv.org/abs/2503.22738) | [Original](https://arxiv.org/html/2503.22738v2/pipeline_v6.png) |
-| ShieldGemma | [Architecture reconstructed from ShieldGemma Sections 4.6 and 5; ShieldGemma 2 Sections 5.2–5.3](shieldgemma-architecture.svg) | [Source](https://arxiv.org/abs/2407.21772) | Reconstructed from primary source |
+| ShieldGemma | [arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation.](shieldgemma-architecture.svg) | [Source](https://arxiv.org/abs/2407.21772) | Reconstructed from primary source |
 | ShieldHead | [Figure 2 (PDF p. 2)](shieldhead.png) | [Source](https://aclanthology.org/2025.findings-acl.932/) | [Original](https://aclanthology.org/2025.findings-acl.932.pdf) |
 | ShieldLM | [Figure 2 (method overview)](shieldlm.png) | [Source](https://arxiv.org/abs/2402.16444) | [Original](https://arxiv.org/html/2402.16444v2/figs/method.png) |
 | Shieldstral | [Figure 1 (PDF p. 2): Shieldstral architecture](shieldstral.png) | [Source](https://arxiv.org/abs/2607.25857) | [Original](https://arxiv.org/pdf/2607.25857v2) |
@@ -113,6 +113,6 @@ Source figures belong to their authors or publishers; see the [figure notice](FI
 | ThinkingGuard | [Figure 3 (framework overview)](thinkingguard.png) | [Source](https://arxiv.org/abs/2609.36562) | [Original](https://arxiv.org/html/2609.36562v1/framework.png) |
 | UniGuard | [Figure 1 (PDF p. 3)](uniguard.png) | [Source](https://arxiv.org/abs/2610.30742) | [Original](https://arxiv.org/pdf/2610.30742v1) |
 | WalledGuard | [Input/output diagram](walledguard.svg) | [Source](https://arxiv.org/abs/2408.03837) | Generated from catalog |
-| WildGuard | [Source-based inference architecture reconstructed from the cited sections](wildguard-architecture.svg) | [Source](https://arxiv.org/abs/2406.18495) | Reconstructed from primary source |
-| X-Guard | [Source-based architecture diagram (Section 3 and Appendix A.3)](x-guard-architecture.svg) | [Source](https://arxiv.org/abs/2504.08848) | Reconstructed from primary source |
-| YuFeng-XGuard | [2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation.](yufeng-xguard-architecture.svg) | [Source](https://arxiv.org/abs/2601.15588) | Reconstructed from primary source |
+| WildGuard | [Architecture reconstructed from 2406.18495 Sections 3.3 and Appendix B Sections 3.3 and Appendix B: inference flow redrawn; training-only details and explanatory notes omitted.](wildguard-architecture.svg) | [Source](https://arxiv.org/abs/2406.18495) | Reconstructed from primary source |
+| X-Guard | [Source-based architecture diagram (2504)](x-guard-architecture.svg) | [Source](https://arxiv.org/abs/2504.08848) | Reconstructed from primary source |
+| YuFeng-XGuard | [arXiv:2601.15588 §§2, 3.4; Appendix A](yufeng-xguard-architecture.svg) | [Source](https://arxiv.org/abs/2601.15588) | Reconstructed from primary source |

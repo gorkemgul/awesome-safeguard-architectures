@@ -1,29 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="410" viewBox="0 0 1340 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600" viewBox="0 0 1380 600" role="img" aria-labelledby="title desc">
 <title id="title">BLM-Guard architecture</title>
-<desc id="desc">Source-based reconstruction. arXiv:2602.18193 Sections 4 (Methodology), 4.1–4.3, and Figure 2 describe video keyframe/region selection, interleaved visual reasoning, Qwen2.5-VL-7B, and policy-aligned violation/severity decisions.</desc>
+<desc id="desc">Source-based reconstruction. arXiv:2602.18193 Sections 2 and 4.1–4.2: video keyframes, ASR transcript, and supplied safety-rule schema inform visual observation, risk screening, causal analysis, and a final compliance verdict. Training data selection and annotation components are omitted.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
-<rect width="1340" height="410" fill="#ffffff"/>
+<rect width="1380" height="600" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
 <text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">BLM-Guard</text>
-<polyline points="245.0,226.0 265.0,226.0 265.0,226.0 285.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="505.0,226.0 525.0,226.0 525.0,226.0 545.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="765.0,226.0 785.0,226.0 785.0,226.0 805.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="1025.0,226.0 1045.0,226.0 1045.0,226.0 1065.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="25" y="185" width="220" height="82" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="135.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Short-video frames</text>
-<text x="135.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ platform policy</text>
-<rect x="285" y="185" width="220" height="82" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
-<text x="395.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Keyframe / salient-region</text>
-<text x="395.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">selection</text>
-<rect x="545" y="185" width="220" height="82" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-<text x="655.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen2.5-VL-7B</text>
-<text x="655.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">visual-language decoder</text>
-<rect x="805" y="185" width="220" height="82" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-<text x="915.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Interleaved visual</text>
-<text x="915.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">reasoning (ICoT)</text>
-<rect x="1065" y="185" width="220" height="82" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
-<text x="1175.0" y="213.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Per-policy violation</text>
-<text x="1175.0" y="231.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ category + severity</text>
-<text x="1175.0" y="249.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ rationale</text>
+<rect x="35" y="127" width="290" height="398" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="49" y="150" font-size="15" font-weight="600" fill="#334155">Inputs and rule schema</text>
+<rect x="395" y="197" width="380" height="236" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="409" y="220" font-size="15" font-weight="600" fill="#334155">BLM-Guard visual-language model</text>
+<rect x="900" y="157" width="410" height="340" rx="5" fill="#fdf2f8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="914" y="180" font-size="15" font-weight="600" fill="#334155">Generated moderation readout</text>
+<polyline points="295,207 355,207 355,275 425,275" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="295,332 375,332 375,315 425,315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="295,457 395,457 395,355 425,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="745,275 835,275 835,242 930,242" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="745,355 850,355 850,400 930,400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="125.0" y="173" width="110" height="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<circle cx="206.4" cy="183.92" r="4.2" fill="#0284c7" opacity="0.55"/>
+<path d="M133.0 208 L164.6 187.7 L188.8 203.24 L204.2 194.0 L228.0 208 Z" fill="#0284c7" opacity="0.35"/>
+<text x="180.0" y="240" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Short-video ad</text>
+<rect x="75.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="111.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="147.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="162.0" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="183.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="198.0" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="219.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="255.0" y="300" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="180.0" y="355" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">ASR transcript</text>
+<rect x="65" y="415" width="230" height="85" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="180.0" y="462.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety-rule schema</text>
+<polygon points="514.6,241 655.4,241 737,333 433,333" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="585.0" y="356" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">Qwen2.5-VL-7B</text>
+<text x="585.0" y="375" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">visual-language model</text>
+<rect x="930" y="195" width="350" height="95" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1105.0" y="247.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Compliance verdict y</text>
+<rect x="930" y="345" width="350" height="110" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1105.0" y="396.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Reasoning T</text>
+<text x="1105.0" y="414.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">observation · risk · cause</text>
 </g></svg>

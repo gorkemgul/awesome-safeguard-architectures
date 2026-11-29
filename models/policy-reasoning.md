@@ -75,9 +75,9 @@ BLM-Guard is a multimodal content moderator for commercial short-video ads. It c
 
 [Paper](https://arxiv.org/abs/2602.18193) · GitHub: no author-linked repository found
 
-![BLM-Guard — Source-based inference architecture reconstructed from the cited sections](../assets/architectures/blm-guard-architecture.svg)
+![BLM-Guard — arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted).](../assets/architectures/blm-guard-architecture.svg)
 
-*Source-based inference architecture reconstructed from the cited sections · [Source](https://arxiv.org/abs/2602.18193)*
+*arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted). · [Source](https://arxiv.org/abs/2602.18193)*
 
 <details>
 <summary>Details</summary>
@@ -123,9 +123,9 @@ A generative policy-reasoning decoder fine-tuned from the gpt-oss models emits a
 
 [Announcement](https://openai.com/index/introducing-gpt-oss-safeguard/) · [Model card 1](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Model card 2](https://huggingface.co/openai/gpt-oss-safeguard-120b) · [Docs 1](https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide) · [Docs 2](https://openai.com/index/gpt-oss-safeguard-technical-report/)
 
-![gpt-oss-safeguard — Architecture reconstructed from technical report Introduction and user guide](../assets/architectures/gpt-oss-safeguard-architecture.svg)
+![gpt-oss-safeguard — Source-based architecture diagram ( the post-trained gpt-oss model receives a developer-provided policy and content together, reasons under that policy, and returns a conclusion plus reasoning; developers decide how to use the result)](../assets/architectures/gpt-oss-safeguard-architecture.svg)
 
-*Architecture reconstructed from technical report Introduction and user guide · [Source](https://openai.com/index/gpt-oss-safeguard-technical-report/)*
+*Source-based architecture diagram ( the post-trained gpt-oss model receives a developer-provided policy and content together, reasons under that policy, and returns a conclusion plus reasoning; developers decide how to use the result) · [Source](https://openai.com/index/gpt-oss-safeguard-technical-report/)*
 
 <details>
 <summary>Details</summary>
@@ -225,9 +225,9 @@ MindGuard2 is a reasoning-based mental-health safety guard that classifies a use
 
 [Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found
 
-![MindGuard2 — Architecture reconstructed from Sections 2 and 4.1–4.2](../assets/architectures/mindguard2-architecture.svg)
+![MindGuard2 — Source-based architecture diagram (2611)](../assets/architectures/mindguard2-architecture.svg)
 
-*Architecture reconstructed from Sections 2 and 4.1–4.2 · [Source](https://arxiv.org/abs/2611.33263)*
+*Source-based architecture diagram (2611) · [Source](https://arxiv.org/abs/2611.33263)*
 
 <details>
 <summary>Details</summary>
@@ -427,9 +427,9 @@ YuFeng-XGuard is a guardrail model family for risk classification of LLM interac
 
 [Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found
 
-![YuFeng-XGuard — 2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation.](../assets/architectures/yufeng-xguard-architecture.svg)
+![YuFeng-XGuard — arXiv:2601.15588 §§2, 3.4; Appendix A](../assets/architectures/yufeng-xguard-architecture.svg)
 
-*2601.15588 Sections 3.2 and 3.4: text, built-in system categories and optional dynamic-policy instructions form the input; the decoder emits the definitive category token first, then explanation tokens. Section 3.3 describes lightweight distillation. · [Source](https://arxiv.org/abs/2601.15588)*
+*arXiv:2601.15588 §§2, 3.4; Appendix A · [Source](https://arxiv.org/abs/2601.15588)*
 
 <details>
 <summary>Details</summary>

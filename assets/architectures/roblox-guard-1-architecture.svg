@@ -1,25 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600" viewBox="0 0 1380 600" role="img" aria-labelledby="title desc">
 <title id="title">Roblox Guard 1.0 architecture</title>
-<desc id="desc">Source-based reconstruction. arXiv:2512.05339 Sections Taxonomy for LLM Safety, Datasets, and Roblox Guard 1.0 Training: Llama-3.1-8B-Instruct instruction tuning; taxonomy definitions/instructions and input-inverted outputs train generated labels, categories, and CoT.</desc>
+<desc id="desc">Source-based reconstruction. arXiv:2512.05339 Sections 4, 5 and 7: Roblox Guard 1.0 uses Llama-3.1-8B-Instruct fine-tuned with LoRA; moderation instructions specify prompt/response and taxonomy, and the model generates a chain-of-thought rationale with label/category. The paper’s CoT and input-inversion data construction are not inference modules.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
-<rect width="1200" height="410" fill="#ffffff"/>
+<rect width="1380" height="600" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
 <text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Roblox Guard 1.0</text>
-<polyline points="245.0,226.0 265.0,226.0 265.0,226.0 285.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="505.0,226.0 525.0,226.0 525.0,226.0 545.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="765.0,226.0 785.0,226.0 785.0,226.0 805.0,226.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="25" y="185" width="220" height="82" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="135.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt / response</text>
-<text x="135.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ taxonomy instructions</text>
-<rect x="285" y="185" width="220" height="82" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
-<text x="395.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Llama-3.1-8B-Instruct</text>
-<text x="395.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">decoder</text>
-<rect x="545" y="185" width="220" height="82" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-<text x="655.0" y="222.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Instruction-conditioned</text>
-<text x="655.0" y="240.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">CoT + label generation</text>
-<rect x="805" y="185" width="220" height="82" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-<text x="915.0" y="213.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Violation label</text>
-<text x="915.0" y="231.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ category</text>
-<text x="915.0" y="249.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ rationale</text>
+<rect x="35" y="152" width="290" height="363" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="49" y="175" font-size="15" font-weight="600" fill="#334155">Content and instruction</text>
+<rect x="395" y="192" width="380" height="268" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="409" y="215" font-size="15" font-weight="600" fill="#334155">Roblox Guard 1.0</text>
+<rect x="900" y="217" width="410" height="188" rx="5" fill="#fdf2f8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="914" y="240" font-size="15" font-weight="600" fill="#334155">Generated moderation response</text>
+<polyline points="295,235 355,235 355,285 425,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="295,420 385,420 385,355 425,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="745,325 930,325" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="75.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="111.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="147.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="162.0" y="220" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="183.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="198.0" y="220" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="219.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="255.0" y="200" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="180.0" y="255" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt or response</text>
+<rect x="65" y="370" width="230" height="100" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="180.0" y="416.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Moderation instruction</text>
+<text x="180.0" y="434.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ supplied taxonomy</text>
+<polygon points="514.6,236 655.4,236 737,358 433,358" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="585.0" y="381" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">Roblox Guard 1.0</text>
+<text x="585.0" y="400" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">Llama-3.1-8B-Instruct</text>
+<rect x="930" y="265" width="350" height="115" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1105.0" y="318.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Generated CoT rationale</text>
+<text x="1105.0" y="336.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ label and category</text>
 </g></svg>

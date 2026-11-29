@@ -1,17 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="260" viewBox="0 0 1100 260" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1410" height="420" viewBox="0 0 1410 420" role="img" aria-labelledby="title desc">
 <title id="title">HaloGuard 1.0 architecture</title>
-<desc id="desc">Source-based reconstruction. arXiv:2607.02079 method text: &#x27;HaloGuard 1.0 is a generative classifier built on Qwen3.5 base models&#x27;; label chosen by argmax over the label set; Section 7.1 next-token cross-entropy on target label tokens.</desc>
+<desc id="desc">Source-based reconstruction. arXiv:2607.02079 Sections 3.1–3.2, 7.1 and 7.2: prompt windows are classified independently by Qwen3.5 generative label emission; the constitution defines the trained label space, and one unsafe window flags the input by logical OR.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
-<rect width="1100" height="260" fill="#ffffff"/>
+<rect width="1410" height="420" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
 <text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">HaloGuard 1.0</text>
-<polyline points="270.0,160.0 295.0,160.0 295.0,160.0 320.0,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="580.0,160.0 615.0,160.0 615.0,160.0 650.0,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="40" y="110" width="230" height="100" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="155.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User prompt</text>
-<rect x="320" y="110" width="260" height="100" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
-<text x="450.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen3.5 decoder (0.8B or 4B)</text>
-<rect x="650" y="110" width="400" height="100" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="850.0" y="165.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Constitution-attributed label (verdict + policy category)</text>
+<rect x="420" y="168" width="545" height="222" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="434" y="191" font-size="15" font-weight="600" fill="#334155">Generative safety classifier</text>
+<rect x="965" y="203" width="265" height="157" rx="5" fill="#fdf2f8" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="979" y="226" font-size="15" font-weight="600" fill="#334155">Window aggregation</text>
+<polyline points="180,285 220,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="400,290 445,290" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="685,290 735,290" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="940,290 990,290" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1205,290 1250,290" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35.0" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="58.5" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="82.0" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="90.75" y="275" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="105.5" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.25" y="275" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="129.0" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="152.5" y="255" width="17.5" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="102.5" y="310" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User prompt</text>
+<rect x="220" y="245" width="180" height="90" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="310.0" y="286.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Overlapping</text>
+<text x="310.0" y="304.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">input windows</text>
+<rect x="453" y="218" width="232" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="449" y="214" width="232" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="445" y="210" width="232" height="147" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="565.0" y="283.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen3.5 causal</text>
+<text x="565.0" y="301.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">decoder · 0.8B / 4B</text>
+<rect x="735" y="245" width="205" height="90" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="837.5" y="286.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Constitution-attributed</text>
+<text x="837.5" y="304.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">safety label</text>
+<rect x="990" y="245" width="215" height="90" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1097.5" y="286.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Unsafe if any window</text>
+<text x="1097.5" y="304.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">is unsafe (logical OR)</text>
+<rect x="1250" y="245" width="125" height="90" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1312.5" y="286.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt-level</text>
+<text x="1312.5" y="304.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">safe / unsafe</text>
 </g></svg>

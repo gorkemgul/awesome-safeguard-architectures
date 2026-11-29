@@ -38,9 +38,9 @@ Granite Guardian is a family of safeguards derived from Granite 3.0 for detectin
 
 [Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [GitHub](https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md)
 
-![Granite Guardian — Sections 4.1 “Safety instruction template” and 4.3 “Computing probability of risk”](../assets/architectures/granite-guardian-architecture.svg)
+![Granite Guardian — arXiv:2412.07724 §§4.1, 4.3 and Eq. (1)](../assets/architectures/granite-guardian-architecture.svg)
 
-*Sections 4.1 “Safety instruction template” and 4.3 “Computing probability of risk” · [Source](https://arxiv.org/abs/2412.07724)*
+*arXiv:2412.07724 §§4.1, 4.3 and Eq. (1) · [Source](https://arxiv.org/abs/2412.07724)*
 
 <details>
 <summary>Details</summary>
@@ -142,9 +142,9 @@ ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluat
 
 [Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/)
 
-![ShieldGemma — Architecture reconstructed from ShieldGemma Sections 4.6 and 5; ShieldGemma 2 Sections 5.2–5.3](../assets/architectures/shieldgemma-architecture.svg)
+![ShieldGemma — arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation.](../assets/architectures/shieldgemma-architecture.svg)
 
-*Architecture reconstructed from ShieldGemma Sections 4.6 and 5; ShieldGemma 2 Sections 5.2–5.3 · [Source](https://arxiv.org/abs/2407.21772)*
+*arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation. · [Source](https://arxiv.org/abs/2407.21772)*
 
 <details>
 <summary>Details</summary>

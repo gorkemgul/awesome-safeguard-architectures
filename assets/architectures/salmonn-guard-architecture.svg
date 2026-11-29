@@ -1,30 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1405" height="500" viewBox="0 0 1405 500" role="img" aria-labelledby="title desc">
 <title id="title">SALMONN-Guard architecture</title>
-<desc id="desc">Source-based reconstruction. arXiv:2511.10222 Sections 4.2 and 4.3: Qwen2.5-Omni-7B is the multimodal backbone; standalone audio assessment returns a harmful/harmless label, while joint text-audio safety assessment refuses harmful requests and lets benign prompts proceed to a downstream task-specific LLM.</desc>
+<desc id="desc">Source-based reconstruction. arXiv:2511.10222 Sections 4.2–4.3 and Appendix D: Qwen2.5-Omni-7B audio encoder, aligner and LLM are adapted with LoRA; standalone audio gives harmful/harmless label, while joint text/audio produces refusal or benign pass-through to downstream task LLM.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
-<rect width="1200" height="370" fill="#ffffff"/>
+<rect width="1405" height="500" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
 <text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">SALMONN-Guard</text>
-<polyline points="200.0,150.0 250.0,150.0 250.0,200.0 300.0,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="200.0,270.0 250.0,270.0 250.0,200.0 300.0,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="530.0,200.0 590.0,200.0 590.0,135.0 650.0,135.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="530.0,200.0 590.0,200.0 590.0,260.0 650.0,260.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="890.0,260.0 925.0,260.0 925.0,260.0 960.0,260.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="30" y="115" width="170" height="70" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="115.0" y="155.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Audio input</text>
-<rect x="30" y="235" width="170" height="70" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="115.0" y="275.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Text input</text>
-<rect x="300" y="155" width="230" height="90" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
-<text x="415.0" y="196.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen2.5-Omni-7B</text>
-<text x="415.0" y="214.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">multimodal guard</text>
-<rect x="650" y="95" width="240" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="770.0" y="131.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Standalone audio:</text>
-<text x="770.0" y="149.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">harmful / harmless</text>
-<rect x="650" y="220" width="240" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="770.0" y="256.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Joint text + audio:</text>
-<text x="770.0" y="274.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">refusal or proceed</text>
-<rect x="960" y="220" width="200" height="80" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-<text x="1060.0" y="256.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Downstream task</text>
-<text x="1060.0" y="274.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">LLM (if benign)</text>
+<rect x="0" y="158" width="570" height="312" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="14" y="181" font-size="15" font-weight="600" fill="#334155">Multimodal input model</text>
+<rect x="585" y="133" width="265" height="337" rx="5" fill="#fdf2f8" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="599" y="156" font-size="15" font-weight="600" fill="#334155">Guard outputs</text>
+<polyline points="180,240 210,240 210,270 245,270" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="180,405 210,405 210,340 245,340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="545,270 575,270 575,222 610,222" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="545,340 575,340 575,397 610,397" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="825,397 945,397" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1145,397 1190,397" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="200" width="160" height="80" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="100.0" y="245.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Audio input</text>
+<rect x="30.0" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="54.33333333333333" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="78.66666666666666" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="87.83333333333333" y="395" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="103.0" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="112.16666666666667" y="395" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="127.33333333333333" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="151.66666666666666" y="375" width="18.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="100.0" y="430" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Optional text</text>
+<text x="100.0" y="448" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">prompt</text>
+<rect x="253" y="228" width="292" height="162" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="249" y="224" width="292" height="162" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="245" y="220" width="292" height="162" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="395.0" y="310.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen2.5-Omni-7B</text>
+<rect x="610" y="175" width="215" height="95" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="717.5" y="218.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Standalone audio:</text>
+<text x="717.5" y="236.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">harmful / harmless</text>
+<rect x="610" y="350" width="215" height="95" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="717.5" y="393.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Joint input: refusal</text>
+<text x="717.5" y="411.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">or benign pass-through</text>
+<rect x="945" y="350" width="200" height="95" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="1045.0" y="393.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Task-specific</text>
+<text x="1045.0" y="411.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">downstream LLM</text>
+<rect x="1190" y="350" width="180" height="95" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1280.0" y="393.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Benign task</text>
+<text x="1280.0" y="411.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">response</text>
 </g></svg>
