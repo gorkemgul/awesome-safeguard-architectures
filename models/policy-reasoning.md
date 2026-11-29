@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**10 models · Reviewed 2026-11-29**
+**16 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,12 +19,18 @@ Dates refer to papers or announcements, not necessarily model releases.
 | --- | --- | --- | --- |
 | [AdaGuard](#adaguard) | 2026-09-28 | T · conversation → binary, category, rationale | runtime |
 | [BLM-Guard](#blm-guard) | 2026-02-20 | T, V · prompt → binary, category, severity, rationale | runtime |
+| [DynaGuard](#dynaguard) | 2025-09-02 | T · conversation → binary, rationale | runtime |
 | [gpt-oss-safeguard](#gpt-oss-safeguard) | 2025-10-29 | T · prompt, response, conversation → binary, category, rationale | runtime |
+| [GuardAgent](#guardagent) | 2024-06-13 | T · conversation → binary, rationale | runtime |
+| [Latent Policy Guardrail (LPG)](#lpg) | 2026-05-17 | T · prompt, response, conversation → binary, rationale | runtime |
 | [MAS-Guard](#mas-guard) | 2026-10-20 | T · prompt, response, conversation → binary, category | runtime |
 | [MindGuard2](#mindguard2) | 2026-11-24 | T · conversation → binary, category, rationale | fixed |
 | [PL-Guard](#pl-guard) | 2026-08-16 | T · prompt, response → binary, rationale | runtime |
+| [RePolicy](#repolicy) | 2026-08-25 | T · conversation → binary, rationale, category | runtime |
 | [RSafe](#rsafe) | 2025-06-09 | T · prompt, response → binary, rationale | hybrid |
+| [SafeLens](#safelens) | 2026-05-17 | T, V · conversation → category, rationale | runtime |
 | [SCOPE](#scope) | 2026-10-22 | T · response, conversation → binary, category | fixed |
+| [ShieldAgent](#shieldagent) | 2025-03-26 | T · conversation → binary, category, rationale | runtime |
 | [SingGuard](#singguard) | 2026-06-22 | T, I · prompt, response → binary, category, rationale | runtime |
 | [YuFeng-XGuard](#yufeng-xguard) | 2026-01-22 | T · prompt, response → category, rationale | hybrid |
 
@@ -86,6 +92,31 @@ Editorial summary of documented inputs and outputs; internal architecture is not
 
 </details>
 
+<a id="dynaguard"></a>
+
+### DynaGuard
+
+A Qwen3 instruction-tuned decoder generates PASS or FAIL compliance labels for runtime-supplied rules, with an optional reasoning trace and explanation.
+
+DynaGuard is a family of guardian models that classify multi-turn dialogue against rules supplied at inference time. The paper describes Qwen3-based models trained to emit PASS or FAIL labels, with optional reasoning traces and actionable explanations, and evaluates them on DynaBench and established safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2509.02563)
+
+![DynaGuard — Figure 1](../assets/architectures/dynaguard.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2509.02563)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, rationale · **Policy:** runtime
+
+Foundational family (pre-ledger). The paper evaluates DynaGuard-1.7B, 4B and 8B models on DynaBench and existing safety benchmarks; it describes fast classification and optional reasoning modes. Policy: free-form rules are supplied with the conversation at inference time. Calibration: not described in the sources.
+
+**Variants:** 1.7B; 4B; 8B.
+
+</details>
+
 <a id="gpt-oss-safeguard"></a>
 
 ### gpt-oss-safeguard
@@ -110,6 +141,56 @@ Research preview fine-tuned from the corresponding gpt-oss-20b and gpt-oss-120b 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 20B; 120B.
+
+</details>
+
+<a id="guardagent"></a>
+
+### GuardAgent
+
+An LLM guard agent reasons over a target-agent specification, safety guard requests, and action logs, then translates its plan into executable guardrail code whose result admits or denies target actions.
+
+GuardAgent is a guard agent for other LLM agents. It converts user-specified safety requests into action plans and executable checks over target-agent inputs, outputs, and actions; the paper evaluates it on healthcare access-control and web-agent safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2406.09187)
+
+![GuardAgent — Figure 1 (system overview)](../assets/architectures/guardagent.png)
+
+*Figure 1 (system overview) · [Source](https://arxiv.org/abs/2406.09187)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, rationale · **Policy:** runtime
+
+The system generates a task plan, retrieves in-context demonstrations from memory, and produces guardrail code that calls a tool set or external engines for execution. Foundational family (pre-ledger). Policy: users supply natural-language safety guard requests at runtime. Calibration: not described in the sources.
+
+</details>
+
+<a id="lpg"></a>
+
+### Latent Policy Guardrail (LPG)
+
+A Qwen-family decoder compresses intent and policy reasoning into two continuous latent stages, then generates a verdict and violated policy indices.
+
+LPG evaluates content against policies supplied at inference time. It compresses intent analysis and policy analysis into continuous latent states, then decodes a concise safe/unsafe verdict anchored to violated policy indices. The paper evaluates LPG-4B on policy guardrail benchmarks and reports an efficiency comparison with explicit-reasoning systems.
+
+[Paper](https://arxiv.org/abs/2605.17329) · [GitHub](https://github.com/SaFo-Lab/Latent_Policy_Guard)
+
+![Latent Policy Guardrail (LPG) — Input/output diagram](../assets/architectures/lpg.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2605.17329)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response, conversation → binary, rationale · **Policy:** runtime
+
+The 4B model uses 4 intent and 6 policy latent positions. It outputs safe or unsafe with cited policy indices for unsafe cases. Policy: natural-language policy items are supplied at inference time. Calibration: not described in the sources.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** 4B.
 
 </details>
 
@@ -188,6 +269,31 @@ The architecture separates neural predicate grounding from symbolic policy reaso
 
 </details>
 
+<a id="repolicy"></a>
+
+### RePolicy
+
+A trained guard model selects a policy from a supplied library, assesses an agent trajectory against it, and produces a safety judgment with rationale.
+
+RePolicy jointly selects a safety policy from a candidate library and judges whether an agent trajectory satisfies it. The paper trains RePolicy with supervised demonstrations followed by reinforcement learning and evaluates safety detection and policy selection across six agent-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2608.24275) · [GitHub](https://github.com/JiangHoucheng/RePolicy)
+
+![RePolicy — Figure 2: PolicyTraj-20K construction and RePolicy training](../assets/architectures/repolicy.png)
+
+*Figure 2: PolicyTraj-20K construction and RePolicy training · [Source](https://arxiv.org/abs/2608.24275)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, rationale, category · **Policy:** runtime
+
+Policy: candidate safety policies are supplied as a library; RePolicy learns to select the applicable policy and apply it to the trajectory. Calibration: not described in the sources. The paper evaluates agent trajectories and discusses future work for live safeguarding.
+
+**Variants:** RePolicy-4B.
+
+</details>
+
 <a id="rsafe"></a>
 
 ### RSafe
@@ -213,6 +319,33 @@ Foundational family (pre-ledger). The paper describes standard RSafe with an eig
 
 </details>
 
+<a id="safelens"></a>
+
+### SafeLens
+
+A Qwen3-VL embedding model feeds a probe classifier for fast decisions; uncertain video cases route to a Qwen3.5-VL reasoning decoder that generates a policy-specific label.
+
+SafeLens is a video moderation framework that routes inputs between fast classification and slower policy-aware reasoning. SafeLens-S1 classifies video from hidden representations and produces frame captions; when the probe confidence is below a threshold, SafeLens-S2 receives the video, policy prompt, captions, and probe scores and generates a structured reasoning response from which the category is extracted. The paper evaluates the combined system and its components on video safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2605.17610) · GitHub: no author-linked repository found
+
+![SafeLens — Input/output diagram](../assets/architectures/safelens.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2605.17610)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T, V · conversation → category, rationale · **Policy:** runtime
+
+SafeLens-S1 uses a probe trained on Qwen3-VL-2B hidden representations plus a frame captioner; SafeLens-S2 applies policy-specific chain-of-thought reasoning using Qwen3.5-27B. Confidence threshold routing is used. Policy: a textual policy prompt is provided with the video. Calibration: confidence threshold selection is analyzed in Appendix D; tau=0.9 is the default setting.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** SafeLens-S1; SafeLens-S2.
+
+</details>
+
 <a id="scope"></a>
 
 ### SCOPE
@@ -235,6 +368,29 @@ SCOPE is a neurosymbolic policy-enforcement system that decomposes compound rule
 A SCOPE program can apply predicates to an entire input, selected spans, or repeatedly chosen parts, and it records a trace of predicate calls and outputs for each verdict. Policy: each program is specialized to one natural-language policy during compilation, and that policy remains fixed when the program runs. Calibration: not described in the sources.
 
 **Variants:** Policy-specific executable program.
+
+</details>
+
+<a id="shieldagent"></a>
+
+### ShieldAgent
+
+A policy-reasoning guard agent converts supplied policy documents into action-based probabilistic rule circuits, retrieves relevant circuits for each proposed agent action, and uses a language-model-generated shielding plan plus executable verification code to return a safety verdict.
+
+ShieldAgent checks the action trajectories of other agents against explicit safety policies. It extracts and refines rules from policy documents, organizes them into action-based probabilistic rule circuits, then verifies relevant actions and reports a binary decision, violated rules, and an explanation. The paper evaluates it on ShieldAgent-Bench and three existing agent-safety benchmarks.
+
+[Paper](https://arxiv.org/abs/2503.22738)
+
+![ShieldAgent — Figure 1 (system overview)](../assets/architectures/shieldagent.png)
+
+*Figure 1 (system overview) · [Source](https://arxiv.org/abs/2503.22738)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · conversation → binary, category, rationale · **Policy:** runtime
+
+Its action-based safety policy model contains extracted and refined verifiable rules; inference combines relevant rule circuits, a hybrid memory module, shielding operations, executable formal verification, and probabilistic inference. Foundational family (pre-ledger). Policy: policy documents are supplied to construct or update the policy model, which is then applied to agent trajectories. Calibration: rule weights are learned from real or simulated data; no further output-score calibration procedure is described.
 
 </details>
 

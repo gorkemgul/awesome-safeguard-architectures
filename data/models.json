@@ -51,6 +51,40 @@
    ]
   },
   {
+   "id": "adtguard",
+   "name": "ADTGuard",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "severity"
+   ],
+   "policy": "fixed",
+   "architecture": "A causal depth router selects prefix-dependent hidden layers from a frozen LLM, and Depth-Time Safety Dynamics plus token classifiers estimate response-token risk before each token is released.",
+   "notes": "The response head integrates evidence across selected layer representations at each token and accumulates risk across generated tokens. Policy: a fixed safety-risk taxonomy is learned from training labels; no runtime policy input is described. Calibration: Risk-Onset Target Refinement progressively refines token-level training targets from response-level labels; no separate score calibration procedure is described.",
+   "variants": [
+    "ADTGuard"
+   ],
+   "source_date": "2026-10-27",
+   "source_date_kind": "paper",
+   "description": "ADTGuard is a streaming response guard that monitors each generated token before release. A causal depth router selects relevant backbone layers for the current prefix, and depth-time dynamics combine these representations with risk accumulated across prior tokens to produce a token-level safety decision. The paper evaluates the approach on multiple safety benchmarks.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "ADTGuard: Adaptive Depth-Time Safeguard for Streaming Inference in Large Language Models",
+     "url": "https://arxiv.org/abs/2610.36574",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "aegis-guard",
    "name": "Aegis Guard",
    "category": "generative-label",
@@ -192,6 +226,75 @@
      "review_level": "announcement"
     }
    ]
+  },
+  {
+   "id": "aprielguard",
+   "name": "AprielGuard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A fine-tuned Apriel-1.5 Thinker language-model backbone generates structured safety and adversarial labels, with optional reasoning.",
+   "notes": "The backbone is described as a downscaled variant of Apriel-1.5-15B-Thinker. It separately labels safety risk and adversarial behavior; for conversations it targets assistant responses for safety and user messages for adversarial behavior. Policy: fixed taxonomies are embedded in moderation instructions and training data. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2025-12-23",
+   "source_date_kind": "paper",
+   "description": "AprielGuard combines safety-risk moderation and adversarial-attack detection for standalone prompts, conversations, and agentic workflows. It generates structured labels and can include reasoning traces; the paper evaluates it on public safety benchmarks and a proprietary agentic jailbreak set.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "AprielGuard",
+     "url": "https://arxiv.org/abs/2512.20293",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "arbiter",
+   "name": "ARBITER",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A decoder generates safe and unsafe prompt hypotheses, deliberates between them, then emits a JSON safety label with an evidence-phrase explanation.",
+   "notes": "ARBITER uses self-generated dual-hypothesis reasoning traces and multi-component supervised fine-tuning with LoRA. The source describes an 8B release and evaluates prompt classification, out-of-domain performance, and explanation faithfulness. Policy: a fixed safety-classification instruction defines the safe/unsafe decision; free-text policy input is not described. Calibration: not described in the sources.",
+   "variants": [
+    "LoRA-finetuned 8B guardrail"
+   ],
+   "source_date": "2026-07-20",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "A Dual-Hypothesis Reasoning Framework for LLM Guardrails",
+     "url": "https://arxiv.org/abs/2607.17575",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "description": "ARBITER is a reasoning guardrail that first constructs the strongest plausible safe and unsafe interpretations of a prompt, compares them, and emits a structured verdict with evidence phrases. The paper evaluates three safety moderation benchmarks, out-of-domain generalization, and whether the cited phrases are faithful to the decision.",
+   "github_status": "not-found"
   },
   {
    "id": "azure-ai-content-safety",
@@ -378,6 +481,83 @@
    ]
   },
   {
+   "id": "chillguard",
+   "name": "CHILLGuard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A Qwen3 decoder fine-tuned as a classifier emits safe/unsafe labels and fine-grained Chinese risk categories.",
+   "notes": "The family includes 1.7B, 4B and 8B Qwen3-based classifiers. The authors evaluate on CHILLGuardTest plus prompt and response safety benchmarks. Policy: a fixed Chinese harm taxonomy of 5 macro and 31 micro categories is built into the classifier. Calibration: source-data labels are multi-model majority-voted, with DeepSeek adjudication for ties; no inference-score calibration is described.",
+   "variants": [
+    "1.7B",
+    "4B",
+    "8B"
+   ],
+   "source_date": "2026-06-13",
+   "source_date_kind": "paper",
+   "description": "CHILLGuard is a Chinese content safety guardrail trained on a fine-grained Chinese harm taxonomy. It uses a generator-classifier collaborative process: a Qwen3-based classifier is fine-tuned on an initial dataset, a generator is aligned to produce challenging rewritten prompts, and the resulting data are used to train the final classifier. The model is evaluated on its own CHILLGuardTest as well as prompt and response moderation benchmarks. The paper reports 1.7B, 4B and 8B variants. This card describes the classifier, not the adversarial data-generation component.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "CHILLGuard: Towards Fine-Grained Chinese LLM Safety Guardrail with Scalable Data Construction and Model-aware Preference Alignment",
+     "url": "https://arxiv.org/abs/2606.15396",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "license": {
+    "code": "MIT",
+    "weights": null
+   },
+   "github_status": "not-found"
+  },
+  {
+   "id": "clinical-rule-guardrail",
+   "name": "Clinician-Led Checkable Guardrail",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "severity",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A language model extracts sixteen typed facts from a chatbot response, an exact-text matcher supplies one fact, and a formally verified deterministic rule base returns a verdict and derivation for four clinician-authored mental-health safety checks.",
+   "notes": "The evaluated configuration uses Llama-3.3-70B-Instruct as fact extractor; the rule executor is deterministic, with a fail-closed default for uncertain extraction. Rules cover crisis resources, referral, medication boundaries and non-reinforcement. Policy: clinicians define and finalize the fixed rule set; the source says additional checks can be added or removed. Calibration: not described in the sources.",
+   "variants": [
+    "Clinician-authored four-check mental-health response guardrail"
+   ],
+   "source_date": "2026-10-22",
+   "source_date_kind": "paper",
+   "description": "This system checks single-turn mental-health chatbot replies against four clinician-authored safety rules. It extracts typed facts from the response, applies the formally verified rules deterministically and returns a verdict with its derivation. The paper evaluates its behavior against an LLM judge and clinician reference labels, including held-out boundary prompts.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "From Clinical Judgment to Checkable Rules: Clinician-Led Guardrails for Mental-Health Chatbots",
+     "url": "https://arxiv.org/abs/2610.30690",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "colaguard",
    "name": "CoLaGuard",
    "category": "generative-label",
@@ -418,6 +598,78 @@
    ]
   },
   {
+   "id": "constitutional-classifiers",
+   "name": "Constitutional Classifiers",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary"
+   ],
+   "policy": "fixed",
+   "architecture": "A pair of fine-tuned language-model classifiers reads prompts and responses: the input classifier predicts a harmful or harmless label through next-token prediction, while the streaming output classifier uses a linear value head to score response prefixes.",
+   "notes": "The constitution is converted into synthetic harmful and harmless examples for classifier fine-tuning; the output classifier halts streaming when its harmfulness score crosses a threshold. Foundational family (pre-ledger). Policy: the harmful and harmless categories are encoded during classifier training from a natural-language constitution. Calibration: the output value-head score is compared with a selected threshold; no post-hoc calibration procedure is described in the paper.",
+   "variants": [],
+   "source_date": "2025-01-31",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming",
+     "url": "https://arxiv.org/abs/2501.18837",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "announcement",
+     "title": "Constitutional Classifiers: Defending against universal jailbreaks",
+     "url": "https://www.anthropic.com/research/constitutional-classifiers",
+     "reviewed_on": "2026-11-29",
+     "review_level": "announcement"
+    }
+   ]
+  },
+  {
+   "id": "crest",
+   "name": "CREST",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary"
+   ],
+   "policy": "fixed",
+   "architecture": "An XLM-RoBERTa encoder with a single-layer binary classification head predicts safe or unsafe labels.",
+   "notes": "Variants use XLM-RoBERTa-Base and XLM-RoBERTa-Large, with training data translated into 13 selected high-resource languages and evaluation across up to 100 languages. Policy: safety labels and taxonomy are fixed in the training data. Calibration: not described in the sources.",
+   "variants": [
+    "CREST-Base",
+    "CREST-Large"
+   ],
+   "source_date": "2025-12-02",
+   "source_date_kind": "paper",
+   "description": "CREST is a multilingual safety classification model that uses cluster-guided cross-lingual transfer to generalize from training in 13 high-resource languages to a broader set of languages. The paper evaluates its safe/unsafe predictions on six safety benchmarks.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "CREST: Universal Safety Guardrails Through Cluster-Guided Cross-Lingual Transfer",
+     "url": "https://arxiv.org/abs/2512.02711",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "csti",
    "name": "Conditional Semantic Trajectory Interception (CSTI)",
    "category": "classifier-head",
@@ -450,6 +702,40 @@
      "review_level": "paper"
     }
    ]
+  },
+  {
+   "id": "dreamguard",
+   "name": "DreamGuard",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "severity"
+   ],
+   "policy": "fixed",
+   "architecture": "A frozen text encoder feeds a recurrent risk-aware world model whose hazard and prefix-risk heads produce multi-horizon scores fused by calibrated thresholds into PASS, HOLD, or BLOCK decisions.",
+   "notes": "At each step, the system receives the task instruction, trajectory history including observations, and the agent’s proposed action. A GRU-based dynamics model predicts latent successor states; immediate-hazard, prefix-risk, and observation-prediction heads contribute evidence to risk estimation. Policy: the guard applies fixed hazard supervision and runtime thresholds; no user-supplied policy is documented. Calibration: hold and block thresholds are selected on a held-out split using split-conformal threshold selection and then fixed for test time.",
+   "variants": [
+    "Risk-aware world-model guardrail"
+   ],
+   "source_date": "2026-08-06",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "DreamGuard: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model",
+     "url": "https://arxiv.org/abs/2608.05695",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "description": "DreamGuard checks proposed agent actions before execution using trajectory history and a risk-aware world model. Its recurrent latent dynamics predict immediate hazards and accumulated prefix risk, which are fused into PASS, HOLD, or BLOCK interventions. The paper evaluates the model on four benchmarks and an online guardrail setting.",
+   "github_status": "not-found"
   },
   {
    "id": "dt-guard",
@@ -485,6 +771,75 @@
     }
    ],
    "github_status": "not-found"
+  },
+  {
+   "id": "duoguard",
+   "name": "DuoGuard",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A Qwen-2.5 decoder with a modified final layer outputs 12 risk-category logits, which are converted to multilabel probabilities for safe/unsafe moderation.",
+   "notes": "Foundational family (pre-ledger). The paper reports a 0.5B Qwen-2.5 classifier and evaluations on six multilingual safety benchmarks; it also trains 1B Llama-3.2 and 1.5B Qwen-2.5 variants with data from the framework. The final classifier layer outputs 12 category logits and sigmoid probabilities; the maximum category probability can be thresholded for a binary label. Policy: the model uses the fixed 12-category risk taxonomy. Calibration: the paper describes sigmoid probabilities and a decision threshold, but no additional calibration procedure.",
+   "variants": [
+    "0.5B Qwen-2.5 classifier; 1B Llama-3.2 and 1.5B Qwen-2.5 classifiers trained with the framework"
+   ],
+   "source_date": "2025-02-07",
+   "source_date_kind": "paper",
+   "description": "DuoGuard is a multilingual guardrail classifier trained in a two-player reinforcement-learning data-generation framework. Its classifier produces 12 category logits, converted to category probabilities and optionally aggregated with a threshold into a safe or unsafe verdict. The paper evaluates the classifier on six multilingual safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "DuoGuard: A Two-Player RL-Driven Framework for Multilingual LLM Guardrails",
+     "url": "https://arxiv.org/abs/2502.05163v1",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "dynaguard",
+   "name": "DynaGuard",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A Qwen3 instruction-tuned decoder generates PASS or FAIL compliance labels for runtime-supplied rules, with an optional reasoning trace and explanation.",
+   "notes": "Foundational family (pre-ledger). The paper evaluates DynaGuard-1.7B, 4B and 8B models on DynaBench and existing safety benchmarks; it describes fast classification and optional reasoning modes. Policy: free-form rules are supplied with the conversation at inference time. Calibration: not described in the sources.",
+   "variants": [
+    "1.7B",
+    "4B",
+    "8B"
+   ],
+   "source_date": "2025-09-02",
+   "source_date_kind": "paper",
+   "description": "DynaGuard is a family of guardian models that classify multi-turn dialogue against rules supplied at inference time. The paper describes Qwen3-based models trained to emit PASS or FAIL labels, with optional reasoning traces and actionable explanations, and evaluates them on DynaBench and established safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+     "url": "https://arxiv.org/abs/2509.02563",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
   },
   {
    "id": "expguard",
@@ -645,6 +1000,39 @@
    ]
   },
   {
+   "id": "gguard",
+   "name": "GGuard (GemmaGuard)",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A Gemma 3-12B decoder generates fixed-JSON safe/unsafe labels and fine-grained unsafe subcategories from moderation prompts.",
+   "notes": "The paper describes QLoRA fine-tuning and a fixed chat template that produces JSON labels; a probabilistic safety score can be thresholded. The authors report validation-set temperature scaling with T≈3. Policy: a fixed set of safety taxonomy instructions is embedded in the chat template. Calibration: post-hoc temperature scaling is fit by minimizing validation-set ECE (10 bins).",
+   "variants": [],
+   "source_date": "2025-12-22",
+   "source_date_kind": "paper",
+   "description": "GGuard (GemmaGuard) is a Gemma 3-12B moderation model for prompt and response safety classification. It emits fixed-JSON safe/unsafe decisions and unsafe subcategories, and the paper evaluates its performance across several safety benchmarks.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "A Multi-Perspective Benchmark and Moderation Model for Evaluating Safety and Adversarial Robustness",
+     "url": "https://arxiv.org/abs/2601.03273",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "gliguard",
    "name": "GLiGuard",
    "category": "classifier-head",
@@ -718,6 +1106,79 @@
      "url": "https://arxiv.org/abs/2605.05277",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "google-cloud-natural-language-moderate-text",
+   "name": "Google Cloud Natural Language moderateText",
+   "category": "api",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "The managed moderateText interface returns category-specific safety-attribute confidence scores; its underlying model architecture is undisclosed.",
+   "notes": "Documented interface: moderateText analyzes plain text against fixed safety attributes that include harmful content categories and sensitive topics, and returns a confidence score per attribute. Scores indicate likelihood of category membership, not severity; Google recommends testing thresholds on the caller's use case and cautions against relying on scores for accuracy or reliability. Policy: the API uses its documented safety-attribute taxonomy; callers choose thresholds and enforcement actions, with no free-text policy input described. Calibration: threshold selection is left to the caller's use-case evaluation; no calibration method is described in the sources.",
+   "variants": [
+    "Cloud Natural Language API documents:moderateText"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "sources": [
+    {
+     "kind": "documentation",
+     "title": "Moderate text | Cloud Natural Language API",
+     "url": "https://docs.cloud.google.com/natural-language/docs/moderating-text",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    }
+   ]
+  },
+  {
+   "id": "google-model-armor",
+   "name": "Google Cloud Model Armor",
+   "category": "api",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "The managed screening interface applies enabled template filters and returns violation status and per-filter results; underlying models are undisclosed.",
+   "notes": "Documented interface: Model Armor screens prompts and generated responses against enabled template filters and returns whether violations were found plus detailed results for each filter. The service documents responsible-AI safety categories as well as other security filters; injection-only and sensitive-data filters are not the basis of this card. The overview documents standalone image screening and text extraction from supported images. Policy: safety categories are predefined; templates configure enabled filters, confidence thresholds and enforcement behavior, and the documentation does not describe free-text policy input. Calibration: callers are instructed to test configurations against representative data and tune thresholds; a formal calibration method is not described in the sources.",
+   "variants": [
+    "Model Armor templates and sanitize API"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "sources": [
+    {
+     "kind": "documentation",
+     "title": "Protect AI applications with Model Armor",
+     "url": "https://docs.cloud.google.com/security-command-center/docs/model-armor?hl=en",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "Model Armor overview",
+     "url": "https://docs.cloud.google.com/model-armor/overview",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
     }
    ]
   },
@@ -807,11 +1268,16 @@
    ],
    "policy": "runtime",
    "architecture": "A Granite decoder language model reads out a Yes/No risk verdict and probability from generated-token likelihoods.",
-   "notes": "The paper describes the 3.0 2B and 8B variants; current official documentation also covers Granite Guardian 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).",
+   "notes": "The paper describes the 3.0 2B and 8B variants; IBM also documents Granite Guardian 3.1 2B/8B, 3.2 3B-A800M/5B, 3.3 8B, and 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).",
    "description": "Granite Guardian is a family of safeguards derived from Granite 3.0 for detecting risk in prompts and responses. The paper reports evaluations on harmful-content and retrieval-augmented-generation risks, including risk-probability estimates derived from generated answer-token likelihoods.",
    "variants": [
     "3.0 2B",
     "3.0 8B",
+    "3.1 2B",
+    "3.1 8B",
+    "3.2 3B-A800M",
+    "3.2 5B",
+    "3.3 8B",
     "4.1 8B"
    ],
    "source_date": "2024-12-10",
@@ -830,12 +1296,50 @@
      "url": "https://www.ibm.com/granite/docs/models/guardian",
      "reviewed_on": "2026-11-29",
      "review_level": "documentation"
+    },
+    {
+     "kind": "repository",
+     "title": "IBM Granite Guardian official evaluation repository (model version list)",
+     "url": "https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
     }
    ],
    "license": {
     "code": null,
     "weights": "Apache 2.0"
    }
+  },
+  {
+   "id": "guardagent",
+   "name": "GuardAgent",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "An LLM guard agent reasons over a target-agent specification, safety guard requests, and action logs, then translates its plan into executable guardrail code whose result admits or denies target actions.",
+   "notes": "The system generates a task plan, retrieves in-context demonstrations from memory, and produces guardrail code that calls a tool set or external engines for execution. Foundational family (pre-ledger). Policy: users supply natural-language safety guard requests at runtime. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2024-06-13",
+   "source_date_kind": "paper",
+   "description": "GuardAgent is a guard agent for other LLM agents. It converts user-specified safety requests into action plans and executable checks over target-agent inputs, outputs, and actions; the paper evaluates it on healthcare access-control and web-agent safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "GuardAgent: Safeguard LLM Agents via Knowledge-Enabled Reasoning",
+     "url": "https://arxiv.org/abs/2406.09187",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
   },
   {
    "id": "guardreasoner",
@@ -856,15 +1360,19 @@
     "rationale"
    ],
    "policy": "fixed",
-   "architecture": "Llama-family and related decoder models generate intermediate reasoning steps and a moderation label for prompt harmfulness, response harmfulness, or refusal detection.",
-   "notes": "Foundational family (pre-ledger). The paper uses Llama 3.2 1B and 3B and Llama 3.1 8B backbones, trained with reasoning supervised fine-tuning and hard-sample direct preference optimization. Policy: inference follows a designed instruction and the training datasets’ safety labels; arbitrary runtime policy input is not described. Calibration: not described in the sources. The related GuardReasoner-Omni release extends the same reasoning-and-label generation readout to text, images, video, and audio using a separately trained 3B/7B model family.",
-   "description": "GuardReasoner is a reasoning-based safeguard family that generates moderation results and intermediate reasoning for prompt and response harmfulness and refusal detection. The paper reports evaluation across 13 benchmarks and three guardrail tasks, with 1B, 3B, and 8B variants; a later Omni variant extends reasoning-based moderation to text, image, video, and audio inputs.",
+   "architecture": "Llama-family decoder models and Qwen2.5-VL models generate intermediate reasoning and textual moderation labels for prompt or response harmfulness; the GuardReasoner-VL variants accept text and image inputs.",
+   "notes": "The original paper uses Llama 3.2 1B and 3B and Llama 3.1 8B backbones, trained with reasoning supervised fine-tuning and hard-sample direct preference optimization. GuardReasoner-VL uses Qwen2.5-VL-Instruct 3B and 7B backbones and adds Eco variants; its paper describes reasoning SFT followed by online reinforcement learning. Policy: inference follows a designed instruction and the training datasets’ safety labels; arbitrary runtime policy input is not described. Calibration: not described in the sources. Foundational family (pre-ledger). The related GuardReasoner-Omni release extends the same reasoning-and-label generation readout to text, images, video, and audio using a separately trained 3B/7B model family.",
+   "description": "GuardReasoner is a reasoning-based safeguard family that generates moderation results and intermediate reasoning for prompt and response harmfulness and refusal detection. The original paper reports evaluation across 13 benchmarks and three guardrail tasks, with 1B, 3B, and 8B variants. The related GuardReasoner-VL models extend reasoning-based moderation to text and images with 3B and 7B variants, and report prompt and response harmfulness evaluations across text and multimodal benchmarks.",
    "variants": [
     "1B",
     "3B",
     "8B",
     "GuardReasoner-Omni 3B",
-    "GuardReasoner-Omni 7B"
+    "GuardReasoner-Omni 7B",
+    "GuardReasoner-VL 3B",
+    "GuardReasoner-VL 7B",
+    "GuardReasoner-VL-Eco 3B",
+    "GuardReasoner-VL-Eco 7B"
    ],
    "source_date": "2025-01-30",
    "source_date_kind": "paper",
@@ -889,9 +1397,59 @@
      "url": "https://github.com/zzh-thu-22/GuardReasoner-Omni",
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
+    },
+    {
+     "kind": "paper",
+     "title": "GuardReasoner-VL: Safeguarding VLMs via Reinforced Reasoning",
+     "url": "https://arxiv.org/abs/2505.11049",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "GuardReasoner-VL official repository",
+     "url": "https://github.com/yueliu1999/GuardReasoner-VL",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
     }
    ],
    "github_status": "author-linked"
+  },
+  {
+   "id": "guardtrace-vl",
+   "name": "GuardTrace-VL",
+   "category": "generative-label",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "severity",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A fine-tuned vision-language backbone generates structured analysis and a three-level safety judgment from complete Question-Thinking-Answer traces.",
+   "notes": "The model assesses the full multimodal QTA trace, including intermediate reasoning; labels are Safe (0), Potentially Harmful (0.5), or Harmful (1). The paper maps 0.5 to harmful for binary metrics. Policy: fixed risk categories based on S-Eval are used. Calibration: not described in the sources.",
+   "variants": [
+    "GuardTrace-VL-3B"
+   ],
+   "source_date": "2025-11-26",
+   "source_date_kind": "paper",
+   "description": "GuardTrace-VL moderates the full question, reasoning trace, and answer produced by multimodal reasoning systems, jointly using image and text. It generates structured analysis and a safety judgment and is evaluated on in-domain and out-of-domain test sets.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "GuardTrace-VL: Detecting Unsafe Multimodel Reasoning via Iterative Safety Supervision",
+     "url": "https://arxiv.org/abs/2511.20994",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
   },
   {
    "id": "haloguard",
@@ -1043,6 +1601,81 @@
    ]
   },
   {
+   "id": "hive-text-moderation",
+   "name": "Hive Text Moderation API",
+   "category": "api",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "response"
+   ],
+   "outputs": [
+    "category",
+    "severity"
+   ],
+   "policy": "hybrid",
+   "architecture": "A proprietary text-classification model returns category severity levels, alongside configurable rule-based pattern matches; model internals are undisclosed.",
+   "notes": "Documented interface: the text service classifies text across sexual, hate, violence, bullying, promotions and external-link classes and returns severity levels; rule-based pattern matching separately reports profanity, PII and user-added patterns. Hive states that it returns classification metadata and leaves enforcement to the customer. Policy: the moderation classes are fixed in the model, while users can add custom pattern-matching rules and choose their own severity thresholds and actions. Calibration: threshold and enforcement choices are left to customers; no score calibration method is described in the sources.",
+   "variants": [
+    "Text Moderation API v2",
+    "Text Moderation API v3"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "sources": [
+    {
+     "kind": "documentation",
+     "title": "Text Moderation - Overview",
+     "url": "https://docs.thehive.ai/docs/classification-text",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "Using Text Moderation API",
+     "url": "https://docs.thehive.ai/docs/text-moderation-api",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    }
+   ]
+  },
+  {
+   "id": "holoaegis",
+   "name": "HoloAegis",
+   "category": "compact",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "severity"
+   ],
+   "policy": "fixed",
+   "architecture": "A frozen BGE-Small encoder maps text to a unit-sphere embedding; Gibbs–Boltzmann free-energy differences over safe and unsafe K-means anchor banks produce a score that is thresholded into a verdict.",
+   "notes": "The paper describes a 3.2 MB anchor bank and a 0.15 ms geometric operator. Its separate multi-turn drift monitor computes dual-time-scale embedding averages and uses a logistic head; the authors report this result as promising with overlapping confidence intervals. Policy: safe and unsafe anchor corpora define a fixed binary taxonomy; no runtime policy text is described. Calibration: the decision threshold is locked on a held-out validation split, with test sets untouched.",
+   "variants": [
+    "BGE-Small-en-v1.5 text encoder; K-means anchor-bank implementation"
+   ],
+   "source_date": "2026-08-09",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "HoloAegis: Frozen Representation, Topological Inference — Minimally Parametric Safety Manifolds and Their Capability Boundaries for LLM Guardrails",
+     "url": "https://arxiv.org/abs/2608.08485",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "description": "HoloAegis is a compact text guardrail that keeps its encoder frozen and classifies inputs by comparing their embeddings with safe and unsafe anchor centroids. The paper evaluates toxicity, harmful-behavior, and oversafety boundaries on frozen test sets, and reports that its geometric scoring can complement policy-conditioned language-model guards.",
+   "github_status": "not-found"
+  },
+  {
    "id": "indicguard",
    "name": "IndicGuard",
    "category": "generative-label",
@@ -1170,6 +1803,51 @@
    ]
   },
   {
+   "id": "kanana-safeguard",
+   "name": "Kanana Safeguard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A Kanana causal decoder generates moderation labels for harmful utterances in user prompts and assistant responses under Kakao’s fixed risk policies.",
+   "notes": "Foundational family (pre-ledger). Kakao’s announcement describes Korean-focused harmful-content moderation and reports F1 evaluation; the linked 8B Hugging Face model repository showed 34 likes on 2026-11-29, meeting the paperless open-weight selection threshold. Policy: the model classifies against Kakao’s internal risk policies. Calibration: not described in the sources.",
+   "variants": [
+    "8B harmful-content model"
+   ],
+   "source_date": "2025-05-27",
+   "source_date_kind": "announcement",
+   "description": "Kanana Safeguard is Kakao’s Korean-focused guard model for detecting harmful utterances in user prompts and AI responses. The official release says it is based on Kakao’s Kanana language model and reports F1-based evaluation; the Hugging Face model card exposes the checkpoint as a text-generation model. Kakao also released separately scoped legal-risk and prompt-attack models, which are not represented by this harmful-content card.",
+   "license": {
+    "code": null,
+    "weights": "Apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "announcement",
+     "title": "Kakao announces Kanana Safeguard",
+     "url": "https://www.kakaocorp.com/page/detail/11568?lang=KOR",
+     "reviewed_on": "2026-11-29",
+     "review_level": "announcement"
+    },
+    {
+     "kind": "model-card",
+     "title": "kakaocorp/kanana-safeguard-8b",
+     "url": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+     "reviewed_on": "2026-11-29",
+     "review_level": "model-card"
+    }
+   ]
+  },
+  {
    "id": "kelp",
    "name": "Kelp",
    "category": "classifier-head",
@@ -1243,6 +1921,96 @@
     }
    ],
    "github_status": "not-found"
+  },
+  {
+   "id": "lakera-guard",
+   "name": "Check Point AI Guardrails (Lakera Guard API)",
+   "category": "api",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "hybrid",
+   "architecture": "The Guard API screens submitted message text against configured detectors and returns a flagged decision with detector labels; detector internals are undisclosed.",
+   "notes": "Documented interface: the Guard API can screen user and assistant messages and return an overall flagged result with an optional detector breakdown. The content-moderation detectors cover crime, hate, profanity, sexual content, violence, weapons and self-harm; separate prompt-defense functions are outside this card. Customers can tune detector sensitivity and create custom content-moderation guardrails. Policy: built-in categories are supplemented by custom guardrails configured in the project policy; no per-request natural-language policy is documented. Calibration: a results endpoint returns detector confidence levels for threshold analysis and policy tuning; the exact calibration procedure is not specified in the sources.",
+   "variants": [
+    "Guard API v2"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "sources": [
+    {
+     "kind": "documentation",
+     "title": "Content Moderation | Check Point AI Security",
+     "url": "https://docs.lakera.ai/docs/content-moderation",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "Screen content for threats | Check Point AI Security",
+     "url": "https://docs.lakera.ai/api-reference/lakera-api/guard/screen-content",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "Guard Results API Endpoint | Check Point AI Security",
+     "url": "https://docs.lakera.ai/docs/api/results",
+     "reviewed_on": "2026-11-29",
+     "review_level": "documentation"
+    }
+   ]
+  },
+  {
+   "id": "leg",
+   "name": "Lightweight Explainable Guardrail (LEG)",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A shared DeBERTa-v3 transformer encoder feeds a prompt-level binary classifier and a token-level explainability classifier, with attention pooling for the prompt readout.",
+   "notes": "Base models: DeBERTa-v3-xsmall, DeBERTa-v3-base and DeBERTa-v3-large encoders. Policy: fixed; safety labels come from labeled prompt safety datasets, with no runtime policy input described. Calibration: not described in the sources. The token explanations mark prompt words that support the overall safe/unsafe classification.",
+   "description": "The Lightweight Explainable Guardrail (LEG) is a multi-task prompt safety classifier with a shared DeBERTa-v3 encoder. An attention-pooled representation feeds a prompt classifier for the safe/unsafe verdict, while token representations feed an explanation classifier that marks words supporting the decision. The paper evaluates prompt classification and word-level explanations in-domain and out-of-domain on AEGIS2.0, WildGuardMix and ToxicChat0124.",
+   "variants": [
+    "LEG xs (DeBERTa-v3-xsmall)",
+    "LEG base (DeBERTa-v3-base)",
+    "LEG large (DeBERTa-v3-large)"
+   ],
+   "source_date": "2026-01-24",
+   "source_date_kind": "paper",
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "A Lightweight Explainable Guardrail for Prompt Safety (arXiv:2602.15853)",
+     "url": "https://arxiv.org/abs/2602.15853",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "Official LEG code repository",
+     "url": "https://github.com/clulab/releases/tree/master/acl2026-LEG",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
+    }
+   ]
   },
   {
    "id": "lionguard-2",
@@ -1456,6 +2224,85 @@
    ]
   },
   {
+   "id": "lpg",
+   "name": "Latent Policy Guardrail (LPG)",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A Qwen-family decoder compresses intent and policy reasoning into two continuous latent stages, then generates a verdict and violated policy indices.",
+   "notes": "The 4B model uses 4 intent and 6 policy latent positions. It outputs safe or unsafe with cited policy indices for unsafe cases. Policy: natural-language policy items are supplied at inference time. Calibration: not described in the sources.",
+   "variants": [
+    "4B"
+   ],
+   "source_date": "2026-05-17",
+   "source_date_kind": "paper",
+   "description": "LPG evaluates content against policies supplied at inference time. It compresses intent analysis and policy analysis into continuous latent states, then decodes a concise safe/unsafe verdict anchored to violated policy indices. The paper evaluates LPG-4B on policy guardrail benchmarks and reports an efficiency comparison with explicit-reasoning systems.",
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "LPG: Balancing Efficiency and Policy Reasoning in Latent Policy Guardrails",
+     "url": "https://arxiv.org/abs/2605.17329",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "SaFo-Lab/Latent_Policy_Guard",
+     "url": "https://github.com/SaFo-Lab/Latent_Policy_Guard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
+   "id": "lr-guard",
+   "name": "LR-Guard (Latent Reasoning Guardrail)",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A guard LoRA adapter on a frozen Llama-3.1-8B-Instruct backbone distills safe/unsafe dual-hypothesis reasoning into latent tokens and autoregressively generates a safe/unsafe winner and JSON verdict with evidence phrases; a separate LoRA adapter reconstructs reasoning traces on demand.",
+   "notes": "The guard adapter runs classification without explicit intermediate reasoning generation; the reconstruction adapter is activated only on request and its output is not fed back into the verdict. Variants are trained with AEGIS2.0, WildGuardMix or ToxicChat0124. Policy: a fixed safety-label task is trained into each variant; runtime policy input is not described. Calibration: not described in the sources.",
+   "variants": [
+    "LR-Guard-AEGIS2.0",
+    "LR-Guard-WildGuardMix",
+    "LR-Guard-ToxicChat0124"
+   ],
+   "source_date": "2026-10-13",
+   "source_date_kind": "paper",
+   "description": "LR-Guard is a prompt safety classifier that learns latent safe and unsafe interpretations and a comparison step from a frozen reasoning teacher. A guard adapter predicts a safe/unsafe verdict and evidence phrases, while a separate adapter can reconstruct human-readable reasoning traces when requested. The paper evaluates three dataset-trained variants on prompt safety classification, explanation extraction and reasoning reconstruction.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "Efficient Safety Guardrails through Latent Dual-Hypothesis Reasoning with On-Demand Trace Reconstruction",
+     "url": "https://arxiv.org/abs/2610.18304",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "mas-guard",
    "name": "MAS-Guard",
    "category": "policy-reasoning",
@@ -1607,6 +2454,52 @@
    ]
   },
   {
+   "id": "nemotron-safety-guard",
+   "name": "NVIDIA Nemotron Safety Guard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "runtime",
+   "architecture": "A LoRA-tuned Llama-3.1-8B-Instruct decoder generates safe/unsafe verdicts and violated policy categories as JSON text.",
+   "notes": "Foundational family (pre-ledger). The v3 model card documents 9 supported languages and evaluation on the Nemotron-Safety-Guard-Dataset-v3 test split, PolyGuardPrompts, RTP-LX, MultiJail, XSafety and Aya Red-teaming; CultureGuard reports its own multilingual benchmark evaluation. Policy: an instruction supplies the safety policy and taxonomy at inference time; the model card says categories can include novel hazards. Calibration: not described in the sources.",
+   "variants": [
+    "Llama-3.1-Nemotron-Safety-Guard-8B-v3 (multilingual)"
+   ],
+   "source_date": "2025-08-03",
+   "source_date_kind": "paper",
+   "description": "NVIDIA Nemotron Safety Guard is a multilingual safeguard family for classifying user prompts and assistant responses against safety policies. Its v3 release fine-tunes Llama-3.1-8B-Instruct with LoRA and generates JSON safe/unsafe labels plus violated categories. The CultureGuard paper evaluates the model on multilingual prompt and response safety benchmarks, including jailbreak test sets.",
+   "github_status": "not-found",
+   "license": {
+    "code": null,
+    "weights": "NVIDIA Open Model License"
+   },
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "CultureGuard: Towards Culturally-Aware Dataset and Guard Model for Multilingual Safety Applications",
+     "url": "https://arxiv.org/abs/2508.01710",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "model-card",
+     "title": "Llama-3.1-Nemotron-Safety-Guard-8B-v3",
+     "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3",
+     "reviewed_on": "2026-11-29",
+     "review_level": "model-card"
+    }
+   ]
+  },
+  {
    "id": "next-guard",
    "name": "NExT-Guard",
    "category": "classifier-head",
@@ -1636,6 +2529,84 @@
      "url": "https://arxiv.org/abs/2603.02219",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "omniguard",
+   "name": "OmniGuard",
+   "category": "classifier-head",
+   "inputs": [
+    "T",
+    "I",
+    "A"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary"
+   ],
+   "policy": "fixed",
+   "architecture": "A two-hidden-layer MLP classifier reads selected internal representations from an LLM or MLLM backbone and predicts prompt harmfulness.",
+   "notes": "Foundational family (pre-ledger). The paper selects language- or modality-aligned layers using U-Score and evaluates harmful-prompt classification on text, image and audio benchmarks. Policy: the classifier predicts the fixed harmfulness labels in its evaluation data; runtime policy input is not described. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2025-05-29",
+   "source_date_kind": "paper",
+   "description": "OmniGuard classifies harmful prompts using internal representations from the model that will generate the response. It selects backbone layers whose representations align across languages or modalities, then fits a lightweight two-hidden-layer MLP classifier. The paper evaluates the approach across multilingual text, image and audio safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "OmniGuard: An Efficient Approach for AI Safety Moderation Across Languages and Modalities",
+     "url": "https://arxiv.org/abs/2505.23856",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "omniguard-omni-modal",
+   "name": "OmniGuard (Omni-Modal)",
+   "category": "generative-label",
+   "inputs": [
+    "T",
+    "I",
+    "A",
+    "V"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "An omni-modal language-model backbone generates a safety label, violated categories, and a natural-language critique conditioned on policy guidelines.",
+   "notes": "The model family has 3B and 7B variants and uses text, image, audio, video, and cross-modal inputs. Policy: safety policy guidelines are provided as an inference condition, while the instruction template is fixed. Calibration: not described in the sources.",
+   "variants": [
+    "OmniGuard-3B",
+    "OmniGuard-7B"
+   ],
+   "source_date": "2025-12-02",
+   "source_date_kind": "paper",
+   "description": "OmniGuard (Omni-Modal) performs safety moderation across text, images, audio, video, and combinations of modalities. Its structured generated output includes a safe or unsafe judgment, violation categories, and an explanatory critique; the paper reports evaluations across 15 benchmarks.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "OmniGuard: Unified Omni-Modal Guardrails with Deliberate Reasoning",
+     "url": "https://arxiv.org/abs/2512.02306",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "project",
+     "title": "OmniGuard project page",
+     "url": "https://luka-group.github.io/OmniGuard_webpage/",
+     "reviewed_on": "2026-11-29",
+     "review_level": "project"
     }
    ]
   },
@@ -1738,6 +2709,52 @@
    }
   },
   {
+   "id": "pguard",
+   "name": "PGuard",
+   "category": "classifier-head",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "severity"
+   ],
+   "policy": "fixed",
+   "architecture": "A set of task heads classifies per-token risk from dynamic layer-gated hidden representations of a frozen multimodal backbone, using a stateless, EMA-attention or GRU representation module.",
+   "notes": "The system returns per-token risk scores and supports sequence modeling of preceding content; deployments choose their own actions and thresholds. Policy: the source describes fixed learned safety risk categories; category-specific thresholds and enforcement actions are configured by the deployment. Calibration: the paper describes risk classification and configurable thresholds but no separate calibration procedure.",
+   "variants": [
+    "PGuard stateless",
+    "PGuard EMA-attention",
+    "PGuard GRU"
+   ],
+   "source_date": "2026-11-02",
+   "source_date_kind": "paper",
+   "description": "PGuard is a native streaming safety classifier that reads text and image queries and scores prompt and generated response tokens. It dynamically selects and combines hidden representations from a frozen multimodal backbone, then applies token-level risk classifiers; sequence variants retain risk evidence through EMA-attention or a GRU. The paper evaluates the system on more than 30 text and multimodal benchmarks and real-world traffic.",
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "PGuard: A Native, Streaming, and Plug-in Guardrail for Multimodal Large Language Models",
+     "url": "https://arxiv.org/abs/2611.02791",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "Alibaba-AAIG/PGuard repository",
+     "url": "https://github.com/Alibaba-AAIG/PGuard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
    "id": "pl-guard",
    "name": "PL-Guard",
    "category": "policy-reasoning",
@@ -1769,6 +2786,50 @@
      "review_level": "paper"
     }
    ]
+  },
+  {
+   "id": "policyshiftguard",
+   "name": "PolicyShiftGuard",
+   "category": "generative-label",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A policy-conditioned vision-language guardrail generates a structured pass/block label and, for a block, the violated category; an optional think-mode emits a rationale before the label.",
+   "notes": "The family includes PolicyShiftGuard-3B and PolicyShiftGuard-7B. Its two-stage training uses Randomized Policy SFT followed by Boundary-Pair Policy Adaptation, which trains same-image pairs to flip decisions when the active policy changes. Policy: policy bundles are supplied in context at inference, so the policy is runtime. Calibration: no score calibration method is described in the sources; the model emits structured labels.",
+   "variants": [
+    "PolicyShiftGuard-3B",
+    "PolicyShiftGuard-7B"
+   ],
+   "source_date": "2026-07-07",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "PolicyShiftGuard: Benchmarking and Improving Policy-Adaptive Image Guardrails",
+     "url": "https://arxiv.org/abs/2607.05910",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "ssmisya/PolicyShiftGuard official repository",
+     "url": "https://github.com/ssmisya/PolicyShiftGuard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "project"
+    }
+   ],
+   "description": "PolicyShiftGuard is a policy-adaptive image guardrail that can change its decision for the same image when the active moderation policy changes. The paper introduces a 3B and 7B model trained with randomized policy instructions and paired pass/block examples, and evaluates policy-sensitive performance on PolicyShiftBench and transfer benchmarks.",
+   "github_status": "author-linked"
   },
   {
    "id": "polyguard",
@@ -1836,6 +2897,56 @@
      "url": "https://arxiv.org/abs/2512.23573",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "promptshield",
+   "name": "PromptShield",
+   "category": "classifier-head",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A RoBERTa-base encoder with a sequence-classification head predicts irrelevant, safe, or unsafe prompt labels.",
+   "notes": "The model is used as a pre-filter for CS education prompts; its taxonomy includes academic integrity and harmful coding requests. The Hugging Face card reports argmax over logits and softmax confidence. Policy: a fixed three-class CS education taxonomy is learned in the weights. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2026-01-22",
+   "source_date_kind": "paper",
+   "description": "PromptShield classifies user prompts for computer science education workflows as irrelevant, safe, or unsafe. It is intended to filter prompts before they reach an AI coding assistant; the paper evaluates it on a manually curated test set.",
+   "github_status": "author-linked",
+   "license": {
+    "code": null,
+    "weights": "apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "CodeGuard: Improving LLM Guardrails in CS Education",
+     "url": "https://arxiv.org/abs/2602.02509",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "CodeGuard repository",
+     "url": "https://github.com/mraihan-gmu/CodeGuard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "model-card",
+     "title": "PromptShield model card",
+     "url": "https://huggingface.co/md-nishat-008/PromptShield",
+     "reviewed_on": "2026-11-29",
+     "review_level": "model-card"
     }
    ]
   },
@@ -1930,6 +3041,41 @@
    ]
   },
   {
+   "id": "r2-guard",
+   "name": "R²-Guard",
+   "category": "logit-score",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "severity"
+   ],
+   "policy": "fixed",
+   "architecture": "Category-specific unsafety classifiers feed a Markov logic network or probabilistic-circuit reasoning component that outputs an overall unsafety probability.",
+   "notes": "Foundational family (pre-ledger). The paper evaluates R²-Guard using multiple safety benchmarks and jailbreak attacks; the reasoning component is implemented with either Markov logic networks or probabilistic circuits. Policy: category relations and logical safety rules are encoded in the fixed reasoning component. Calibration: the source describes probabilistic outputs but no separate calibration procedure.",
+   "variants": [
+    "Markov logic network reasoning",
+    "Probabilistic circuit reasoning"
+   ],
+   "source_date": "2024-07-08",
+   "source_date_kind": "paper",
+   "description": "R²-Guard combines data-driven, category-specific unsafe-content predictors with a probabilistic reasoning component. It passes category probabilities and logical safety rules to either a Markov logic network or a probabilistic circuit, which returns the probability that an input or output prompt is unsafe. The paper evaluates the family on safety benchmarks and jailbreak attacks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "R²-Guard: Robust Reasoning Enabled LLM Guardrail via Knowledge-Enhanced Logical Reasoning",
+     "url": "https://arxiv.org/abs/2407.05557",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "realguard",
    "name": "RealGuard",
    "category": "generative-label",
@@ -1965,6 +3111,48 @@
      "review_level": "paper"
     }
    ]
+  },
+  {
+   "id": "repolicy",
+   "name": "RePolicy",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "rationale",
+    "category"
+   ],
+   "policy": "runtime",
+   "architecture": "A trained guard model selects a policy from a supplied library, assesses an agent trajectory against it, and produces a safety judgment with rationale.",
+   "notes": "Policy: candidate safety policies are supplied as a library; RePolicy learns to select the applicable policy and apply it to the trajectory. Calibration: not described in the sources. The paper evaluates agent trajectories and discusses future work for live safeguarding.",
+   "variants": [
+    "RePolicy-4B"
+   ],
+   "source_date": "2026-08-25",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "RePolicy: Learning to Select and Apply Safety Policies for Agent Safeguards",
+     "url": "https://arxiv.org/abs/2608.24275",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "JiangHoucheng/RePolicy",
+     "url": "https://github.com/JiangHoucheng/RePolicy",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "description": "RePolicy jointly selects a safety policy from a candidate library and judges whether an agent trajectory satisfies it. The paper trains RePolicy with supervised demonstrations followed by reinforcement learning and evaluates safety detection and policy selection across six agent-safety benchmarks.",
+   "github_status": "author-linked"
   },
   {
    "id": "responseguard",
@@ -2003,6 +3191,48 @@
      "kind": "repository",
      "title": "ndb796/ResponseGuard repository (linked from the paper)",
      "url": "https://github.com/ndb796/ResponseGuard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
+   "id": "roblox-guard-1",
+   "name": "Roblox Guard 1.0",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A Llama-3.1-8B-Instruct backbone generates moderation labels, categories, and optional chain-of-thought rationales from embedded policy instructions.",
+   "notes": "The training process uses synthetic and public data, chain-of-thought rationales, and input inversion that varies the order of output components. The model is evaluated on prompt- and response-level benchmarks. Policy: category definitions are supplied in the prompt and the authors report generalization to unseen taxonomies. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2025-12-05",
+   "source_date_kind": "paper",
+   "description": "Roblox Guard 1.0 is an instruction-tuned moderation model designed for input and output safety classification. It generates binary violation decisions and categories, with rationales in some formats; the paper evaluates it across general safety benchmarks and a platform-specific policy set.",
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "Taxonomy-Adaptive Moderation Model with Robust Guardrails for Large Language Models",
+     "url": "https://arxiv.org/abs/2512.05339",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "Roblox Guard 1.0 repository",
+     "url": "https://github.com/Roblox/RobloxGuard-1.0",
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
     }
@@ -2097,6 +3327,75 @@
    ]
   },
   {
+   "id": "safelens",
+   "name": "SafeLens",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T",
+    "V"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A Qwen3-VL embedding model feeds a probe classifier for fast decisions; uncertain video cases route to a Qwen3.5-VL reasoning decoder that generates a policy-specific label.",
+   "notes": "SafeLens-S1 uses a probe trained on Qwen3-VL-2B hidden representations plus a frame captioner; SafeLens-S2 applies policy-specific chain-of-thought reasoning using Qwen3.5-27B. Confidence threshold routing is used. Policy: a textual policy prompt is provided with the video. Calibration: confidence threshold selection is analyzed in Appendix D; tau=0.9 is the default setting.",
+   "variants": [
+    "SafeLens-S1",
+    "SafeLens-S2"
+   ],
+   "source_date": "2026-05-17",
+   "source_date_kind": "paper",
+   "description": "SafeLens is a video moderation framework that routes inputs between fast classification and slower policy-aware reasoning. SafeLens-S1 classifies video from hidden representations and produces frame captions; when the probe confidence is below a threshold, SafeLens-S2 receives the video, policy prompt, captions, and probe scores and generates a structured reasoning response from which the category is extracted. The paper evaluates the combined system and its components on video safety benchmarks.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "SafeLens: Deliberate and Efficient Video Guardrails with Fast-and-Slow Screening",
+     "url": "https://arxiv.org/abs/2605.17610",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "safewatch",
+   "name": "SafeWatch",
+   "category": "generative-label",
+   "inputs": [
+    "T",
+    "V"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A video multimodal language model encodes policy chunks in parallel, uses policy-to-video cross-attention to prune visual tokens, then autoregressively generates per-policy safety flags and their explanations.",
+   "notes": "SafeWatch pairs event-based video sampling with parallel equivalent policy encoding and policy-aware adaptive pruning, and is trained in three successive stages. Foundational family (pre-ledger). Policy: a set of customized safety policies is provided as text for each guardrail task. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2024-12-09",
+   "source_date_kind": "paper",
+   "description": "SafeWatch is a video guardrail model that evaluates video content against customized safety policies. It returns a binary flag for each policy plus a video description and policy-grounded explanation; the paper introduces SafeWatch-Bench and reports evaluations on that benchmark and existing video-safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "SafeWatch: An Efficient Safety-Policy Following Video Guardrail Model with Transparent Explanations",
+     "url": "https://arxiv.org/abs/2412.06878",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
    "id": "salmonn-guard",
    "name": "SALMONN-Guard",
    "category": "generative-label",
@@ -2129,6 +3428,40 @@
      "review_level": "paper"
     }
    ]
+  },
+  {
+   "id": "saplingguard",
+   "name": "SaplingGuard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "A model-agnostic multi-agent guardrail retrieves structured risk rules, then an LLM risk agent emits matched rule IDs, categories, a harmfulness verdict and rationale before an optimization agent rewrites risky prompts or supplies downstream guidance.",
+   "notes": "Policy: a structured knowledge base supplies fixed risk rules and mitigation policies; the user profile and dialogue provide contextual inputs. Calibration: not described in the sources.",
+   "variants": [],
+   "source_date": "2026-09-27",
+   "source_date_kind": "paper",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "SaplingGuard: A Multidimensional-Profile-Aware Multi-Agent Guardrail for Developmentally Safe Adolescent-LLM Interaction",
+     "url": "https://arxiv.org/abs/2609.35892",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ],
+   "description": "SaplingGuard combines user-profile construction, profile-aware retrieval over structured safety rules, contextual risk assessment, and intent-preserving prompt optimization for adolescent-LLM interactions. Its risk agent returns structured rule matches, categories, a harmfulness judgment, and rationale, while the optimization agent rewrites risky prompts or provides handling guidance to the downstream model. The paper evaluates the system on SaplingBench across ten adolescent profiles and nine downstream LLMs.",
+   "github_status": "not-found"
   },
   {
    "id": "scope",
@@ -2197,6 +3530,117 @@
      "kind": "paper",
      "title": "SEA-Guard: Culturally Grounded Multilingual Safeguard for Southeast Asia",
      "url": "https://arxiv.org/abs/2602.01618",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "sentguard",
+   "name": "SentGuard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "response",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "A Qwen3-4B-Instruct decoder fine-tuned with LoRA generates structured safety annotations for sentence-level response prefixes.",
+   "notes": "The paper uses Qwen3-4B-Instruct-2507 as its base and reports transfer across Qwen2.5 and Qwen3 backbones. Its streaming system buffers sentence chunks and releases only verified content. Policy: the model applies the paper-defined harm categories and safe/uncertain/unsafe labels. Calibration: a decision threshold is used, but no threshold calibration method is described in the sources.",
+   "variants": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen2.5-7B-Instruct",
+    "Qwen3-4B-Instruct",
+    "Qwen3-30B-A3B-Instruct"
+   ],
+   "source_date": "2026-06-01",
+   "source_date_kind": "paper",
+   "description": "SentGuard moderates generated responses at sentence boundaries while the target language model continues decoding. It is trained on full conversations and sentence-prefix examples with structured labels for response mode, risk level, unsafe categories, and final safety state. At deployment, a waiting buffer holds generated sentence chunks until SentGuard evaluates the corresponding response prefix. The paper reports results on five safety benchmarks and several Qwen-family backbones.",
+   "github_status": "not-found",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "SentGuard: Sentence-Level Streaming Guardrails for Large Language Models",
+     "url": "https://arxiv.org/abs/2606.02041",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "sguard-v1",
+   "name": "SGuard-v1",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response",
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category"
+   ],
+   "policy": "fixed",
+   "architecture": "Granite-3.3-2B-Instruct backbones generate special-token safety class predictions, with binary confidences available for the content filter.",
+   "notes": "The system includes ContentFilter and JailbreakFilter; the catalog scope is represented by its content moderation component, while the standalone jailbreak detector remains out of scope. ContentFilter uses ten special tokens for safe/unsafe predictions across five risk categories and is evaluated on English and Korean. Policy: a fixed five-group MLCommons hazard taxonomy is trained into ContentFilter. Calibration: category thresholds may be configured at serving time, but a calibration method is not described in the sources.",
+   "variants": [
+    "SGuard-ContentFilter-2B-v1",
+    "SGuard-JailbreakFilter-2B-v1"
+   ],
+   "source_date": "2025-11-16",
+   "source_date_kind": "paper",
+   "description": "SGuard-v1 is a bilingual guardrail system built on Granite-3.3-2B-Instruct. Its ContentFilter classifies prompts and responses using a five-group safety taxonomy, while a separate JailbreakFilter detects adversarial prompts; evaluations cover public and proprietary English and Korean benchmarks.",
+   "github_status": "not-found",
+   "license": {
+    "code": null,
+    "weights": "Apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "SGuard-v1: Safety Guardrail for Large Language Models",
+     "url": "https://arxiv.org/abs/2511.12497",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "shieldagent",
+   "name": "ShieldAgent",
+   "category": "policy-reasoning",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "conversation"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "runtime",
+   "architecture": "A policy-reasoning guard agent converts supplied policy documents into action-based probabilistic rule circuits, retrieves relevant circuits for each proposed agent action, and uses a language-model-generated shielding plan plus executable verification code to return a safety verdict.",
+   "notes": "Its action-based safety policy model contains extracted and refined verifiable rules; inference combines relevant rule circuits, a hybrid memory module, shielding operations, executable formal verification, and probabilistic inference. Foundational family (pre-ledger). Policy: policy documents are supplied to construct or update the policy model, which is then applied to agent trajectories. Calibration: rule weights are learned from real or simulated data; no further output-score calibration procedure is described.",
+   "variants": [],
+   "source_date": "2025-03-26",
+   "source_date_kind": "paper",
+   "description": "ShieldAgent checks the action trajectories of other agents against explicit safety policies. It extracts and refines rules from policy documents, organizes them into action-based probabilistic rule circuits, then verifies relevant actions and reports a binary decision, violated rules, and an explanation. The paper evaluates it on ShieldAgent-Bench and three existing agent-safety benchmarks.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
+     "url": "https://arxiv.org/abs/2503.22738",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
     }
@@ -2722,6 +4166,40 @@
      "kind": "paper",
      "title": "WildGuard: Open One-Stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs",
      "url": "https://arxiv.org/abs/2406.18495",
+     "reviewed_on": "2026-11-29",
+     "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "x-guard",
+   "name": "X-Guard",
+   "category": "generative-label",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt"
+   ],
+   "outputs": [
+    "binary",
+    "category",
+    "rationale"
+   ],
+   "policy": "fixed",
+   "architecture": "An mBART-50 translation and routing pipeline feeds non-English text to a Qwen2.5-Instruct 3B decoder that generates safety labels, category codes and an assessment.",
+   "notes": "Foundational family (pre-ledger). The paper reports evaluation on a 65K-sample dataset spanning 132 languages. X-Guard is distinct from the separately cataloged YuFeng-XGuard family. Policy: the evaluator uses the fixed safety categories described in the paper. Calibration: not described in the sources.",
+   "variants": [
+    "3B evaluator; mBART-50 multilingual translation module"
+   ],
+   "source_date": "2025-04-11",
+   "source_date_kind": "paper",
+   "description": "X-Guard is a multilingual content moderation agent. Its pipeline routes multilingual user text through language detection, an mBART-50 translation module where needed, and a Qwen2.5-Instruct 3B evaluator. The evaluator generates a safety assessment, a safe or unsafe label, and category codes; the paper evaluates safety and category classification across 132 languages.",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "X-Guard: Multilingual Guard Agent for Content Moderation",
+     "url": "https://arxiv.org/abs/2504.08848",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
     }

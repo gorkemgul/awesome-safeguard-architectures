@@ -73,7 +73,7 @@ Paper or developer figures retain attribution and their original download URL in
 
 The [collection](safeguard-arxiv-daily.md) screens every paper returned by the pinned arXiv API query first submitted **on or after 2025-10-29**, the date of the gpt-oss-safeguard announcement. The query is:
 
-`abs:"guard model" OR abs:"guardrail model" OR abs:"safety classifier" OR abs:"policy-following" OR ti:"Guard"`
+`abs:"guard model" OR abs:"guardrail model" OR abs:"safety classifier" OR abs:"policy-following" OR ti:"Guard" OR abs:"safeguard model" OR abs:"moderation model" OR abs:"safety guard" OR ti:"guardrail" OR ti:"safeguard"`
 
 The [ledger](../data/safeguard-arxiv-daily.json) records the query, retrieval date, checksum and a decision and reason for each paper. The reasons are:
 

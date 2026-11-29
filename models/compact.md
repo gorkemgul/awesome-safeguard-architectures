@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**3 models · Reviewed 2026-11-29**
+**4 models · Reviewed 2026-11-29**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,6 +17,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input · target → output | Policy |
 | --- | --- | --- | --- |
+| [HoloAegis](#holoaegis) | 2026-08-09 | T · prompt, conversation → binary, severity | fixed |
 | [LionGuard 2](#lionguard-2) | 2025-07-21 | T · prompt, response → binary, category, severity | fixed |
 | [Nemotron 3.5 Content Safety Moderator](#nemotron-3-5-content-safety) | 2026-08-27 | T, I · prompt, response → binary, category, rationale | hybrid |
 | [Opir](#opir) | 2026-05-28 | T · prompt, response → binary, category | hybrid |
@@ -24,6 +25,31 @@ Dates refer to papers or announcements, not necessarily model releases.
 </details>
 
 ## Architectures
+
+<a id="holoaegis"></a>
+
+### HoloAegis
+
+A frozen BGE-Small encoder maps text to a unit-sphere embedding; Gibbs–Boltzmann free-energy differences over safe and unsafe K-means anchor banks produce a score that is thresholded into a verdict.
+
+HoloAegis is a compact text guardrail that keeps its encoder frozen and classifies inputs by comparing their embeddings with safe and unsafe anchor centroids. The paper evaluates toxicity, harmful-behavior, and oversafety boundaries on frozen test sets, and reports that its geometric scoring can complement policy-conditioned language-model guards.
+
+[Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found
+
+![HoloAegis — Architecture reconstructed from §§3.1–3.2 and §4.2](../assets/architectures/holoaegis-architecture.svg)
+
+*Architecture reconstructed from §§3.1–3.2 and §4.2 · [Source](https://arxiv.org/abs/2608.08485)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, conversation → binary, severity · **Policy:** fixed
+
+The paper describes a 3.2 MB anchor bank and a 0.15 ms geometric operator. Its separate multi-turn drift monitor computes dual-time-scale embedding averages and uses a logistic head; the authors report this result as promising with overlapping confidence intervals. Policy: safe and unsafe anchor corpora define a fixed binary taxonomy; no runtime policy text is described. Calibration: the decision threshold is locked on a held-out validation split, with test sets untouched.
+
+**Variants:** BGE-Small-en-v1.5 text encoder; K-means anchor-bank implementation.
+
+</details>
 
 <a id="lionguard-2"></a>
 

@@ -57,7 +57,7 @@ class DailyTest(unittest.TestCase):
 
     def test_query(self):
         q = fetch_arxiv.query_for(date(2026, 11, 29))
-        for term in ('abs:"guard model"', 'abs:"guardrail model"', 'abs:"safety classifier"', 'abs:"policy-following"', 'ti:"Guard"'):
+        for term in ('abs:"guard model"', 'abs:"guardrail model"', 'abs:"safety classifier"', 'abs:"policy-following"', 'ti:"Guard"', 'abs:"safeguard model"', 'abs:"moderation model"', 'abs:"safety guard"', 'ti:"guardrail"', 'ti:"safeguard"'):
             self.assertIn(term, q)
         self.assertNotIn("Jev", q)
         self.assertIn("submittedDate:[202510290000 TO 202611292359]", q)
