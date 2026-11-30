@@ -579,7 +579,7 @@
    "variants": [],
    "source_date": "2026-05-27",
    "source_date_kind": "paper",
-   "github_status": "author-linked",
+   "github_status": "not-found",
    "sources": [
     {
      "kind": "paper",
@@ -587,13 +587,6 @@
      "url": "https://arxiv.org/abs/2605.29068",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "SiddSai/CoLaGuard repository README",
-     "url": "https://github.com/SiddSai/CoLaGuard",
-     "reviewed_on": "2026-11-29",
-     "review_level": "readme"
     }
    ]
   },
@@ -883,7 +876,11 @@
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
     }
-   ]
+   ],
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "finguard",
@@ -907,7 +904,7 @@
    "variants": [],
    "source_date": "2026-05-28",
    "source_date_kind": "paper",
-   "github_status": "author-linked",
+   "github_status": "not-found",
    "sources": [
     {
      "kind": "paper",
@@ -915,13 +912,6 @@
      "url": "https://arxiv.org/abs/2605.29427",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "AI4Finance-Foundation/FinGuard",
-     "url": "https://github.com/AI4Finance-Foundation/FinGuard",
-     "reviewed_on": "2026-11-29",
-     "review_level": "readme"
     }
    ]
   },
@@ -965,7 +955,11 @@
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
     }
-   ]
+   ],
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "freostream",
@@ -1065,12 +1059,16 @@
     },
     {
      "kind": "repository",
-     "title": "urchade/GLiGuard",
-     "url": "https://github.com/urchade/GLiGuard",
+     "title": "fastino-ai/GLiGuard",
+     "url": "https://github.com/fastino-ai/GLiGuard",
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
     }
-   ]
+   ],
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "gliner-guard",
@@ -1089,7 +1087,7 @@
    ],
    "policy": "fixed",
    "architecture": "A GLiNER2 encoder with a span-label classification readout predicts safety categories and PII spans in a single forward pass.",
-   "notes": "The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources.",
+   "notes": "The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).",
    "variants": [
     "GLiGuard uni-encoder",
     "GLiGuard shared-weight bi-encoder",
@@ -2264,7 +2262,11 @@
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
     }
-   ]
+   ],
+   "license": {
+    "code": "MIT",
+    "weights": null
+   }
   },
   {
    "id": "lr-guard",
@@ -2752,7 +2754,11 @@
      "reviewed_on": "2026-11-29",
      "review_level": "readme"
     }
-   ]
+   ],
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "pl-guard",
@@ -2829,7 +2835,11 @@
     }
    ],
    "description": "PolicyShiftGuard is a policy-adaptive image guardrail that can change its decision for the same image when the active moderation policy changes. The paper introduces a 3B and 7B model trained with randomized policy instructions and paired pass/block examples, and evaluates policy-sensitive performance on PolicyShiftBench and transfer benchmarks.",
-   "github_status": "author-linked"
+   "github_status": "author-linked",
+   "license": {
+    "code": "MIT",
+    "weights": null
+   }
   },
   {
    "id": "polyguard",
@@ -3152,7 +3162,11 @@
     }
    ],
    "description": "RePolicy jointly selects a safety policy from a candidate library and judges whether an agent trajectory satisfies it. The paper trains RePolicy with supervised demonstrations followed by reinforcement learning and evaluates safety detection and policy selection across six agent-safety benchmarks.",
-   "github_status": "author-linked"
+   "github_status": "author-linked",
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "responseguard",
@@ -3279,7 +3293,11 @@
      "review_level": "readme"
     }
    ],
-   "github_status": "author-linked"
+   "github_status": "author-linked",
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "safeatlas-guard",
@@ -3934,7 +3952,11 @@
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
     }
-   ]
+   ],
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   }
   },
   {
    "id": "stepguard",

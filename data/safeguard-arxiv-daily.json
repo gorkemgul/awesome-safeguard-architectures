@@ -3748,14 +3748,7 @@
    "reason": "distinct-safeguard-system",
    "first_submitted": "2026-05-28",
    "model_id": "finguard",
-   "catalog_action": "added",
-   "repository_evidence": [
-    {
-     "url": "https://github.com/AI4Finance-Foundation/FinGuard",
-     "evidence_url": "https://arxiv.org/abs/2605.29427",
-     "verification": "paper-link"
-    }
-   ]
+   "catalog_action": "added"
   },
   {
    "arxiv_id": "2605.29251",
@@ -4238,7 +4231,7 @@
    "catalog_action": "added",
    "repository_evidence": [
     {
-     "url": "https://github.com/urchade/GLiGuard",
+     "url": "https://github.com/fastino-ai/GLiGuard",
      "evidence_url": "https://arxiv.org/abs/2605.07982",
      "verification": "paper-link"
     }

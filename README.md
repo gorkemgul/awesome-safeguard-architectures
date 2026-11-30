@@ -331,7 +331,7 @@ This system checks single-turn mental-health chatbot replies against four clinic
 
 CoLaGuard is a latent-reasoning safeguard for prompt and response moderation. Its staged training progressively replaces explicit rationale tokens with recurrent latent states, and at inference it processes a fixed latent span before generating the final safety labels. The paper evaluates it across ten prompt and response moderation settings spanning eight benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard) · [Details](models/generative-label.md#colaguard)
+[Paper](https://arxiv.org/abs/2605.29068) · GitHub: no author-linked repository found · [Details](models/generative-label.md#colaguard)
 
 ![CoLaGuard — Figure 1](assets/architectures/colaguard.png)
 
@@ -439,7 +439,7 @@ ExpGuard is a family of LLM content moderators trained for harmful prompts and r
 
 FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.
 
-[Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard) · [Details](models/generative-label.md#finguard)
+[Paper](https://arxiv.org/abs/2605.29427) · GitHub: no author-linked repository found · [Details](models/generative-label.md#finguard)
 
 ![FinGuard — Figure 1](assets/architectures/finguard.png)
 
@@ -487,7 +487,7 @@ GGuard (GemmaGuard) is a Gemma 3-12B moderation model for prompt and response sa
 
 GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It composes task names, label names and descriptions with the text in a single input sequence, supporting prompt and response safety, refusal detection, harm categories and jailbreak strategies in one non-autoregressive pass. The paper evaluates the model on nine safety benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard) · [Details](models/classifier-head.md#gliguard)
+[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/fastino-ai/GLiGuard) · [Details](models/classifier-head.md#gliguard)
 
 ![GLiGuard — Figure 1](assets/architectures/gliguard.png)
 

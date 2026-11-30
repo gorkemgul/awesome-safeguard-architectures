@@ -10,7 +10,7 @@ Screens all **641 papers** returned by the pinned arXiv API query `(abs:"guard m
 
 Datasets, benchmarks, red-teaming studies and evaluations, training or alignment methods applied to existing models, standalone prompt-injection or jailbreak detectors, LLM-as-judge setups and applications are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.
 
-Every family below has a description, a local image and paper links. **25** have author-linked GitHub sources; **44** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **42** images come from primary sources; **5** are source-based architecture diagrams; **22** are labeled editorial input/output diagrams.
+Every family below has a description, a local image and paper links. **23** have author-linked GitHub sources; **46** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **42** images come from primary sources; **5** are source-based architecture diagrams; **22** are labeled editorial input/output diagrams.
 
 Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/safeguard-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -700,7 +700,7 @@ Opir is a family of encoder-based guardrail classifiers built on the GLiClass ar
 
 FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.
 
-[Paper](https://arxiv.org/abs/2605.29427) · [GitHub](https://github.com/AI4Finance-Foundation/FinGuard)
+[Paper](https://arxiv.org/abs/2605.29427) · GitHub: no author-linked repository found
 
 ![FinGuard — Figure 1](../assets/architectures/finguard.png)
 
@@ -714,7 +714,7 @@ FinGuard is a financial regulatory compliance detector trained from Chinese regu
 
 CoLaGuard is a latent-reasoning safeguard for prompt and response moderation. Its staged training progressively replaces explicit rationale tokens with recurrent latent states, and at inference it processes a fixed latent span before generating the final safety labels. The paper evaluates it across ten prompt and response moderation settings spanning eight benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.29068) · [GitHub](https://github.com/SiddSai/CoLaGuard)
+[Paper](https://arxiv.org/abs/2605.29068) · GitHub: no author-linked repository found
 
 ![CoLaGuard — Figure 1](../assets/architectures/colaguard.png)
 
@@ -756,7 +756,7 @@ LPG evaluates content against policies supplied at inference time. It compresses
 
 GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It composes task names, label names and descriptions with the text in a single input sequence, supporting prompt and response safety, refusal detection, harm categories and jailbreak strategies in one non-autoregressive pass. The paper evaluates the model on nine safety benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard)
+[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/fastino-ai/GLiGuard)
 
 ![GLiGuard — Figure 1](../assets/architectures/gliguard.png)
 

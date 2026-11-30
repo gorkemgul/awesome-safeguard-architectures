@@ -312,7 +312,7 @@ A schema-conditioned bidirectional transformer encoder extracts contextualized c
 
 GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It composes task names, label names and descriptions with the text in a single input sequence, supporting prompt and response safety, refusal detection, harm categories and jailbreak strategies in one non-autoregressive pass. The paper evaluates the model on nine safety benchmarks.
 
-[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/urchade/GLiGuard)
+[Paper](https://arxiv.org/abs/2605.07982) · [GitHub](https://github.com/fastino-ai/GLiGuard)
 
 ![GLiGuard — Figure 1](../assets/architectures/gliguard.png)
 
@@ -324,6 +324,8 @@ GLiGuard is a compact schema-conditioned encoder for LLM content moderation. It 
 **Input · target → output:** T · prompt, response → binary, category · **Policy:** runtime
 
 Base model: the paper reports the microsoft/deberta-v3-base encoder checkpoint for its experiments. Policy: task schemas and candidate labels are composed into the input sequence at inference, so supported tasks can be selected dynamically. Calibration: multi-label predictions use sigmoid probabilities and per-task thresholds; single-label predictions use softmax and argmax. The source supports text input only.
+
+**License:** code: Apache-2.0.
 
 </details>
 
@@ -346,7 +348,7 @@ GLiNER Guard (GLiGuard) is an encoder-based safeguard family that classifies pro
 
 **Input · target → output:** T · prompt, response → binary, category · **Policy:** fixed
 
-The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources.
+The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).
 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
@@ -596,6 +598,8 @@ PGuard is a native streaming safety classifier that reads text and image queries
 
 The system returns per-token risk scores and supports sequence modeling of preceding content; deployments choose their own actions and thresholds. Policy: the source describes fixed learned safety risk categories; category-specific thresholds and enforcement actions are configured by the deployment. Calibration: the paper describes risk classification and configurable thresholds but no separate calibration procedure.
 
+**License:** code: Apache-2.0.
+
 **Variants:** PGuard stateless; PGuard EMA-attention; PGuard GRU.
 
 </details>
@@ -772,6 +776,8 @@ SIREN detects harmful prompts and responses from internal representations of lan
 **Input · target → output:** T · prompt, response → binary · **Policy:** fixed
 
 SIREN operates as a plug-in over an underlying language model without modifying it. Policy: it detects harmfulness against the fixed safety labels used in its training and evaluation. Calibration: layer weights are selected using validation performance of layer-wise linear probes; no score calibration is described.
+
+**License:** code: Apache-2.0.
 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 

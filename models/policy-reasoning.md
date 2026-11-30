@@ -188,6 +188,8 @@ LPG evaluates content against policies supplied at inference time. It compresses
 
 The 4B model uses 4 intent and 6 policy latent positions. It outputs safe or unsafe with cited policy indices for unsafe cases. Policy: natural-language policy items are supplied at inference time. Calibration: not described in the sources.
 
+**License:** code: MIT.
+
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 4B.
@@ -290,6 +292,8 @@ RePolicy jointly selects a safety policy from a candidate library and judges whe
 
 Policy: candidate safety policies are supplied as a library; RePolicy learns to select the applicable policy and apply it to the trajectory. Calibration: not described in the sources. The paper evaluates agent trajectories and discusses future work for live safeguarding.
 
+**License:** code: Apache-2.0.
+
 **Variants:** RePolicy-4B.
 
 </details>
@@ -314,6 +318,8 @@ RSafe is a reasoning-based safeguard that first examines text under an active sa
 **Input · target → output:** T · prompt, response → binary, rationale · **Policy:** hybrid
 
 Foundational family (pre-ledger). The paper describes standard RSafe with an eighteen-category default taxonomy and an adaptive variant that accepts user-defined policies at inference without fine-tuning; it reports prompt-level and response-level moderation. Training uses rule-based reinforcement learning with Group-Relative Policy Optimisation, correctness rewards and a format reward. Calibration: not described in the sources. Policy: standard RSafe uses the default taxonomy, while RSafe-adaptive accepts a user-defined policy in the inference instruction prompt.
+
+**License:** code: Apache-2.0.
 
 **Variants:** RSafe; RSafe-adaptive.
 
