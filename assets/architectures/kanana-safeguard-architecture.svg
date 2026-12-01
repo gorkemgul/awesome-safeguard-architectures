@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="560" viewBox="0 0 1380 560" role="img" aria-labelledby="title desc">
+<title id="title">Kanana Safeguard architecture</title>
+<desc id="desc">Source-based reconstruction. Official Kakao Hugging Face model card, Model Description and usage example: Kanana 8B receives chat-formatted user and optional assistant utterances, generates one token, and returns &lt;SAFE&gt; or &lt;UNSAFE-Sn&gt;, where Sn identifies the violated risk category.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1380" height="560" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Kanana Safeguard</text>
+<rect x="35" y="167" width="290" height="168" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="49" y="190" font-size="15" font-weight="600" fill="#334155">Conversation input</text>
+<rect x="395" y="167" width="380" height="236" rx="5" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="409" y="190" font-size="15" font-weight="600" fill="#334155">Kanana Safeguard causal model</text>
+<polyline points="295,255 425,255" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="745,285 930,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="75.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="111.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="147.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="162.0" y="235" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="183.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="198.0" y="235" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="219.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="255.0" y="215" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="180.0" y="270" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">User / assistant</text>
+<text x="180.0" y="288" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">utterance</text>
+<polygon points="514.6,211 655.4,211 737,303 433,303" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="585.0" y="326" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">Kanana 8B</text>
+<text x="585.0" y="345" text-anchor="middle" font-size="15" font-weight="500" fill="#111827">causal language model</text>
+<rect x="930" y="230" width="350" height="110" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1105.0" y="281.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">&lt;SAFE&gt; | &lt;UNSAFE-Sn&gt;</text>
+<text x="1105.0" y="299.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Sn = violated risk code</text>
+</g></svg>

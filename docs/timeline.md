@@ -4,7 +4,7 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-11-29**. 99 entries have a verified source date; 7 are undated in this catalog.
+Reviewed as of **2026-11-30**. 101 entries have a verified source date; 7 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
@@ -79,6 +79,7 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2025-11-16 | [SGuard-v1](../models/generative-label.md#sguard-v1) | paper | [Paper](https://arxiv.org/abs/2511.12497) · GitHub: no author-linked repository found |
 | 2025-11-13 | [SALMONN-Guard](../models/generative-label.md#salmonn-guard) | paper | [Paper](https://arxiv.org/abs/2511.10222) · GitHub: no author-linked repository found |
 | 2025-10-29 | [gpt-oss-safeguard](../models/policy-reasoning.md#gpt-oss-safeguard) | announcement | [Announcement](https://openai.com/index/introducing-gpt-oss-safeguard/) · [Model card 1](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Model card 2](https://huggingface.co/openai/gpt-oss-safeguard-120b) · [Docs 1](https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide) · [Docs 2](https://openai.com/index/gpt-oss-safeguard-technical-report/) |
+| 2025-10-22 | [OpenGuardrails](../models/logit-score.md#openguardrails) | paper | [Paper](https://arxiv.org/abs/2510.19169) · [GitHub](https://github.com/openguardrails/openguardrails) · [Project](https://huggingface.co/openguardrails) |
 | 2025-10-16 | [Qwen3Guard-Stream](../models/classifier-head.md#qwen3guard-stream) | paper | [Paper](https://arxiv.org/abs/2510.14276) · [Model card](https://huggingface.co/Qwen/Qwen3Guard-Stream-4B) · [GitHub](https://github.com/QwenLM/Qwen3Guard) |
 | 2025-10-16 | [Qwen3Guard-Gen](../models/generative-label.md#qwen3guard-gen) | paper | [Paper](https://arxiv.org/abs/2510.14276) |
 | 2025-10-09 | [Kelp](../models/classifier-head.md#kelp) | paper | [Paper](https://arxiv.org/abs/2510.09694) · [GitHub](https://github.com/Alibaba-AAIG/Kelp) |
@@ -90,7 +91,7 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2025-05-29 | [OmniGuard](../models/classifier-head.md#omniguard) | paper | [Paper](https://arxiv.org/abs/2505.23856) |
 | 2025-05-27 | [Kanana Safeguard](../models/generative-label.md#kanana-safeguard) | announcement | [Announcement](https://www.kakaocorp.com/page/detail/11568?lang=KOR) · [Model card](https://huggingface.co/kakaocorp/kanana-safeguard-8b) |
 | 2025-04-11 | [X-Guard](../models/generative-label.md#x-guard) | paper | [Paper](https://arxiv.org/abs/2504.08848) |
-| 2025-04-06 | [PolyGuard](../models/generative-label.md#polyguard) | paper | [Paper](https://arxiv.org/abs/2504.04377) |
+| 2025-04-06 | [PolyGuard](../models/generative-label.md#polyguard) | paper | [Paper](https://arxiv.org/abs/2504.04377) · [GitHub](https://github.com/kpriyanshu256/polyguard) |
 | 2025-03-26 | [ShieldAgent](../models/policy-reasoning.md#shieldagent) | paper | [Paper](https://arxiv.org/abs/2503.22738) |
 | 2025-03-09 | [BingoGuard](../models/generative-label.md#bingoguard) | paper | [Paper](https://arxiv.org/abs/2503.06550) |
 | 2025-02-07 | [DuoGuard](../models/classifier-head.md#duoguard) | paper | [Paper](https://arxiv.org/abs/2502.05163v1) |
@@ -100,6 +101,7 @@ These are dates of the linked paper or explicitly dated announcement. An arXiv s
 | 2024-12-09 | [SafeWatch](../models/generative-label.md#safewatch) | paper | [Paper](https://arxiv.org/abs/2412.06878) |
 | 2024-11-07 | [Mistral Moderation](../models/api.md#mistral-moderation) | announcement | [Announcement](https://mistral.ai/news/mistral-moderation) · [Docs](https://docs.mistral.ai/studio/safety-moderation) |
 | 2024-09-26 | [OpenAI Moderation](../models/api.md#openai-moderation) | announcement | [Announcement](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/) · [Docs](https://platform.openai.com/docs/guides/moderation) |
+| 2024-08-07 | [WalledGuard](../models/compact.md#walledguard) | paper | [Paper](https://arxiv.org/abs/2408.03837) · [GitHub](https://github.com/walledai/walledeval) · [Model card](https://huggingface.co/walledai/walledguard-c) |
 | 2024-07-31 | [ShieldGemma](../models/logit-score.md#shieldgemma) | paper | [Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/) |
 | 2024-07-08 | [R²-Guard](../models/logit-score.md#r2-guard) | paper | [Paper](https://arxiv.org/abs/2407.05557) |
 | 2024-07-03 | [LoRA-Guard](../models/classifier-head.md#lora-guard) | paper | [Paper](https://arxiv.org/abs/2407.02987) |

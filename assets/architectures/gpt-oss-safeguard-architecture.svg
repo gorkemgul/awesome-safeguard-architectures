@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="470" viewBox="0 0 1440 470" role="img" aria-labelledby="title desc">
+<title id="title">gpt-oss-safeguard architecture</title>
+<desc id="desc">Source-based reconstruction. OpenAI gpt-oss-safeguard technical report, Introduction: a developer-supplied policy and content are provided to a post-trained gpt-oss reasoning model, which returns a policy-conditioned label and reasoning. The report documents Structured Outputs and selectable reasoning effort. It does not specify internal decoder stages or a downstream action.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1440" height="470" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">gpt-oss-safeguard</text>
+<rect x="490" y="175" width="820" height="210" rx="5" fill="#f0fdfa" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="504" y="198" font-size="15" font-weight="600" fill="#334155">Policy-conditioned reasoning</text>
+<polyline points="325,217 455,217 455,260 535,260" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="325,360 465,360 465,310 535,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="845,285 1000,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="55" y="175" width="270" height="85" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="190.0" y="213.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Developer policy</text>
+<text x="190.0" y="231.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(system message)</text>
+<rect x="85.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="121.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="157.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="172.0" y="345" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="193.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="208.0" y="345" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="229.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="265.0" y="325" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="190.0" y="380" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Content to classify</text>
+<text x="190.0" y="398" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(user message / chat)</text>
+<polygon points="621.8,231 758.2,231 837,285 543,285" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="690.0" y="308" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">gpt-oss-safeguard</text>
+<text x="690.0" y="326" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">post-trained gpt-oss decoder</text>
+<rect x="1000" y="225" width="300" height="120" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1150.0" y="281.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Policy-defined label</text>
+<text x="1150.0" y="299.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ reasoning / CoT</text>
+</g></svg>

@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**5 models · Reviewed 2026-11-29**
+**6 models · Reviewed 2026-11-30**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,6 +19,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | --- | --- | --- | --- |
 | [Granite Guardian](#granite-guardian) | 2024-12-10 | T · prompt, response, conversation → binary, severity | runtime |
 | [LLaDA-Guard](#llada-guard) | 2026-09-27 | T · prompt, response → binary | fixed |
+| [OpenGuardrails](#openguardrails) | 2025-10-22 | T · prompt, response → binary, severity | hybrid |
 | [R²-Guard](#r2-guard) | 2024-07-08 | T · prompt, response → binary, severity | fixed |
 | [ShieldGemma](#shieldgemma) | 2024-07-31 | T, I · prompt, response → binary, severity | hybrid |
 | [Shieldstral](#shieldstral) | 2026-07-28 | T, I · prompt, response → binary | runtime |
@@ -37,9 +38,9 @@ Granite Guardian is a family of safeguards derived from Granite 3.0 for detectin
 
 [Paper](https://arxiv.org/abs/2412.07724) · [Docs](https://www.ibm.com/granite/docs/models/guardian) · [GitHub](https://github.com/ibm-granite/granite-guardian/blob/main/evaluation/README.md)
 
-![Granite Guardian — Input/output diagram](../assets/architectures/granite-guardian.svg)
+![Granite Guardian — arXiv:2412.07724 §§4.1, 4.3 and Eq. (1)](../assets/architectures/granite-guardian-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2412.07724)*
+*arXiv:2412.07724 §§4.1, 4.3 and Eq. (1) · [Source](https://arxiv.org/abs/2412.07724)*
 
 <details>
 <summary>Details</summary>
@@ -49,8 +50,6 @@ Granite Guardian is a family of safeguards derived from Granite 3.0 for detectin
 The paper describes the 3.0 2B and 8B variants; IBM also documents Granite Guardian 3.1 2B/8B, 3.2 3B-A800M/5B, 3.3 8B, and 4.1 8B. For a risk probability, it groups top-k tokens containing Yes or No (k=20 by default), sums their exponentiated log-likelihoods by class, then applies softmax to the aggregated scores; deployment thresholds are configurable. The current official documentation also describes user-defined bring-your-own criteria and scoring prompts. Policy: built-in risk criteria are supplied in the model prompt, with custom criteria supported in current Granite Guardian documentation. Calibration: the paper derives class-confidence probabilities by aggregating token likelihoods and applying softmax; it does not describe a separate post-hoc calibration method. Foundational family (pre-ledger).
 
 **License:** weights: Apache 2.0.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 3.0 2B; 3.0 8B; 3.1 2B; 3.1 8B; 3.2 3B-A800M; 3.2 5B; 3.3 8B; 4.1 8B.
 
@@ -78,6 +77,33 @@ LLaDA-Guard recasts prompt and response moderation as class-conditional generati
 The moderated prompt or response is randomly masked and reconstructed under each label; the paper frames the score as a likelihood ratio and evaluates it against Llama Guard 3 and 4, WildGuard, NemoGuard and Qwen3Guard on held-out benchmarks. The LoRA fine-tuning uses WildGuardMix and Aegis 2.0 training splits. Policy: no runtime policy input is described; the safe and unsafe labels are learned from those training datasets. Calibration: the decision uses a 0.5 threshold with equal class priors, and the paper reports ECE, Brier score and NLL, but no post-hoc calibration method is described.
 
 **Variants:** 8B.
+
+</details>
+
+<a id="openguardrails"></a>
+
+### OpenGuardrails
+
+A fine-tuned decoder LLM reads the first generated safe/unsafe token and classifies it from the softmax-normalized logits for those two tokens.
+
+OpenGuardrails-Text-2510 is the named guard model in the OpenGuardrails report. It classifies prompts and responses with a decoder LLM: the unsafe score is computed from the first generated token's safe and unsafe logits, then compared with a configurable threshold. The API accepts runtime unsafe-category settings and the paper evaluates the model on English and Chinese prompt and response safety benchmarks. The source reports a 14B dense base and a GPTQ 3.3B variant, but does not identify the base model family.
+
+[Paper](https://arxiv.org/abs/2510.19169) · [GitHub](https://github.com/openguardrails/openguardrails) · [Project](https://huggingface.co/openguardrails)
+
+![OpenGuardrails — Architecture reconstructed from arXiv:2510.19169 Sections 2 and 4–4.1](../assets/architectures/openguardrails-architecture.svg)
+
+*Architecture reconstructed from arXiv:2510.19169 Sections 2 and 4–4.1 · [Source](https://arxiv.org/abs/2510.19169)*
+
+<details>
+<summary>Details</summary>
+
+**Input · target → output:** T · prompt, response → binary, severity · **Policy:** hybrid
+
+Foundational family (pre-ledger). The paper names OpenGuardrails-Text-2510, fine-tuned from an unspecified 14B dense base and also reports a GPTQ 3.3B deployment variant. Policy: users enable or disable the platform's unsafe categories and set a sensitivity threshold per request through API parameters, which adjust the prompt template and logit interpretation. The same model also detects model-manipulation attempts (prompt injection and jailbreaks). Calibration: the paper computes p_unsafe from the first-token safe/unsafe logits and thresholds it with configurable τ (0–1). The paper states an Apache-2.0 model release, but on 2026-11-30 the Hugging Face organization listed no public models, so no weights license is recorded.
+
+**License:** code: Apache-2.0.
+
+**Variants:** OpenGuardrails-Text-2510 (14B dense base; GPTQ 3.3B deployment variant).
 
 </details>
 
@@ -116,9 +142,9 @@ ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluat
 
 [Paper 1](https://arxiv.org/abs/2407.21772) · [Model card 1](https://gemma.ai/models/shieldgemma/model-card-v1/) · [Paper 2](https://arxiv.org/abs/2504.01081) · [Model card 2](https://gemma.ai/models/shieldgemma/model-card-v2/)
 
-![ShieldGemma — Input/output diagram](../assets/architectures/shieldgemma.svg)
+![ShieldGemma — arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation.](../assets/architectures/shieldgemma-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2407.21772)*
+*arXiv:2407.21772 Sections 3, 4.6 and Eq. (1); arXiv:2504.01081 Sections 3 and 5.3: text/image branches, Yes/No likelihoods, probability equation. · [Source](https://arxiv.org/abs/2407.21772)*
 
 <details>
 <summary>Details</summary>
@@ -126,8 +152,6 @@ ShieldGemma is a suite of content moderation models built on Gemma 2. It evaluat
 **Input · target → output:** T, I · prompt, response → binary, severity · **Policy:** hybrid
 
 Foundational family (pre-ledger). ShieldGemma 1 comprises instruction-tuned Gemma 2 variants (2B, 9B and 27B); ShieldGemma 2 is a Gemma 3 4B image classifier. The text and image variants use a violation probability from Yes and No token log-likelihoods; the ShieldGemma 1 paper uses temperature T and uncertainty parameter alpha (reported results T=1, alpha=0). The models are intended for scoring mode. Policy: default safety taxonomies are stated in the sources and guideline text is supplied in the prompt; ShieldGemma 2 is sensitive to the user-provided safety principle. Calibration: ShieldGemma 1 describes temperature and uncertainty parameters and ShieldGemma 2 exposes Yes/No probabilities for calibration; no post-hoc calibration method is described.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** ShieldGemma 1 2B; ShieldGemma 1 9B; ShieldGemma 1 27B; ShieldGemma 2 Image 4B.
 

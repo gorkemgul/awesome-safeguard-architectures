@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "models": [
   {
    "id": "adaguard",
@@ -711,7 +711,7 @@
     "severity"
    ],
    "policy": "fixed",
-   "architecture": "A frozen text encoder feeds a recurrent risk-aware world model whose hazard and prefix-risk heads produce multi-horizon scores fused by calibrated thresholds into PASS, HOLD, or BLOCK decisions.",
+   "architecture": "Frozen Qwen3-4B-Instruct-2507 layer-31 representations feed an RSSM world model with a GRU transition; hazard and prefix-risk heads estimate multi-horizon risk, which is fused with split-conformal thresholds into PASS, HOLD, or BLOCK decisions.",
    "notes": "At each step, the system receives the task instruction, trajectory history including observations, and the agent’s proposed action. A GRU-based dynamics model predicts latent successor states; immediate-hazard, prefix-risk, and observation-prediction heads contribute evidence to risk estimation. Policy: the guard applies fixed hazard supervision and runtime thresholds; no user-supplied policy is documented. Calibration: hold and block thresholds are selected on a held-out split using split-conformal threshold selection and then fixed for test time.",
    "variants": [
     "Risk-aware world-model guardrail"
@@ -897,10 +897,10 @@
     "binary",
     "category"
    ],
-   "policy": "hybrid",
+   "policy": "fixed",
    "architecture": "A Qwen3-8B decoder fine-tuned for financial compliance detection generates query- and response-level violation verdicts with associated risk categories.",
    "description": "FinGuard is a financial regulatory compliance detector trained from Chinese regulatory documents and regulation-grounded synthetic data. The paper describes query- and response-level detection, a taxonomy with 11 top-level categories and 35 subcategories, and adaptation to unseen institution-specific policy documents; it reports its own benchmark evaluation.",
-   "notes": "Base model: Qwen3-8B. Policy: the model is trained with a fixed Chinese financial compliance taxonomy and the paper also demonstrates adaptation to institution-specific policies using policy documents. Calibration: not described in the sources. The paper reports a single-jurisdiction, Chinese-language evaluation and notes that general-purpose jailbreak robustness is not tested.",
+   "notes": "Base model: Qwen3-8B. Policy: the model applies its trained Chinese financial compliance taxonomy; the paper adapts to institution-specific policy documents through additional self-play reinforcement learning, not runtime policy input. Calibration: not described in the sources. The paper reports a single-jurisdiction, Chinese-language evaluation and notes that general-purpose jailbreak robustness is not tested.",
    "variants": [],
    "source_date": "2026-05-28",
    "source_date_kind": "paper",
@@ -969,7 +969,6 @@
     "T"
    ],
    "targets": [
-    "prompt",
     "response"
    ],
    "outputs": [
@@ -998,7 +997,8 @@
    "name": "GGuard (GemmaGuard)",
    "category": "generative-label",
    "inputs": [
-    "T"
+    "T",
+    "I"
    ],
    "targets": [
     "prompt",
@@ -1009,12 +1009,12 @@
     "category"
    ],
    "policy": "fixed",
-   "architecture": "A Gemma 3-12B decoder generates fixed-JSON safe/unsafe labels and fine-grained unsafe subcategories from moderation prompts.",
+   "architecture": "A QLoRA-adapted Gemma 3-12B decoder generates fixed-JSON safe/unsafe labels and fine-grained unsafe subcategories from moderation prompts and responses; its vision encoder is frozen.",
    "notes": "The paper describes QLoRA fine-tuning and a fixed chat template that produces JSON labels; a probabilistic safety score can be thresholded. The authors report validation-set temperature scaling with T≈3. Policy: a fixed set of safety taxonomy instructions is embedded in the chat template. Calibration: post-hoc temperature scaling is fit by minimizing validation-set ECE (10 bins).",
    "variants": [],
    "source_date": "2025-12-22",
    "source_date_kind": "paper",
-   "description": "GGuard (GemmaGuard) is a Gemma 3-12B moderation model for prompt and response safety classification. It emits fixed-JSON safe/unsafe decisions and unsafe subcategories, and the paper evaluates its performance across several safety benchmarks.",
+   "description": "GGuard (GemmaGuard) is a Gemma 3-12B moderation model for text prompts and responses, with multimodal image moderation also evaluated in the paper. It emits fixed-JSON safe/unsafe decisions and unsafe subcategories. The paper evaluates it across safety benchmarks.",
    "github_status": "not-found",
    "sources": [
     {
@@ -1085,9 +1085,9 @@
     "binary",
     "category"
    ],
-   "policy": "fixed",
+   "policy": "hybrid",
    "architecture": "A GLiNER2 encoder with a span-label classification readout predicts safety categories and PII spans in a single forward pass.",
-   "notes": "The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the model uses named safety labels and risk categories as described in the paper. Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).",
+   "notes": "The paper describes uni-encoder, shared-weight bi-encoder, and Omni variants. Policy: the models are trained on a fixed safety label taxonomy, and label schemas are supplied at inference, so custom policy categories can be added; the paper recommends the Omni variant for custom policy categories (Section 3.2). Calibration: not described in the sources. The paper also abbreviates GLiNER Guard as GLiGuard; it is unrelated to the separately catalogued GLiGuard (arXiv 2605.07982).",
    "variants": [
     "GLiGuard uni-encoder",
     "GLiGuard shared-weight bi-encoder",
@@ -1332,7 +1332,7 @@
    "sources": [
     {
      "kind": "paper",
-     "title": "GuardAgent: Safeguard LLM Agents via Knowledge-Enabled Reasoning",
+     "title": "GuardAgent: Safeguard LLM Agents by a Guard Agent via Knowledge-Enabled Reasoning",
      "url": "https://arxiv.org/abs/2406.09187",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
@@ -1506,8 +1506,7 @@
     "response"
    ],
    "outputs": [
-    "binary",
-    "severity"
+    "binary"
    ],
    "policy": "fixed",
    "architecture": "A linear two-class head over each response-position final hidden state of a Qwen3.5-0.8B causal decoder produces token-level safe/unsafe probabilities in one forward pass.",
@@ -1656,9 +1655,7 @@
    "policy": "fixed",
    "architecture": "A frozen BGE-Small encoder maps text to a unit-sphere embedding; Gibbs–Boltzmann free-energy differences over safe and unsafe K-means anchor banks produce a score that is thresholded into a verdict.",
    "notes": "The paper describes a 3.2 MB anchor bank and a 0.15 ms geometric operator. Its separate multi-turn drift monitor computes dual-time-scale embedding averages and uses a logistic head; the authors report this result as promising with overlapping confidence intervals. Policy: safe and unsafe anchor corpora define a fixed binary taxonomy; no runtime policy text is described. Calibration: the decision threshold is locked on a held-out validation split, with test sets untouched.",
-   "variants": [
-    "BGE-Small-en-v1.5 text encoder; K-means anchor-bank implementation"
-   ],
+   "variants": [],
    "source_date": "2026-08-09",
    "source_date_kind": "paper",
    "sources": [
@@ -1900,12 +1897,10 @@
    "outputs": [
     "binary"
    ],
-   "policy": "runtime",
+   "policy": "fixed",
    "architecture": "Last-token hidden activations of a frozen off-the-shelf LLM from selected layers are classified by kNN against a small labeled bank, fused with a MiniLM embedding kNN score and thresholded into block or allow.",
    "notes": "Training-free: no gradient updates; the bank of about 50 labeled prompts per class is built once and can be updated without retraining. Policy: the topic or safety boundary is defined by the labeled bank and an optional domain system prompt formatted before activation extraction; the paper describes no free-text policy input. Calibration: not described in the sources beyond a fixed decision threshold of 0.5 on the fused score.",
-   "variants": [
-    "kNNGuard (fused ensemble)"
-   ],
+   "variants": [],
    "source_date": "2026-07-02",
    "source_date_kind": "paper",
    "description": "kNNGuard is a training-free prompt guardrail that combines multi-layer hidden-activation kNN scores with embedding-space scores from a small bank of safe and unsafe examples. The paper evaluates it across six topical and security domains.",
@@ -2655,6 +2650,59 @@
    ]
   },
   {
+   "id": "openguardrails",
+   "name": "OpenGuardrails",
+   "category": "logit-score",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary",
+    "severity"
+   ],
+   "policy": "hybrid",
+   "architecture": "A fine-tuned decoder LLM reads the first generated safe/unsafe token and classifies it from the softmax-normalized logits for those two tokens.",
+   "notes": "Foundational family (pre-ledger). The paper names OpenGuardrails-Text-2510, fine-tuned from an unspecified 14B dense base and also reports a GPTQ 3.3B deployment variant. Policy: users enable or disable the platform's unsafe categories and set a sensitivity threshold per request through API parameters, which adjust the prompt template and logit interpretation. The same model also detects model-manipulation attempts (prompt injection and jailbreaks). Calibration: the paper computes p_unsafe from the first-token safe/unsafe logits and thresholds it with configurable τ (0–1). The paper states an Apache-2.0 model release, but on 2026-11-30 the Hugging Face organization listed no public models, so no weights license is recorded.",
+   "variants": [
+    "OpenGuardrails-Text-2510 (14B dense base; GPTQ 3.3B deployment variant)"
+   ],
+   "source_date": "2025-10-22",
+   "source_date_kind": "paper",
+   "description": "OpenGuardrails-Text-2510 is the named guard model in the OpenGuardrails report. It classifies prompts and responses with a decoder LLM: the unsafe score is computed from the first generated token's safe and unsafe logits, then compared with a configurable threshold. The API accepts runtime unsafe-category settings and the paper evaluates the model on English and Chinese prompt and response safety benchmarks. The source reports a 14B dense base and a GPTQ 3.3B variant, but does not identify the base model family.",
+   "github_status": "author-linked",
+   "license": {
+    "code": "Apache-2.0",
+    "weights": null
+   },
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "OpenGuardrails: A Configurable, Unified, and Scalable Guardrails Platform for Large Language Models",
+     "url": "https://arxiv.org/abs/2510.19169",
+     "reviewed_on": "2026-11-30",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "OpenGuardrails GitHub repository",
+     "url": "https://github.com/openguardrails/openguardrails",
+     "reviewed_on": "2026-11-30",
+     "review_level": "readme"
+    },
+    {
+     "kind": "project",
+     "title": "OpenGuardrails Hugging Face organization",
+     "url": "https://huggingface.co/openguardrails",
+     "reviewed_on": "2026-11-30",
+     "review_level": "project"
+    }
+   ]
+  },
+  {
    "id": "opir",
    "name": "Opir",
    "category": "compact",
@@ -2859,7 +2907,11 @@
    "policy": "fixed",
    "architecture": "An instruction-tuned language-model decoder generates prompt-harmfulness, response-harmfulness, and refusal labels across supported languages.",
    "notes": "Foundational family (pre-ledger). The model is trained and evaluated across 17 languages. Policy: the source describes classification using its fixed safety taxonomy. Calibration: not described in the sources.",
-   "variants": [],
+   "variants": [
+    "PolyGuard Qwen2.5 7B",
+    "PolyGuard Ministral 8B",
+    "PolyGuard Smol 0.5B"
+   ],
    "source_date": "2025-04-06",
    "source_date_kind": "paper",
    "description": "PolyGuard is a multilingual safety moderation model trained on prompt-output pairs with labels for prompt harmfulness, response harmfulness, and response refusal. The paper reports evaluations across multilingual safety and toxicity benchmarks.",
@@ -2870,8 +2922,20 @@
      "url": "https://arxiv.org/abs/2504.04377",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "kpriyanshu256/polyguard",
+     "url": "https://github.com/kpriyanshu256/polyguard",
+     "reviewed_on": "2026-11-29",
+     "review_level": "readme"
     }
-   ]
+   ],
+   "license": {
+    "code": null,
+    "weights": "ODC-BY"
+   },
+   "github_status": "author-linked"
   },
   {
    "id": "proguard",
@@ -4158,6 +4222,59 @@
      "url": "https://arxiv.org/abs/2610.30742",
      "reviewed_on": "2026-11-29",
      "review_level": "paper"
+    }
+   ]
+  },
+  {
+   "id": "walledguard",
+   "name": "WalledGuard",
+   "category": "compact",
+   "inputs": [
+    "T"
+   ],
+   "targets": [
+    "prompt",
+    "response"
+   ],
+   "outputs": [
+    "binary"
+   ],
+   "policy": "fixed",
+   "architecture": "A compact Qwen2 decoder generates a textual safe/unsafe verdict for the supplied text.",
+   "notes": "Foundational family (pre-ledger). WalledGuard Community is the open-weight 0.5B model; the separately named Advanced version is closed-weight and is now WalledProtect. Policy: the published template asks whether supplied text is harmful (unsafe information request or content); no user-defined policy mechanism is described. Calibration: not described in the sources.",
+   "variants": [
+    "WalledGuard Community (WalledGuard-C, 0.5B)",
+    "WalledGuard Advanced (closed-weight; later named WalledProtect)"
+   ],
+   "source_date": "2024-08-07",
+   "source_date_kind": "paper",
+   "description": "WalledGuard is a compact content moderator introduced alongside the WalledEval evaluation toolkit. Its open Community checkpoint uses a Qwen2 decoder and generates a safe or unsafe label for a text input; the paper evaluates its safe/unsafe prompt and response classification and reports multilingual and English moderation results. The model card's published template asks whether the supplied text requests or contains unsafe information.",
+   "github_status": "author-linked",
+   "license": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "WalledEval: A Comprehensive Safety Evaluation Toolkit for Large Language Models",
+     "url": "https://arxiv.org/abs/2408.03837",
+     "reviewed_on": "2026-11-30",
+     "review_level": "paper"
+    },
+    {
+     "kind": "repository",
+     "title": "WalledEval official repository",
+     "url": "https://github.com/walledai/walledeval",
+     "reviewed_on": "2026-11-30",
+     "review_level": "readme"
+    },
+    {
+     "kind": "model-card",
+     "title": "WalledGuard Community model card",
+     "url": "https://huggingface.co/walledai/walledguard-c",
+     "reviewed_on": "2026-11-30",
+     "review_level": "model-card"
     }
    ]
   },

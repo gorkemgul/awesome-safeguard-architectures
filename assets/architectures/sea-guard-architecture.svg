@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="540" viewBox="0 0 1500 540" role="img" aria-labelledby="title desc">
+<title id="title">SEA-Guard architecture</title>
+<desc id="desc">Source-based reconstruction. arXiv:2602.01618 Sections 2.5 and 4.3, Appendix A and C.5: SEA-Guard is fine-tuned from regional base models and evaluated for prompt and response safety classification, including zero-shot vision-text benchmarks. The paper documents Safe/Sensitive/Harmful targets and structured text prompt/response inputs. MCRE and h(x) thresholds describe offline annotation, not an inference-time SEA-Guard readout; no model-internal readout is specified.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1500" height="540" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">SEA-Guard</text>
+<rect x="30" y="125" width="310" height="365" rx="5" fill="#fff7ed" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="148" font-size="15" font-weight="600" fill="#334155">Classification request</text>
+<rect x="410" y="180" width="910" height="240" rx="5" fill="#f0fdfa" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="424" y="203" font-size="15" font-weight="600" fill="#334155">Fine-tuned SEA-Guard</text>
+<polyline points="300,202 370,202 370,280 450,280" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="300,322 400,322 400,315 450,315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="300,430 410,430 410,350 450,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="730,310 850,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="165" width="240" height="75" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="180.0" y="198.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safety classification</text>
+<text x="180.0" y="216.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">task</text>
+<rect x="75.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="111.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="147.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="162.0" y="310" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="183.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="198.0" y="310" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="219.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="255.0" y="290" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="180.0" y="345" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Prompt or</text>
+<text x="180.0" y="363" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">prompt + response</text>
+<rect x="125.0" y="403" width="110" height="35" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<circle cx="206.4" cy="412.1" r="3.5" fill="#0284c7" opacity="0.55"/>
+<path d="M133.0 431 L164.6 415.25 L188.8 428.2 L204.2 420.5 L228.0 431 Z" fill="#0284c7" opacity="0.35"/>
+<text x="180.0" y="463" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Optional image</text>
+<polygon points="528.4,251 651.6,251 722,315 458,315" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+<text x="590.0" y="338" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Fine-tuned regional</text>
+<text x="590.0" y="356" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">vision-language guard</text>
+<rect x="850" y="255" width="430" height="110" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1065.0" y="315.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Safe / Sensitive / Harmful</text>
+</g></svg>

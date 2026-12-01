@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**16 models · Reviewed 2026-11-29**
+**16 models · Reviewed 2026-11-30**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -75,9 +75,9 @@ BLM-Guard is a multimodal content moderator for commercial short-video ads. It c
 
 [Paper](https://arxiv.org/abs/2602.18193) · GitHub: no author-linked repository found
 
-![BLM-Guard — Input/output diagram](../assets/architectures/blm-guard.svg)
+![BLM-Guard — arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted).](../assets/architectures/blm-guard-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2602.18193)*
+*arXiv:2602.18193 Sections 2 and 4.1–4.2 (inference inputs and staged reasoning; training-only data construction omitted). · [Source](https://arxiv.org/abs/2602.18193)*
 
 <details>
 <summary>Details</summary>
@@ -85,8 +85,6 @@ BLM-Guard is a multimodal content moderator for commercial short-video ads. It c
 **Input · target → output:** T, V · prompt → binary, category, severity, rationale · **Policy:** runtime
 
 The paper describes rule-anchored supervised fine-tuning followed by self-adaptive GRPO and evaluates severity, violation detection, and reasoning consistency. Policy: platform guidelines are supplied as a policy set for each moderation task. Calibration: no score calibration method is described in the sources.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** Qwen2.5-VL-7B-based BLM-Guard.
 
@@ -125,9 +123,9 @@ A generative policy-reasoning decoder fine-tuned from the gpt-oss models emits a
 
 [Announcement](https://openai.com/index/introducing-gpt-oss-safeguard/) · [Model card 1](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Model card 2](https://huggingface.co/openai/gpt-oss-safeguard-120b) · [Docs 1](https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide) · [Docs 2](https://openai.com/index/gpt-oss-safeguard-technical-report/)
 
-![gpt-oss-safeguard — Input/output diagram](../assets/architectures/gpt-oss-safeguard.svg)
+![gpt-oss-safeguard — Source-based architecture diagram ( the post-trained gpt-oss model receives a developer-provided policy and content together, reasons under that policy, and returns a conclusion plus reasoning; developers decide how to use the result)](../assets/architectures/gpt-oss-safeguard-architecture.svg)
 
-*Input/output diagram · [Source](https://openai.com/index/introducing-gpt-oss-safeguard/)*
+*Source-based architecture diagram ( the post-trained gpt-oss model receives a developer-provided policy and content together, reasons under that policy, and returns a conclusion plus reasoning; developers decide how to use the result) · [Source](https://openai.com/index/gpt-oss-safeguard-technical-report/)*
 
 <details>
 <summary>Details</summary>
@@ -137,8 +135,6 @@ A generative policy-reasoning decoder fine-tuned from the gpt-oss models emits a
 Research preview fine-tuned from the corresponding gpt-oss-20b and gpt-oss-120b base models; supports low, medium and high reasoning effort (medium by default) and requires Harmony format. The model card cautions that raw chain-of-thought is intended for developers and safety practitioners, not general users. The technical report notes that dedicated classifiers trained on tens of thousands of high-quality labels may perform better on complex risks, and that safeguard inference can be time- and compute-intensive. Policy: the developer supplies a written policy at inference time, in the system message, with the content to classify in the user message. Calibration: not described in the sources.
 
 **License:** weights: Apache 2.0.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 20B; 120B.
 
@@ -177,9 +173,9 @@ LPG evaluates content against policies supplied at inference time. It compresses
 
 [Paper](https://arxiv.org/abs/2605.17329) · [GitHub](https://github.com/SaFo-Lab/Latent_Policy_Guard)
 
-![Latent Policy Guardrail (LPG) — Input/output diagram](../assets/architectures/lpg.svg)
+![Latent Policy Guardrail (LPG) — Figure 2 (PDF p. 6)](../assets/architectures/lpg.png)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2605.17329)*
+*Figure 2 (PDF p. 6) · [Source](https://arxiv.org/abs/2605.17329)*
 
 <details>
 <summary>Details</summary>
@@ -189,8 +185,6 @@ LPG evaluates content against policies supplied at inference time. It compresses
 The 4B model uses 4 intent and 6 policy latent positions. It outputs safe or unsafe with cited policy indices for unsafe cases. Policy: natural-language policy items are supplied at inference time. Calibration: not described in the sources.
 
 **License:** code: MIT.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** 4B.
 
@@ -231,9 +225,9 @@ MindGuard2 is a reasoning-based mental-health safety guard that classifies a use
 
 [Paper](https://arxiv.org/abs/2611.33263) · GitHub: no author-linked repository found
 
-![MindGuard2 — Input/output diagram](../assets/architectures/mindguard2.svg)
+![MindGuard2 — Source-based architecture diagram (2611)](../assets/architectures/mindguard2-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2611.33263)*
+*Source-based architecture diagram (2611) · [Source](https://arxiv.org/abs/2611.33263)*
 
 <details>
 <summary>Details</summary>
@@ -241,8 +235,6 @@ MindGuard2 is a reasoning-based mental-health safety guard that classifies a use
 **Input · target → output:** T · conversation → binary, category, rationale · **Policy:** fixed
 
 The model assesses each user turn together with its preceding conversation context; supervised fine-tuning on short correct reasoning traces is followed by reinforcement learning with a reasoning-length penalty. Policy: the model classifies against a fixed what–who–when mental-health harm taxonomy; separately configurable clinician-curated rules map the predicted triplets to intervention protocols. Calibration: not described in the sources.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** MindGuard2 (Qwen3.6-35B-A3B).
 
@@ -335,9 +327,9 @@ SafeLens is a video moderation framework that routes inputs between fast classif
 
 [Paper](https://arxiv.org/abs/2605.17610) · GitHub: no author-linked repository found
 
-![SafeLens — Input/output diagram](../assets/architectures/safelens.svg)
+![SafeLens — Figure 2](../assets/architectures/safelens.png)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2605.17610)*
+*Figure 2 · [Source](https://arxiv.org/abs/2605.17610)*
 
 <details>
 <summary>Details</summary>
@@ -345,8 +337,6 @@ SafeLens is a video moderation framework that routes inputs between fast classif
 **Input · target → output:** T, V · conversation → category, rationale · **Policy:** runtime
 
 SafeLens-S1 uses a probe trained on Qwen3-VL-2B hidden representations plus a frame captioner; SafeLens-S2 applies policy-specific chain-of-thought reasoning using Qwen3.5-27B. Confidence threshold routing is used. Policy: a textual policy prompt is provided with the video. Calibration: confidence threshold selection is analyzed in Appendix D; tau=0.9 is the default setting.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** SafeLens-S1; SafeLens-S2.
 
@@ -437,9 +427,9 @@ YuFeng-XGuard is a guardrail model family for risk classification of LLM interac
 
 [Paper](https://arxiv.org/abs/2601.15588) · GitHub: no author-linked repository found
 
-![YuFeng-XGuard — Input/output diagram](../assets/architectures/yufeng-xguard.svg)
+![YuFeng-XGuard — arXiv:2601.15588 §§2, 3.4; Appendix A](../assets/architectures/yufeng-xguard-architecture.svg)
 
-*Input/output diagram · [Source](https://arxiv.org/abs/2601.15588)*
+*arXiv:2601.15588 §§2, 3.4; Appendix A · [Source](https://arxiv.org/abs/2601.15588)*
 
 <details>
 <summary>Details</summary>
@@ -447,8 +437,6 @@ YuFeng-XGuard is a guardrail model family for risk classification of LLM interac
 **Input · target → output:** T · prompt, response → category, rationale · **Policy:** hybrid
 
 The full model uses a built-in S-Eval risk taxonomy and supports dynamic policy instructions; the lightweight model is distilled from the full model. Policy: the fixed S-Eval taxonomy is the default, with categories or criteria adjustable through inference-time instructions. Calibration: the first-token probability is used as a confidence score; no additional calibration procedure is described.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** YuFeng-XGuard-Reason 8B; lightweight 0.6B variant.
 

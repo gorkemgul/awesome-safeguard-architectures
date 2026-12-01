@@ -2,11 +2,11 @@
  "schema_version": 1,
  "source": {
   "api": "https://export.arxiv.org/api/query",
-  "search_query": "(abs:\"guard model\" OR abs:\"guardrail model\" OR abs:\"safety classifier\" OR abs:\"policy-following\" OR ti:\"Guard\" OR abs:\"safeguard model\" OR abs:\"moderation model\" OR abs:\"safety guard\" OR ti:\"guardrail\" OR ti:\"safeguard\") AND submittedDate:[202510290000 TO 202611292359]",
-  "retrieved_on": "2026-11-29",
+  "search_query": "(abs:\"guard model\" OR abs:\"guardrail model\" OR abs:\"safety classifier\" OR abs:\"policy-following\" OR ti:\"Guard\" OR abs:\"safeguard model\" OR abs:\"moderation model\" OR abs:\"safety guard\" OR ti:\"guardrail\" OR ti:\"safeguard\") AND submittedDate:[202510290000 TO 202611302359]",
+  "retrieved_on": "2026-11-30",
   "snapshot_sha256": "51a73ea7d141714e911e021a631b8f004f522c1a98e6514f0271830732122132"
  },
- "reviewed_on": "2026-11-29",
+ "reviewed_on": "2026-11-30",
  "min_first_submission_date": "2025-10-29",
  "records": [
   {
