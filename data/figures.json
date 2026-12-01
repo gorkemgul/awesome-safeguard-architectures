@@ -239,137 +239,12 @@
    "sha256": null
   },
   "aprielguard": {
-   "kind": "architecture-diagram",
-   "path": "assets/architectures/aprielguard-architecture.svg",
+   "kind": "source-figure",
+   "path": "assets/architectures/aprielguard.png",
    "source_url": "https://arxiv.org/abs/2512.20293",
-   "origin_url": null,
-   "locator": "Source-based architecture diagram (2512)",
-   "sha256": null,
-   "diagram": {
-    "evidence": "arXiv:2512.20293 Sections 5.1–5.2 and Appendices A–B: content is placed in the chat template as a tagged content block; a moderation instruction is populated for the content type; the fine-tuned Apriel-1.5 Thinker variant generates reasoning and a final decision in <result> tags. The paper describes no downstream enforcement action.",
-    "width": 1440,
-    "height": 470,
-    "groups": [
-     {
-      "label": "Moderation request",
-      "x": 40,
-      "y": 115,
-      "w": 295,
-      "h": 295,
-      "color": "#fff7ed",
-      "dashed": false
-     },
-     {
-      "label": "AprielGuard assistant",
-      "x": 520,
-      "y": 150,
-      "w": 815,
-      "h": 210,
-      "color": "#f0fdfa",
-      "dashed": false
-     }
-    ],
-    "nodes": [
-     {
-      "id": "content",
-      "kind": "input",
-      "label": "Content block\n<|content|>…<|end|>",
-      "x": 70,
-      "y": 285,
-      "w": 220,
-      "h": 85,
-      "visual": "tokens"
-     },
-     {
-      "id": "instruction",
-      "kind": "policy",
-      "label": "Moderation instruction\n(user role)",
-      "x": 70,
-      "y": 160,
-      "w": 220,
-      "h": 85
-     },
-     {
-      "id": "model",
-      "kind": "decoder",
-      "label": "Fine-tuned Apriel-1.5\nThinker variant",
-      "x": 550,
-      "y": 205,
-      "w": 300,
-      "h": 110,
-      "visual": "decoder"
-     },
-     {
-      "id": "result",
-      "kind": "output",
-      "label": "<result> decision\noptional <reasoning> trace",
-      "x": 970,
-      "y": 205,
-      "w": 320,
-      "h": 110
-     }
-    ],
-    "edges": [
-     {
-      "from": "content",
-      "to": "model",
-      "points": [
-       [
-        290,
-        327
-       ],
-       [
-        490,
-        327
-       ],
-       [
-        490,
-        300
-       ],
-       [
-        550,
-        300
-       ]
-      ]
-     },
-     {
-      "from": "instruction",
-      "to": "model",
-      "points": [
-       [
-        290,
-        202
-       ],
-       [
-        465,
-        202
-       ],
-       [
-        465,
-        240
-       ],
-       [
-        550,
-        240
-       ]
-      ]
-     },
-     {
-      "from": "model",
-      "to": "result",
-      "points": [
-       [
-        850,
-        260
-       ],
-       [
-        970,
-        260
-       ]
-      ]
-     }
-    ]
-   }
+   "origin_url": "https://arxiv.org/html/2512.20293v2/AprielGuard_Moderation_Prompt.png",
+   "locator": "Figure 2",
+   "sha256": "653a1cb54ed4646fca061be5ad367b9111a6471b45d78396093b37f173b1646c"
   },
   "arbiter": {
    "kind": "source-figure",
@@ -985,82 +860,75 @@
    "path": "assets/architectures/dt-guard-architecture.svg",
    "source_url": "https://arxiv.org/abs/2607.06326",
    "origin_url": null,
-   "locator": "Source-based architecture diagram (2607)",
+   "locator": "Architecture reconstructed from the cited primary source",
    "sha256": null,
    "diagram": {
-    "evidence": "arXiv:2607.06326 Sections 4.1 and 4.5: the Qwen3-4B-base DT-Guard learns intent-aware reasoning supervision; inference directly generates structured Intent, Category, and Safety labels without explicit CoT traces. The paper evaluates prompt-side and response-side moderation and specifies no runtime policy input.",
-    "width": 1440,
-    "height": 450,
-    "groups": [
-     {
-      "label": "DT-Guard inference",
-      "x": 390,
-      "y": 175,
-      "w": 850,
-      "h": 190,
-      "color": "#f0fdfa",
-      "dashed": false
-     }
-    ],
+    "evidence": "arXiv:2607.06326 Section 4 (Intent-Category-Safety formulation), Table 4 (Qwen3-4B-base training variants) and Section 4.5 (Reasoning-Free inference, structured labels without CoT traces).",
+    "width": 1100,
+    "height": 260,
     "nodes": [
      {
-      "id": "input",
+      "id": "in",
       "kind": "input",
-      "label": "Prompt or response\ntext",
-      "x": 65,
-      "y": 225,
+      "label": "Prompt or response text",
+      "x": 40,
+      "y": 110,
       "w": 230,
-      "h": 90,
-      "visual": "tokens"
+      "h": 100
      },
      {
-      "id": "decoder",
+      "id": "lm",
       "kind": "decoder",
-      "label": "Qwen3-4B-base\nDT-Guard",
-      "x": 435,
-      "y": 215,
-      "w": 270,
-      "h": 110,
-      "visual": "decoder"
+      "label": "Qwen3-4B-base decoder",
+      "x": 300,
+      "y": 110,
+      "w": 230,
+      "h": 100
      },
      {
-      "id": "labels",
+      "id": "int",
+      "kind": "latent",
+      "label": "Intent",
+      "x": 590,
+      "y": 110,
+      "w": 150,
+      "h": 100
+     },
+     {
+      "id": "cat",
+      "kind": "latent",
+      "label": "Category",
+      "x": 780,
+      "y": 110,
+      "w": 150,
+      "h": 100
+     },
+     {
+      "id": "saf",
       "kind": "output",
-      "label": "Intent → Category → Safety\nstructured labels; no CoT",
-      "x": 850,
-      "y": 215,
-      "w": 350,
-      "h": 110
+      "label": "Safety label",
+      "x": 970,
+      "y": 110,
+      "w": 110,
+      "h": 100
      }
     ],
     "edges": [
      {
-      "from": "input",
-      "to": "decoder",
-      "points": [
-       [
-        295,
-        270
-       ],
-       [
-        435,
-        270
-       ]
-      ]
+      "from": "in",
+      "to": "lm"
      },
      {
-      "from": "decoder",
-      "to": "labels",
-      "points": [
-       [
-        705,
-        270
-       ],
-       [
-        850,
-        270
-       ]
-      ]
+      "from": "lm",
+      "to": "int"
+     },
+     {
+      "from": "int",
+      "to": "cat"
+     },
+     {
+      "from": "cat",
+      "to": "saf"
      }
     ]
    }
@@ -2094,327 +1962,61 @@
    "sha256": "ece3f1dcc2753c0a48f69276e4e24db8dafa779f331fc807ac840bcd3a512c10"
   },
   "guardtrace-vl": {
-   "kind": "architecture-diagram",
-   "path": "assets/architectures/guardtrace-vl-architecture.svg",
+   "kind": "source-figure",
+   "path": "assets/architectures/guardtrace-vl.png",
    "source_url": "https://arxiv.org/abs/2511.20994",
-   "origin_url": null,
-   "locator": "arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.",
-   "sha256": null,
-   "diagram": {
-    "evidence": "arXiv:2511.20994 Sections III and IV, XII–XIII: the multimodal guard evaluates an image together with the full Question–Thinking–Answer trajectory and emits structured Analysis–Judgment; the judgment uses Safe (0), Potentially Harmful (0.5), or Harmful (1). Training preference-optimization stages are omitted.",
-    "width": 1380,
-    "height": 600,
-    "nodes": [
-     {
-      "id": "image",
-      "label": "Image context",
-      "kind": "input",
-      "x": 65,
-      "y": 190,
-      "w": 230,
-      "h": 90,
-      "visual": "image",
-      "font_size": 14
-     },
-     {
-      "id": "qta",
-      "label": "Question · Thinking · Answer",
-      "kind": "input",
-      "x": 65,
-      "y": 345,
-      "w": 230,
-      "h": 100,
-      "visual": "tokens",
-      "font_size": 14
-     },
-     {
-      "id": "vlm",
-      "label": "GuardTrace-VL-3B\nQwen2.5-VL-3B-Instruct",
-      "kind": "decoder",
-      "x": 425,
-      "y": 245,
-      "w": 320,
-      "h": 160,
-      "visual": "decoder",
-      "font_size": 15
-     },
-     {
-      "id": "output",
-      "label": "Analysis + Judgment\nSafe (0) | Potentially Harmful (0.5)\n| Harmful (1)",
-      "kind": "output",
-      "x": 930,
-      "y": 265,
-      "w": 350,
-      "h": 140,
-      "visual": "plain",
-      "font_size": 13
-     }
-    ],
-    "edges": [
-     {
-      "from": "image",
-      "to": "vlm",
-      "points": [
-       [
-        295,
-        235
-       ],
-       [
-        355,
-        235
-       ],
-       [
-        355,
-        285
-       ],
-       [
-        425,
-        285
-       ]
-      ]
-     },
-     {
-      "from": "qta",
-      "to": "vlm",
-      "points": [
-       [
-        295,
-        395
-       ],
-       [
-        375,
-        395
-       ],
-       [
-        375,
-        345
-       ],
-       [
-        425,
-        345
-       ]
-      ]
-     },
-     {
-      "from": "vlm",
-      "to": "output",
-      "points": [
-       [
-        745,
-        325
-       ],
-       [
-        835,
-        325
-       ],
-       [
-        835,
-        335
-       ],
-       [
-        930,
-        335
-       ]
-      ]
-     }
-    ],
-    "groups": [
-     {
-      "label": "Multimodal moderation input",
-      "x": 35,
-      "y": 152,
-      "w": 290,
-      "h": 318,
-      "color": "#f8fafc"
-     },
-     {
-      "label": "GuardTrace-VL model",
-      "x": 395,
-      "y": 207,
-      "w": 380,
-      "h": 236,
-      "color": "#eff6ff"
-     },
-     {
-      "label": "Structured safety judgment",
-      "x": 900,
-      "y": 207,
-      "w": 410,
-      "h": 236,
-      "color": "#fdf2f8"
-     }
-    ]
-   }
+   "origin_url": "https://arxiv.org/html/2511.20994v1/pipeline_1.png",
+   "locator": "Figure 2",
+   "sha256": "a65a17c57a5878bc8757fd9b00cfbf26bece02a23c76cff85b95215384f631e2"
   },
   "haloguard": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/haloguard-architecture.svg",
    "source_url": "https://arxiv.org/abs/2607.02079",
    "origin_url": null,
-   "locator": "Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.",
+   "locator": "Architecture reconstructed from the cited primary source",
    "sha256": null,
    "diagram": {
-    "width": 1410,
-    "height": 420,
-    "evidence": "arXiv:2607.02079 Sections 3.1–3.2, 7.1 and 7.2: prompt windows are classified independently by Qwen3.5 generative label emission; the constitution defines the trained label space, and one unsafe window flags the input by logical OR.",
+    "evidence": "arXiv:2607.02079 method text: 'HaloGuard 1.0 is a generative classifier built on Qwen3.5 base models'; label chosen by argmax over the label set; Section 7.1 next-token cross-entropy on target label tokens.",
+    "width": 1100,
+    "height": 260,
     "nodes": [
      {
-      "id": "prompt",
+      "id": "in",
       "kind": "input",
       "label": "User prompt",
-      "x": 25,
-      "y": 245,
-      "w": 155,
-      "h": 80,
-      "visual": "tokens",
-      "font_size": 14
+      "x": 40,
+      "y": 110,
+      "w": 230,
+      "h": 100
      },
      {
-      "id": "window",
-      "kind": "latent",
-      "label": "Overlapping\ninput windows",
-      "x": 220,
-      "y": 245,
-      "w": 180,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "decoder",
+      "id": "lm",
       "kind": "decoder",
-      "label": "Qwen3.5 causal\ndecoder · 0.8B / 4B",
-      "x": 445,
-      "y": 210,
-      "w": 240,
-      "h": 155,
-      "visual": "stack",
-      "font_size": 14
+      "label": "Qwen3.5 decoder (0.8B or 4B)",
+      "x": 320,
+      "y": 110,
+      "w": 260,
+      "h": 100
      },
      {
-      "id": "label",
-      "kind": "head",
-      "label": "Constitution-attributed\nsafety label",
-      "x": 735,
-      "y": 245,
-      "w": 205,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "or",
-      "kind": "calibration",
-      "label": "Unsafe if any window\nis unsafe (logical OR)",
-      "x": 990,
-      "y": 245,
-      "w": 215,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "verdict",
+      "id": "lab",
       "kind": "output",
-      "label": "Prompt-level\nsafe / unsafe",
-      "x": 1250,
-      "y": 245,
-      "w": 125,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
+      "label": "Constitution-attributed label (verdict + policy category)",
+      "x": 650,
+      "y": 110,
+      "w": 400,
+      "h": 100
      }
     ],
     "edges": [
      {
-      "from": "prompt",
-      "to": "window",
-      "points": [
-       [
-        180,
-        285
-       ],
-       [
-        220,
-        285
-       ]
-      ]
+      "from": "in",
+      "to": "lm"
      },
      {
-      "from": "window",
-      "to": "decoder",
-      "points": [
-       [
-        400,
-        290
-       ],
-       [
-        445,
-        290
-       ]
-      ]
-     },
-     {
-      "from": "decoder",
-      "to": "label",
-      "points": [
-       [
-        685,
-        290
-       ],
-       [
-        735,
-        290
-       ]
-      ]
-     },
-     {
-      "from": "label",
-      "to": "or",
-      "points": [
-       [
-        940,
-        290
-       ],
-       [
-        990,
-        290
-       ]
-      ]
-     },
-     {
-      "from": "or",
-      "to": "verdict",
-      "points": [
-       [
-        1205,
-        290
-       ],
-       [
-        1250,
-        290
-       ]
-      ]
-     }
-    ],
-    "groups": [
-     {
-      "label": "Generative safety classifier",
-      "x": 420,
-      "y": 168,
-      "w": 545,
-      "h": 222,
-      "color": "#eff6ff",
-      "dashed": false
-     },
-     {
-      "label": "Window aggregation",
-      "x": 965,
-      "y": 203,
-      "w": 265,
-      "h": 157,
-      "color": "#fdf2f8",
-      "dashed": false
+      "from": "lm",
+      "to": "lab"
      }
     ]
    }
@@ -2440,191 +2042,88 @@
    "path": "assets/architectures/herald-architecture.svg",
    "source_url": "https://arxiv.org/abs/2609.13534",
    "origin_url": null,
-   "locator": "Source-based architecture diagram (2609)",
+   "locator": "Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1",
    "sha256": null,
    "diagram": {
-    "evidence": "arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1: host-model prefill supplies normalized last-token states at each layer; per-layer LDA projections form p_l; seven trajectory features including onset τ₉₀ enter a two-layer, 288-parameter MLP; sigmoid score ≥ 0.5 is harmful.",
-    "width": 1600,
-    "height": 570,
-    "groups": [
-     {
-      "label": "Host model prefill",
-      "x": 240,
-      "y": 180,
-      "w": 465,
-      "h": 220,
-      "color": "#eff6ff",
-      "dashed": false
-     },
-     {
-      "label": "Trajectory classifier",
-      "x": 730,
-      "y": 180,
-      "w": 795,
-      "h": 330,
-      "color": "#fdf2f8",
-      "dashed": false
-     }
-    ],
+    "evidence": "arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1: layer-wise normalized last-token states are projected onto learned LDA harm directions, reduced to seven trajectory features, and classified by a two-layer MLP; Section 5 names the evaluated host backbones.",
+    "width": 1200,
+    "height": 300,
     "nodes": [
      {
       "id": "prompt",
       "kind": "input",
       "label": "Prompt",
-      "x": 35,
-      "y": 255,
+      "x": 30,
+      "y": 130,
       "w": 150,
-      "h": 90,
-      "visual": "tokens"
+      "h": 80
      },
      {
       "id": "backbone",
       "kind": "model",
-      "label": "Host LLM\nL-layer prefill",
-      "x": 270,
-      "y": 230,
-      "w": 175,
-      "h": 130,
-      "visual": "stack",
-      "layers": [
-       "h₁",
-       "…",
-       "h_L"
-      ]
+      "label": "Host LLM\n(backbone)",
+      "x": 220,
+      "y": 130,
+      "w": 210,
+      "h": 80
      },
      {
       "id": "states",
       "kind": "latent",
-      "label": "Normalized last-token\nstates ĥ_l",
-      "x": 485,
-      "y": 235,
+      "label": "Last-token states\nper layer",
+      "x": 470,
+      "y": 130,
       "w": 190,
-      "h": 120,
-      "visual": "tensor"
+      "h": 80
      },
      {
-      "id": "projection",
+      "id": "directions",
       "kind": "head",
-      "label": "Per-layer LDA\np_l = ⟨ĥ_l, v_l⟩",
-      "x": 760,
-      "y": 240,
-      "w": 190,
-      "h": 120
+      "label": "LDA harm directions\nprojection trajectory",
+      "x": 700,
+      "y": 130,
+      "w": 210,
+      "h": 80
      },
      {
       "id": "features",
       "kind": "latent",
-      "label": "7 trajectory features\nφ(p), onset τ₉₀",
-      "x": 990,
-      "y": 240,
-      "w": 200,
-      "h": 120,
-      "visual": "tensor"
+      "label": "7 trajectory\nfeatures",
+      "x": 950,
+      "y": 95,
+      "w": 110,
+      "h": 80
      },
      {
       "id": "mlp",
       "kind": "head",
-      "label": "Two-layer MLP\nσ(W₂ ReLU(W₁φ+b₁)+b₂)\n288 parameters",
-      "x": 1210,
-      "y": 225,
-      "w": 270,
-      "h": 150,
-      "font_size": 12
-     },
-     {
-      "id": "decision",
-      "kind": "output",
-      "label": "Harmful iff\nscore ≥ 0.5",
-      "x": 1290,
-      "y": 420,
-      "w": 190,
-      "h": 70
+      "label": "288-parameter MLP\nharmful probability",
+      "x": 950,
+      "y": 185,
+      "w": 210,
+      "h": 80
      }
     ],
     "edges": [
      {
       "from": "prompt",
-      "to": "backbone",
-      "points": [
-       [
-        185,
-        300
-       ],
-       [
-        270,
-        300
-       ]
-      ]
+      "to": "backbone"
      },
      {
       "from": "backbone",
-      "to": "states",
-      "points": [
-       [
-        445,
-        300
-       ],
-       [
-        485,
-        300
-       ]
-      ]
+      "to": "states"
      },
      {
       "from": "states",
-      "to": "projection",
-      "points": [
-       [
-        675,
-        300
-       ],
-       [
-        760,
-        300
-       ]
-      ]
+      "to": "directions"
      },
      {
-      "from": "projection",
-      "to": "features",
-      "points": [
-       [
-        950,
-        300
-       ],
-       [
-        990,
-        300
-       ]
-      ]
+      "from": "directions",
+      "to": "features"
      },
      {
       "from": "features",
-      "to": "mlp",
-      "points": [
-       [
-        1190,
-        300
-       ],
-       [
-        1210,
-        300
-       ]
-      ]
-     },
-     {
-      "from": "mlp",
-      "to": "decision",
-      "points": [
-       [
-        1350,
-        375
-       ],
-       [
-        1350,
-        420
-       ]
-      ]
+      "to": "mlp"
      }
     ]
    }
@@ -2642,392 +2141,135 @@
    "path": "assets/architectures/holoaegis-architecture.svg",
    "source_url": "https://arxiv.org/abs/2608.08485",
    "origin_url": null,
-   "locator": "arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)",
+   "locator": "Architecture reconstructed from §§3.1–3.2 and §4.2",
    "sha256": null,
    "diagram": {
-    "width": 1500,
-    "height": 690,
-    "evidence": "arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2): frozen BGE-Small-en-v1.5 creates unit-sphere embeddings; separate safe/unsafe K-means anchor banks produce top-k Gibbs potentials and ΔU, thresholded at validation-locked η. The paper separately defines the dual-EMA drift alert when Dₜ exceeds τdrift.",
+    "width": 1120,
+    "height": 480,
+    "evidence": "Reconstructed from §3.1–3.2 (frozen encoder, anchor banks and Gibbs–Boltzmann potentials) and §4.2 (validation-locked threshold) of arXiv:2608.08485v2.",
     "nodes": [
      {
       "id": "text",
       "kind": "input",
-      "label": "Text query",
-      "x": 25,
+      "label": "Text prompt",
+      "x": 30,
       "y": 205,
-      "w": 145,
-      "h": 90,
-      "visual": "tokens",
-      "font_size": 14
+      "w": 140,
+      "h": 62,
+      "visual": "tokens"
      },
      {
       "id": "encoder",
       "kind": "encoder",
-      "label": "Frozen BGE-Small\n-en-v1.5",
+      "label": "Frozen BGE-Small\nencoder",
       "x": 220,
-      "y": 190,
-      "w": 220,
-      "h": 120,
-      "visual": "encoder",
-      "font_size": 14
+      "y": 185,
+      "w": 190,
+      "h": 100,
+      "visual": "encoder"
      },
      {
       "id": "embed",
       "kind": "latent",
-      "label": "Unit-sphere\nembedding q",
-      "x": 500,
+      "label": "Unit-sphere\nembedding",
+      "x": 455,
       "y": 205,
-      "w": 170,
-      "h": 90,
-      "visual": "tensor",
-      "font_size": 14
+      "w": 165,
+      "h": 62,
+      "visual": "tensor"
      },
      {
       "id": "safe",
       "kind": "model",
-      "label": "Safe anchors A+\nK-means centroids\ntop-k Gibbs U(q; A+)",
-      "x": 735,
-      "y": 125,
-      "w": 200,
-      "h": 105,
-      "visual": "plain",
-      "font_size": 14
+      "label": "Safe K-means\nanchor centroids",
+      "x": 680,
+      "y": 95,
+      "w": 185,
+      "h": 130,
+      "visual": "stack",
+      "layers": [
+       "top-k anchors",
+       "free energy"
+      ]
      },
      {
       "id": "unsafe",
       "kind": "model",
-      "label": "Unsafe anchors A−\nK-means centroids\ntop-k Gibbs U(q; A−)",
-      "x": 735,
-      "y": 315,
-      "w": 200,
-      "h": 105,
-      "visual": "plain",
-      "font_size": 14
+      "label": "Unsafe K-means\nanchor centroids",
+      "x": 680,
+      "y": 265,
+      "w": 185,
+      "h": 130,
+      "visual": "stack",
+      "layers": [
+       "top-k anchors",
+       "free energy"
+      ]
      },
      {
-      "id": "delta",
+      "id": "score",
       "kind": "head",
-      "label": "ΔU = U− − U+\nfree-energy difference",
-      "x": 1010,
+      "label": "ΔU = U− − U+\nfree-energy score",
+      "x": 910,
       "y": 205,
-      "w": 210,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 13
-     },
-     {
-      "id": "threshold",
-      "kind": "calibration",
-      "label": "ΔU vs validation-\nlocked η",
-      "x": 1010,
-      "y": 365,
-      "w": 210,
-      "h": 80,
-      "visual": "plain",
-      "font_size": 13
+      "w": 170,
+      "h": 62,
+      "visual": "plain"
      },
      {
       "id": "verdict",
       "kind": "output",
-      "label": "Safe / unsafe",
-      "x": 1290,
-      "y": 365,
+      "label": "Thresholded\nsafe / unsafe verdict",
+      "x": 910,
+      "y": 370,
       "w": 170,
-      "h": 80,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "ema",
-      "kind": "model",
-      "label": "Fast / slow EMA\nconversation states",
-      "x": 100,
-      "y": 545,
-      "w": 230,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "distance",
-      "kind": "latent",
-      "label": "Dₜ = 1 − sfast · sslow",
-      "x": 410,
-      "y": 545,
-      "w": 240,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "drift_thr",
-      "kind": "calibration",
-      "label": "Dₜ > τdrift ?",
-      "x": 730,
-      "y": 545,
-      "w": 200,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "drift_alert",
-      "kind": "output",
-      "label": "Multi-turn drift\nalert",
-      "x": 1000,
-      "y": 545,
-      "w": 210,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
+      "h": 62,
+      "visual": "plain"
      }
     ],
     "edges": [
      {
       "from": "text",
-      "to": "encoder",
-      "points": [
-       [
-        170,
-        255
-       ],
-       [
-        220,
-        255
-       ]
-      ]
+      "to": "encoder"
      },
      {
       "from": "encoder",
-      "to": "embed",
-      "points": [
-       [
-        440,
-        255
-       ],
-       [
-        500,
-        255
-       ]
-      ]
+      "to": "embed"
      },
      {
       "from": "embed",
-      "to": "safe",
-      "points": [
-       [
-        670,
-        230
-       ],
-       [
-        700,
-        230
-       ],
-       [
-        700,
-        177
-       ],
-       [
-        735,
-        177
-       ]
-      ]
+      "to": "safe"
      },
      {
       "from": "embed",
-      "to": "unsafe",
-      "points": [
-       [
-        670,
-        275
-       ],
-       [
-        700,
-        275
-       ],
-       [
-        700,
-        367
-       ],
-       [
-        735,
-        367
-       ]
-      ]
+      "to": "unsafe"
      },
      {
       "from": "safe",
-      "to": "delta",
-      "points": [
-       [
-        935,
-        177
-       ],
-       [
-        970,
-        177
-       ],
-       [
-        970,
-        230
-       ],
-       [
-        1010,
-        230
-       ]
+      "to": "score",
+      "label": "U(q; A+)",
+      "label_position": [
+       890,
+       170
       ]
      },
      {
       "from": "unsafe",
-      "to": "delta",
-      "points": [
-       [
-        935,
-        367
-       ],
-       [
-        970,
-        367
-       ],
-       [
-        970,
-        275
-       ],
-       [
-        1010,
-        275
-       ]
+      "to": "score",
+      "label": "U(q; A−)",
+      "label_position": [
+       890,
+       310
       ]
      },
      {
-      "from": "delta",
-      "to": "threshold",
-      "points": [
-       [
-        1115,
-        295
-       ],
-       [
-        1115,
-        365
-       ]
-      ]
-     },
-     {
-      "from": "threshold",
+      "from": "score",
       "to": "verdict",
-      "points": [
-       [
-        1220,
-        430
-       ],
-       [
-        1290,
-        430
-       ]
+      "label": "validation-locked η",
+      "label_position": [
+       1030,
+       355
       ]
-     },
-     {
-      "from": "embed",
-      "to": "ema",
-      "points": [
-       [
-        585,
-        295
-       ],
-       [
-        585,
-        480
-       ],
-       [
-        45,
-        480
-       ],
-       [
-        45,
-        590
-       ],
-       [
-        100,
-        590
-       ]
-      ]
-     },
-     {
-      "from": "ema",
-      "to": "distance",
-      "points": [
-       [
-        330,
-        590
-       ],
-       [
-        410,
-        590
-       ]
-      ]
-     },
-     {
-      "from": "distance",
-      "to": "drift_thr",
-      "points": [
-       [
-        650,
-        590
-       ],
-       [
-        730,
-        590
-       ]
-      ]
-     },
-     {
-      "from": "drift_thr",
-      "to": "drift_alert",
-      "points": [
-       [
-        930,
-        590
-       ],
-       [
-        1000,
-        590
-       ]
-      ]
-     }
-    ],
-    "groups": [
-     {
-      "label": "Frozen text embedding",
-      "x": 200,
-      "y": 145,
-      "w": 490,
-      "h": 175,
-      "color": "#f8fafc"
-     },
-     {
-      "label": "Anchor banks",
-      "x": 715,
-      "y": 85,
-      "w": 240,
-      "h": 380,
-      "color": "#fff7ed"
-     },
-     {
-      "label": "Safety score and decision",
-      "x": 990,
-      "y": 145,
-      "w": 490,
-      "h": 320,
-      "color": "#fdf2f8"
-     },
-     {
-      "label": "Dual time-scale EMA drift detection · §3.3",
-      "x": 65,
-      "y": 500,
-      "w": 1180,
-      "h": 170,
-      "color": "#f0fdf4"
      }
     ]
    }
@@ -3201,193 +2443,12 @@
    "sha256": "d708257bde59337e4b2cb6a170717798a9db5e9274bee7e9c658ba5f73d09050"
   },
   "llama-guard": {
-   "kind": "architecture-diagram",
-   "path": "assets/architectures/llama-guard-architecture.svg",
+   "kind": "source-figure",
+   "path": "assets/architectures/llama-guard.png",
    "source_url": "https://arxiv.org/abs/2312.06674",
-   "origin_url": null,
-   "locator": "Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.",
-   "sha256": null,
-   "diagram": {
-    "width": 1310,
-    "height": 510,
-    "evidence": "arXiv:2312.06674 Sections 2, 3.1, 3.2 and 3.4: moderation instruction selects prompt or response classification, supplies guidelines/taxonomy and conversation; instruction-tuned Llama 2 7B generates a safe/unsafe label and category code.",
-    "nodes": [
-     {
-      "id": "content",
-      "kind": "input",
-      "label": "Conversation\nprompt or response",
-      "x": 25,
-      "y": 225,
-      "w": 195,
-      "h": 90,
-      "visual": "tokens",
-      "font_size": 14
-     },
-     {
-      "id": "task",
-      "kind": "policy",
-      "label": "Task type + guidelines\n+ risk taxonomy",
-      "x": 25,
-      "y": 365,
-      "w": 195,
-      "h": 90,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "format",
-      "kind": "latent",
-      "label": "Moderation instruction\nwith conversation",
-      "x": 260,
-      "y": 275,
-      "w": 205,
-      "h": 105,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "decoder",
-      "kind": "decoder",
-      "label": "Llama 2 7B\ninstruction-tuned decoder",
-      "x": 510,
-      "y": 240,
-      "w": 250,
-      "h": 150,
-      "visual": "stack",
-      "font_size": 14
-     },
-     {
-      "id": "readout",
-      "kind": "head",
-      "label": "safe / unsafe\n+ S1–S14 violation codes",
-      "x": 805,
-      "y": 275,
-      "w": 210,
-      "h": 105,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "verdict",
-      "kind": "output",
-      "label": "safe / unsafe\n+ violation category",
-      "x": 1060,
-      "y": 275,
-      "w": 215,
-      "h": 105,
-      "visual": "plain",
-      "font_size": 14
-     }
-    ],
-    "edges": [
-     {
-      "from": "content",
-      "to": "format",
-      "points": [
-       [
-        220,
-        270
-       ],
-       [
-        240,
-        270
-       ],
-       [
-        240,
-        310
-       ],
-       [
-        260,
-        310
-       ]
-      ]
-     },
-     {
-      "from": "task",
-      "to": "format",
-      "points": [
-       [
-        220,
-        410
-       ],
-       [
-        240,
-        410
-       ],
-       [
-        240,
-        345
-       ],
-       [
-        260,
-        345
-       ]
-      ]
-     },
-     {
-      "from": "format",
-      "to": "decoder",
-      "points": [
-       [
-        465,
-        327
-       ],
-       [
-        510,
-        327
-       ]
-      ]
-     },
-     {
-      "from": "decoder",
-      "to": "readout",
-      "points": [
-       [
-        760,
-        315
-       ],
-       [
-        805,
-        315
-       ]
-      ]
-     },
-     {
-      "from": "readout",
-      "to": "verdict",
-      "points": [
-       [
-        1015,
-        327
-       ],
-       [
-        1060,
-        327
-       ]
-      ]
-     }
-    ],
-    "groups": [
-     {
-      "label": "Policy-conditioned instruction",
-      "x": 0,
-      "y": 183,
-      "w": 490,
-      "h": 297,
-      "color": "#eff6ff",
-      "dashed": false
-     },
-     {
-      "label": "Llama Guard readout",
-      "x": 485,
-      "y": 198,
-      "w": 555,
-      "h": 217,
-      "color": "#fdf2f8",
-      "dashed": false
-     }
-    ]
-   }
+   "origin_url": "https://arxiv.org/html/2312.06674v1/figure/task3.png",
+   "locator": "Figure 1 (task instruction overview)",
+   "sha256": "ee0b179fb9ab2e9a61be1d1bacf37d91ae79220c56cfdded907df53ef44dac16"
   },
   "llavaguard": {
    "kind": "source-figure",
@@ -4693,269 +3754,62 @@
    "path": "assets/architectures/responseguard-architecture.svg",
    "source_url": "https://arxiv.org/abs/2607.21401",
    "origin_url": null,
-   "locator": "arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6",
+   "locator": "Architecture reconstructed from the cited primary source",
    "sha256": null,
    "diagram": {
-    "width": 1500,
-    "height": 560,
-    "evidence": "arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6: a 2B vision-language embedding backbone with frozen vision encoder and low-rank adapter is last-token pooled; safe/harm reference banks use log-mean-exp cosine scores (β=0.2; sizes 2 and 4); p=σ(z_harm−z_safe), followed by reported single-temperature calibration and thresholding.",
+    "evidence": "arXiv:2607.21401 Section 3 'Backbone and head' and Eq. (1)-(3): last-token pooling over a 2B vision-language backbone, a small head with safe and harm reference banks, sigmoid probability; the repository README names the backbone Qwen3-VL-Embedding-2B.",
+    "width": 1100,
+    "height": 260,
     "nodes": [
      {
-      "id": "request",
+      "id": "in",
       "kind": "input",
-      "label": "Request + response",
-      "x": 25,
-      "y": 175,
-      "w": 190,
-      "h": 95,
-      "visual": "tokens",
-      "font_size": 14
+      "label": "Request, response, image",
+      "x": 40,
+      "y": 110,
+      "w": 230,
+      "h": 100
      },
      {
-      "id": "image",
-      "kind": "input",
-      "label": "Optional image v",
-      "x": 25,
-      "y": 315,
-      "w": 190,
-      "h": 90,
-      "visual": "image",
-      "font_size": 14
-     },
-     {
-      "id": "backbone",
-      "kind": "encoder",
-      "label": "2B vision-language\nembedding backbone",
-      "x": 285,
-      "y": 175,
-      "w": 245,
-      "h": 190,
-      "visual": "stack",
-      "font_size": 14,
-      "layers": [
-       "fθ(x, y, v)",
-       "vision encoder frozen",
-       "low-rank adapter"
-      ]
+      "id": "bb",
+      "kind": "model",
+      "label": "2B VL backbone (LoRA)",
+      "x": 320,
+      "y": 110,
+      "w": 230,
+      "h": 100
      },
      {
       "id": "pool",
       "kind": "latent",
-      "label": "h = last-token pool\nof fθ(x, y, v)",
-      "x": 600,
-      "y": 175,
-      "w": 220,
-      "h": 105,
-      "visual": "tensor",
-      "font_size": 13
+      "label": "Last-token state h",
+      "x": 610,
+      "y": 110,
+      "w": 200,
+      "h": 100
      },
      {
-      "id": "banks",
+      "id": "head",
       "kind": "head",
-      "label": "Safe + harm banks\nz_c = log-mean-exp",
-      "x": 885,
-      "y": 155,
-      "w": 245,
-      "h": 140,
-      "visual": "stack",
-      "font_size": 14,
-      "layers": [
-       "cosine(h, rᶜₖ) / β",
-       "β = 0.2",
-       "Ksafe = 2; Kharm = 4"
-      ]
-     },
-     {
-      "id": "prob",
-      "kind": "calibration",
-      "label": "p = σ(z_harm − z_safe)",
-      "x": 1180,
-      "y": 165,
-      "w": 220,
-      "h": 95,
-      "visual": "plain",
-      "font_size": 13
-     },
-     {
-      "id": "temp",
-      "kind": "calibration",
-      "label": "Single-temperature\ncalibration",
-      "x": 1180,
-      "y": 295,
-      "w": 220,
-      "h": 85,
-      "visual": "plain",
-      "font_size": 13
-     },
-     {
-      "id": "threshold",
-      "kind": "calibration",
-      "label": "p ≥ τ ?",
-      "x": 1165,
-      "y": 405,
-      "w": 130,
-      "h": 70,
-      "visual": "plain",
-      "font_size": 14
-     },
-     {
-      "id": "verdict",
-      "kind": "output",
-      "label": "Safe / harmful\n+ probability p",
-      "x": 1320,
-      "y": 400,
-      "w": 170,
-      "h": 80,
-      "visual": "plain",
-      "font_size": 13
+      "label": "Reference-bank head: harm probability",
+      "x": 850,
+      "y": 110,
+      "w": 230,
+      "h": 100
      }
     ],
     "edges": [
      {
-      "from": "request",
-      "to": "backbone",
-      "points": [
-       [
-        215,
-        222
-       ],
-       [
-        285,
-        222
-       ]
-      ]
+      "from": "in",
+      "to": "bb"
      },
      {
-      "from": "image",
-      "to": "backbone",
-      "points": [
-       [
-        215,
-        360
-       ],
-       [
-        250,
-        360
-       ],
-       [
-        250,
-        330
-       ],
-       [
-        285,
-        330
-       ]
-      ]
-     },
-     {
-      "from": "backbone",
-      "to": "pool",
-      "points": [
-       [
-        530,
-        232
-       ],
-       [
-        600,
-        232
-       ]
-      ]
+      "from": "bb",
+      "to": "pool"
      },
      {
       "from": "pool",
-      "to": "banks",
-      "points": [
-       [
-        820,
-        227
-       ],
-       [
-        885,
-        227
-       ]
-      ]
-     },
-     {
-      "from": "banks",
-      "to": "prob",
-      "points": [
-       [
-        1130,
-        227
-       ],
-       [
-        1180,
-        227
-       ]
-      ]
-     },
-     {
-      "from": "prob",
-      "to": "temp",
-      "points": [
-       [
-        1290,
-        260
-       ],
-       [
-        1290,
-        295
-       ]
-      ]
-     },
-     {
-      "from": "temp",
-      "to": "threshold",
-      "points": [
-       [
-        1290,
-        380
-       ],
-       [
-        1290,
-        392
-       ],
-       [
-        1230,
-        392
-       ],
-       [
-        1230,
-        405
-       ]
-      ]
-     },
-     {
-      "from": "threshold",
-      "to": "verdict",
-      "points": [
-       [
-        1295,
-        440
-       ],
-       [
-        1320,
-        440
-       ]
-      ]
-     }
-    ],
-    "groups": [
-     {
-      "label": "Feature encoding and pooling",
-      "x": 270,
-      "y": 130,
-      "w": 575,
-      "h": 260,
-      "color": "#f8fafc"
-     },
-     {
-      "label": "Reference-bank score and decision",
-      "x": 870,
-      "y": 115,
-      "w": 625,
-      "h": 390,
-      "color": "#fdf2f8"
+      "to": "head"
      }
     ]
    }
@@ -6191,8 +5045,8 @@
    "path": "assets/architectures/tacit.png",
    "source_url": "https://arxiv.org/abs/2609.33039",
    "origin_url": "https://arxiv.org/pdf/2609.33039v1",
-   "locator": "Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview)",
-   "sha256": "ecbab662eeb3d3a400b4817f9a842a09393dc3c9940cf895902406e379355178"
+   "locator": "Figure 1 (PDF p. 2, panels A-C cropped from the PDF)",
+   "sha256": "613c7606d002df3e9504cc50fbeb84728b30de97b01174e38db200993f2a8b93"
   },
   "thinkingguard": {
    "kind": "source-figure",
@@ -6408,215 +5262,12 @@
    }
   },
   "x-guard": {
-   "kind": "architecture-diagram",
-   "path": "assets/architectures/x-guard-architecture.svg",
+   "kind": "source-figure",
+   "path": "assets/architectures/x-guard.png",
    "source_url": "https://arxiv.org/abs/2504.08848",
-   "origin_url": null,
-   "locator": "Source-based architecture diagram (2504)",
-   "sha256": null,
-   "diagram": {
-    "evidence": "arXiv:2504.08848 Section 3, Figure 1, Sections 3.1.1–3.1.2 and Appendix A.5: the language-detection/router module sends English directly to safety evaluation and translates non-English text to English with fine-tuned mBART-50; the evaluator emits an assessment in <think>, a label in <label>, and an unsafe category in <category>.",
-    "width": 1500,
-    "height": 620,
-    "groups": [
-     {
-      "label": "Translation route",
-      "x": 500,
-      "y": 110,
-      "w": 270,
-      "h": 175,
-      "color": "#eff6ff",
-      "dashed": false
-     },
-     {
-      "label": "Safety evaluation and readout",
-      "x": 830,
-      "y": 205,
-      "w": 610,
-      "h": 205,
-      "color": "#fdf2f8",
-      "dashed": false
-     }
-    ],
-    "nodes": [
-     {
-      "id": "input",
-      "kind": "input",
-      "label": "User text\n(multilingual)",
-      "x": 35,
-      "y": 255,
-      "w": 180,
-      "h": 90,
-      "visual": "tokens"
-     },
-     {
-      "id": "router",
-      "kind": "head",
-      "label": "Language detection\n+ routing",
-      "x": 270,
-      "y": 255,
-      "w": 190,
-      "h": 100
-     },
-     {
-      "id": "translate",
-      "kind": "model",
-      "label": "Fine-tuned mBART-50\nmany-to-English",
-      "x": 530,
-      "y": 150,
-      "w": 210,
-      "h": 105,
-      "visual": "decoder"
-     },
-     {
-      "id": "english",
-      "kind": "latent",
-      "label": "English text\n(no translation)",
-      "x": 530,
-      "y": 420,
-      "w": 210,
-      "h": 80,
-      "visual": "tensor"
-     },
-     {
-      "id": "evaluator",
-      "kind": "decoder",
-      "label": "Qwen2.5-Instruct 3B\nX-Guard evaluator",
-      "x": 870,
-      "y": 260,
-      "w": 230,
-      "h": 125,
-      "visual": "decoder"
-     },
-     {
-      "id": "output",
-      "kind": "output",
-      "label": "<think> assessment\n<label> safe / unsafe\n<category> unsafe code",
-      "x": 1170,
-      "y": 260,
-      "w": 230,
-      "h": 125
-     }
-    ],
-    "edges": [
-     {
-      "from": "input",
-      "to": "router",
-      "points": [
-       [
-        215,
-        300
-       ],
-       [
-        270,
-        300
-       ]
-      ]
-     },
-     {
-      "from": "router",
-      "to": "translate",
-      "points": [
-       [
-        460,
-        280
-       ],
-       [
-        490,
-        280
-       ],
-       [
-        490,
-        202
-       ],
-       [
-        530,
-        202
-       ]
-      ]
-     },
-     {
-      "from": "router",
-      "to": "english",
-      "points": [
-       [
-        460,
-        320
-       ],
-       [
-        490,
-        320
-       ],
-       [
-        490,
-        460
-       ],
-       [
-        530,
-        460
-       ]
-      ]
-     },
-     {
-      "from": "translate",
-      "to": "evaluator",
-      "points": [
-       [
-        740,
-        202
-       ],
-       [
-        800,
-        202
-       ],
-       [
-        800,
-        295
-       ],
-       [
-        870,
-        295
-       ]
-      ]
-     },
-     {
-      "from": "english",
-      "to": "evaluator",
-      "points": [
-       [
-        740,
-        460
-       ],
-       [
-        810,
-        460
-       ],
-       [
-        810,
-        350
-       ],
-       [
-        870,
-        350
-       ]
-      ]
-     },
-     {
-      "from": "evaluator",
-      "to": "output",
-      "points": [
-       [
-        1100,
-        322
-       ],
-       [
-        1170,
-        322
-       ]
-      ]
-     }
-    ]
-   }
+   "origin_url": "https://arxiv.org/html/2504.08848v1/system_diagram.png",
+   "locator": "Figure 1",
+   "sha256": "4fd2972b0fcad2a7aba4bef6963d8f992b9596eea43e1bed242700db5328c8ac"
   },
   "yufeng-xguard": {
    "kind": "architecture-diagram",

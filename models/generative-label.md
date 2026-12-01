@@ -123,9 +123,9 @@ AprielGuard combines safety-risk moderation and adversarial-attack detection for
 
 [Paper](https://arxiv.org/abs/2512.20293) · GitHub: no author-linked repository found
 
-![AprielGuard — Source-based architecture diagram (2512)](../assets/architectures/aprielguard-architecture.svg)
+![AprielGuard — Figure 2](../assets/architectures/aprielguard.png)
 
-*Source-based architecture diagram (2512) · [Source](https://arxiv.org/abs/2512.20293)*
+*Figure 2 · [Source](https://arxiv.org/abs/2512.20293)*
 
 <details>
 <summary>Details</summary>
@@ -246,9 +246,9 @@ DT-Guard is a content safety guardrail trained with reasoning supervision and de
 
 [Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found
 
-![DT-Guard — Source-based architecture diagram (2607)](../assets/architectures/dt-guard-architecture.svg)
+![DT-Guard — Architecture reconstructed from the cited primary source](../assets/architectures/dt-guard-architecture.svg)
 
-*Source-based architecture diagram (2607) · [Source](https://arxiv.org/abs/2607.06326)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
 
 <details>
 <summary>Details</summary>
@@ -394,9 +394,9 @@ GuardTrace-VL moderates the full question, reasoning trace, and answer produced 
 
 [Paper](https://arxiv.org/abs/2511.20994) · GitHub: no author-linked repository found
 
-![GuardTrace-VL — arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.](../assets/architectures/guardtrace-vl-architecture.svg)
+![GuardTrace-VL — Figure 2](../assets/architectures/guardtrace-vl.png)
 
-*arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict. · [Source](https://arxiv.org/abs/2511.20994)*
+*Figure 2 · [Source](https://arxiv.org/abs/2511.20994)*
 
 <details>
 <summary>Details</summary>
@@ -419,9 +419,9 @@ HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers
 
 [Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found
 
-![HaloGuard 1.0 — Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/haloguard-architecture.svg)
+![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](../assets/architectures/haloguard-architecture.svg)
 
-*Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2607.02079)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
 
 <details>
 <summary>Details</summary>
@@ -550,9 +550,9 @@ Llama Guard is an instruction-tuned language model designed to classify user pro
 
 [Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md)
 
-![Llama Guard — Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.](../assets/architectures/llama-guard-architecture.svg)
+![Llama Guard — Figure 1 (task instruction overview)](../assets/architectures/llama-guard.png)
 
-*Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2312.06674)*
+*Figure 1 (task instruction overview) · [Source](https://arxiv.org/abs/2312.06674)*
 
 <details>
 <summary>Details</summary>
@@ -1075,9 +1075,9 @@ X-Guard is a multilingual content moderation agent. Its pipeline routes multilin
 
 [Paper](https://arxiv.org/abs/2504.08848)
 
-![X-Guard — Source-based architecture diagram (2504)](../assets/architectures/x-guard-architecture.svg)
+![X-Guard — Figure 1](../assets/architectures/x-guard.png)
 
-*Source-based architecture diagram (2504) · [Source](https://arxiv.org/abs/2504.08848)*
+*Figure 1 · [Source](https://arxiv.org/abs/2504.08848)*
 
 <details>
 <summary>Details</summary>

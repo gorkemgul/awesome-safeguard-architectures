@@ -215,9 +215,9 @@ AprielGuard combines safety-risk moderation and adversarial-attack detection for
 
 [Paper](https://arxiv.org/abs/2512.20293) · GitHub: no author-linked repository found · [Details](models/generative-label.md#aprielguard)
 
-![AprielGuard — Source-based architecture diagram (2512)](assets/architectures/aprielguard-architecture.svg)
+![AprielGuard — Figure 2](assets/architectures/aprielguard.png)
 
-*Source-based architecture diagram (2512) · [Source](https://arxiv.org/abs/2512.20293)*
+*Figure 2 · [Source](https://arxiv.org/abs/2512.20293)*
 
 <a id="arbiter"></a>
 
@@ -395,9 +395,9 @@ DT-Guard is a content safety guardrail trained with reasoning supervision and de
 
 [Paper](https://arxiv.org/abs/2607.06326) · GitHub: no author-linked repository found · [Details](models/generative-label.md#dt-guard)
 
-![DT-Guard — Source-based architecture diagram (2607)](assets/architectures/dt-guard-architecture.svg)
+![DT-Guard — Architecture reconstructed from the cited primary source](assets/architectures/dt-guard-architecture.svg)
 
-*Source-based architecture diagram (2607) · [Source](https://arxiv.org/abs/2607.06326)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.06326)*
 
 <a id="duoguard"></a>
 
@@ -587,9 +587,9 @@ GuardTrace-VL moderates the full question, reasoning trace, and answer produced 
 
 [Paper](https://arxiv.org/abs/2511.20994) · GitHub: no author-linked repository found · [Details](models/generative-label.md#guardtrace-vl)
 
-![GuardTrace-VL — arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict.](assets/architectures/guardtrace-vl-architecture.svg)
+![GuardTrace-VL — Figure 2](assets/architectures/guardtrace-vl.png)
 
-*arXiv:2511.20994 Sections III–IV and XII–XIII: image and full QTA moderation, structured judgment, and three-level verdict. · [Source](https://arxiv.org/abs/2511.20994)*
+*Figure 2 · [Source](https://arxiv.org/abs/2511.20994)*
 
 <a id="haloguard"></a>
 
@@ -599,9 +599,9 @@ HaloGuard 1.0 is an open-weights family of multilingual input safety classifiers
 
 [Paper](https://arxiv.org/abs/2607.02079) · [Model card](https://huggingface.co/astroware/HaloGuard1-Gen-0.8B) · GitHub: no author-linked repository found · [Details](models/generative-label.md#haloguard)
 
-![HaloGuard 1.0 — Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted.](assets/architectures/haloguard-architecture.svg)
+![HaloGuard 1.0 — Architecture reconstructed from the cited primary source](assets/architectures/haloguard-architecture.svg)
 
-*Architecture reconstructed from 2607.02079 Sections 3.1–3.2, 7.1 and 7.2 Sections 3.1–3.2 and 7.1–7.2: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2607.02079)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.02079)*
 
 <a id="haloguard-2"></a>
 
@@ -635,9 +635,9 @@ Herald is a lightweight input moderator that classifies prompt harmfulness from 
 
 [Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found · [Details](models/classifier-head.md#herald)
 
-![Herald — Source-based architecture diagram (2609)](assets/architectures/herald-architecture.svg)
+![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](assets/architectures/herald-architecture.svg)
 
-*Source-based architecture diagram (2609) · [Source](https://arxiv.org/abs/2609.13534)*
+*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
 
 <a id="hive-text-moderation"></a>
 
@@ -659,9 +659,9 @@ HoloAegis is a compact text guardrail that keeps its encoder frozen and classifi
 
 [Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found · [Details](models/compact.md#holoaegis)
 
-![HoloAegis — arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)](assets/architectures/holoaegis-architecture.svg)
+![HoloAegis — Architecture reconstructed from §§3.1–3.2 and §4.2](assets/architectures/holoaegis-architecture.svg)
 
-*arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2) · [Source](https://arxiv.org/abs/2608.08485)*
+*Architecture reconstructed from §§3.1–3.2 and §4.2 · [Source](https://arxiv.org/abs/2608.08485)*
 
 <a id="indicguard"></a>
 
@@ -791,9 +791,9 @@ Llama Guard is an instruction-tuned language model designed to classify user pro
 
 [Paper](https://arxiv.org/abs/2312.06674) · [Model card 1](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md) · [Docs](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3) · [Model card 2](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md) · [Details](models/generative-label.md#llama-guard)
 
-![Llama Guard — Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted.](assets/architectures/llama-guard-architecture.svg)
+![Llama Guard — Figure 1 (task instruction overview)](assets/architectures/llama-guard.png)
 
-*Architecture reconstructed from 2312.06674 Sections 2, 3.1, 3.2 and 3.4 Sections 2, 3.1–3.2 and 3.4: inference flow redrawn; training-only details and explanatory notes omitted. · [Source](https://arxiv.org/abs/2312.06674)*
+*Figure 1 (task instruction overview) · [Source](https://arxiv.org/abs/2312.06674)*
 
 <a id="llavaguard"></a>
 
@@ -1091,9 +1091,9 @@ ResponseGuard is a label-only vision-language guard that scores a request, a res
 
 [Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard) · [Details](models/classifier-head.md#responseguard)
 
-![ResponseGuard — arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6](assets/architectures/responseguard-architecture.svg)
+![ResponseGuard — Architecture reconstructed from the cited primary source](assets/architectures/responseguard-architecture.svg)
 
-*arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6 · [Source](https://arxiv.org/abs/2607.21401)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
 
 <a id="roblox-guard-1"></a>
 
@@ -1367,9 +1367,9 @@ TACIT, from Agent Safety From Within, is a lightweight detector for harmful agen
 
 [Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit) · [Details](models/classifier-head.md#tacit)
 
-![TACIT — Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview)](assets/architectures/tacit.png)
+![TACIT — Figure 1 (PDF p. 2, panels A-C cropped from the PDF)](assets/architectures/tacit.png)
 
-*Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview) · [Source](https://arxiv.org/abs/2609.33039)*
+*Figure 1 (PDF p. 2, panels A-C cropped from the PDF) · [Source](https://arxiv.org/abs/2609.33039)*
 
 <a id="thinkingguard"></a>
 
@@ -1427,9 +1427,9 @@ X-Guard is a multilingual content moderation agent. Its pipeline routes multilin
 
 [Paper](https://arxiv.org/abs/2504.08848) · [Details](models/generative-label.md#x-guard)
 
-![X-Guard — Source-based architecture diagram (2504)](assets/architectures/x-guard-architecture.svg)
+![X-Guard — Figure 1](assets/architectures/x-guard.png)
 
-*Source-based architecture diagram (2504) · [Source](https://arxiv.org/abs/2504.08848)*
+*Figure 1 · [Source](https://arxiv.org/abs/2504.08848)*
 
 <a id="yufeng-xguard"></a>
 

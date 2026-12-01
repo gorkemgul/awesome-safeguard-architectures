@@ -37,9 +37,9 @@ HoloAegis is a compact text guardrail that keeps its encoder frozen and classifi
 
 [Paper](https://arxiv.org/abs/2608.08485) · GitHub: no author-linked repository found
 
-![HoloAegis — arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2)](../assets/architectures/holoaegis-architecture.svg)
+![HoloAegis — Architecture reconstructed from §§3.1–3.2 and §4.2](../assets/architectures/holoaegis-architecture.svg)
 
-*arXiv:2608.08485v2 §§3.1–3.3, Eqs. (1)–(2) · [Source](https://arxiv.org/abs/2608.08485)*
+*Architecture reconstructed from §§3.1–3.2 and §4.2 · [Source](https://arxiv.org/abs/2608.08485)*
 
 <details>
 <summary>Details</summary>

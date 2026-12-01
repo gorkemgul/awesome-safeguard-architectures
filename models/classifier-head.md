@@ -383,9 +383,9 @@ Herald is a lightweight input moderator that classifies prompt harmfulness from 
 
 [Paper](https://arxiv.org/abs/2609.13534) · GitHub: no author-linked repository found
 
-![Herald — Source-based architecture diagram (2609)](../assets/architectures/herald-architecture.svg)
+![Herald — Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1](../assets/architectures/herald-architecture.svg)
 
-*Source-based architecture diagram (2609) · [Source](https://arxiv.org/abs/2609.13534)*
+*Architecture reconstructed from arXiv:2609.13534 Sections 4.1–4.3 and Algorithm 1 · [Source](https://arxiv.org/abs/2609.13534)*
 
 <details>
 <summary>Details</summary>
@@ -656,9 +656,9 @@ ResponseGuard is a label-only vision-language guard that scores a request, a res
 
 [Paper](https://arxiv.org/abs/2607.21401) · [GitHub](https://github.com/ndb796/ResponseGuard)
 
-![ResponseGuard — arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6](../assets/architectures/responseguard-architecture.svg)
+![ResponseGuard — Architecture reconstructed from the cited primary source](../assets/architectures/responseguard-architecture.svg)
 
-*arXiv:2607.21401 §3, Eqs. (1), (3), and §5.6 · [Source](https://arxiv.org/abs/2607.21401)*
+*Architecture reconstructed from the cited primary source · [Source](https://arxiv.org/abs/2607.21401)*
 
 <details>
 <summary>Details</summary>
@@ -804,9 +804,9 @@ TACIT, from Agent Safety From Within, is a lightweight detector for harmful agen
 
 [Paper](https://arxiv.org/abs/2609.33039) · [GitHub](https://github.com/CSSLab/Tacit)
 
-![TACIT — Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview)](../assets/architectures/tacit.png)
+![TACIT — Figure 1 (PDF p. 2, panels A-C cropped from the PDF)](../assets/architectures/tacit.png)
 
-*Figure 1 panel B (PDF p. 2; TACIT internal-state readout overview) · [Source](https://arxiv.org/abs/2609.33039)*
+*Figure 1 (PDF p. 2, panels A-C cropped from the PDF) · [Source](https://arxiv.org/abs/2609.33039)*
 
 <details>
 <summary>Details</summary>
